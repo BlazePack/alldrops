@@ -8,7 +8,9 @@
       "name": "Cropie",
       "category": "farming",
       "rarity": "UNCOMMON",
-      "sources": ["Melon armor set bonus"],
+      "sources": [
+        "Melon armor set bonus"
+      ],
       "detect": "rare_crop"
     },
     {
@@ -16,7 +18,9 @@
       "name": "Squash",
       "category": "farming",
       "rarity": "RARE",
-      "sources": ["Cropie armor set bonus"],
+      "sources": [
+        "Cropie armor set bonus"
+      ],
       "detect": "rare_crop"
     },
     {
@@ -24,7 +28,9 @@
       "name": "Fermento",
       "category": "farming",
       "rarity": "EPIC",
-      "sources": ["Squash armor set bonus"],
+      "sources": [
+        "Squash armor set bonus"
+      ],
       "detect": "rare_crop"
     },
     {
@@ -32,7 +38,9 @@
       "name": "Helianthus",
       "category": "farming",
       "rarity": "LEGENDARY",
-      "sources": ["Fermento armor set bonus"],
+      "sources": [
+        "Fermento armor set bonus"
+      ],
       "detect": "rare_crop"
     },
     {
@@ -40,7 +48,9 @@
       "name": "Seasoning",
       "category": "farming",
       "rarity": "UNCOMMON",
-      "sources": ["Farming armor / feast"],
+      "sources": [
+        "Farming armor / feast"
+      ],
       "detect": "rare_crop"
     },
     {
@@ -48,7 +58,9 @@
       "name": "Cornucopia",
       "category": "farming",
       "rarity": "UNCOMMON",
-      "sources": ["Fly pest"],
+      "sources": [
+        "Fly pest"
+      ],
       "detect": "rare_crop"
     },
     {
@@ -56,7 +68,9 @@
       "name": "Carrot Zest",
       "category": "farming",
       "rarity": "UNCOMMON",
-      "sources": ["Cricket pest"],
+      "sources": [
+        "Cricket pest"
+      ],
       "detect": "rare_crop"
     },
     {
@@ -64,7 +78,9 @@
       "name": "Deepfries",
       "category": "farming",
       "rarity": "UNCOMMON",
-      "sources": ["Locust pest"],
+      "sources": [
+        "Locust pest"
+      ],
       "detect": "rare_crop"
     },
     {
@@ -72,7 +88,9 @@
       "name": "Aggourdian",
       "category": "farming",
       "rarity": "UNCOMMON",
-      "sources": ["Rat pest"],
+      "sources": [
+        "Rat pest"
+      ],
       "detect": "rare_crop"
     },
     {
@@ -80,7 +98,9 @@
       "name": "Cane Knot",
       "category": "farming",
       "rarity": "UNCOMMON",
-      "sources": ["Mosquito pest"],
+      "sources": [
+        "Mosquito pest"
+      ],
       "detect": "rare_crop"
     },
     {
@@ -88,7 +108,9 @@
       "name": "Melon Juice",
       "category": "farming",
       "rarity": "UNCOMMON",
-      "sources": ["Earthworm pest"],
+      "sources": [
+        "Earthworm pest"
+      ],
       "detect": "rare_crop"
     },
     {
@@ -96,7 +118,9 @@
       "name": "Cactus Flower",
       "category": "farming",
       "rarity": "UNCOMMON",
-      "sources": ["Mite pest"],
+      "sources": [
+        "Mite pest"
+      ],
       "detect": "rare_crop"
     },
     {
@@ -104,7 +128,9 @@
       "name": "Designer Coffee Beans",
       "category": "farming",
       "rarity": "UNCOMMON",
-      "sources": ["Moth pest"],
+      "sources": [
+        "Moth pest"
+      ],
       "detect": "rare_crop"
     },
     {
@@ -112,7 +138,9 @@
       "name": "Feastfungus",
       "category": "farming",
       "rarity": "UNCOMMON",
-      "sources": ["Slug pest"],
+      "sources": [
+        "Slug pest"
+      ],
       "detect": "rare_crop"
     },
     {
@@ -120,7 +148,9 @@
       "name": "Botroot",
       "category": "farming",
       "rarity": "UNCOMMON",
-      "sources": ["Beetle pest"],
+      "sources": [
+        "Beetle pest"
+      ],
       "detect": "rare_crop"
     },
     {
@@ -128,7 +158,9 @@
       "name": "Salted Sunflower Seeds",
       "category": "farming",
       "rarity": "UNCOMMON",
-      "sources": ["Dragonfly pest"],
+      "sources": [
+        "Dragonfly pest"
+      ],
       "detect": "rare_crop"
     },
     {
@@ -136,7 +168,9 @@
       "name": "Crystalized Moonlight",
       "category": "farming",
       "rarity": "UNCOMMON",
-      "sources": ["Firefly pest"],
+      "sources": [
+        "Firefly pest"
+      ],
       "detect": "rare_crop"
     },
     {
@@ -144,7 +178,9 @@
       "name": "Floral Gelatin",
       "category": "farming",
       "rarity": "UNCOMMON",
-      "sources": ["Praying Mantis pest"],
+      "sources": [
+        "Praying Mantis pest"
+      ],
       "detect": "rare_crop"
     },
     {
@@ -152,7 +188,9 @@
       "name": "Rarefinder Chip",
       "category": "farming",
       "rarity": "RARE",
-      "sources": ["Rare crop"],
+      "sources": [
+        "Rare crop"
+      ],
       "detect": "rare_crop"
     },
     {
@@ -160,7 +198,9 @@
       "name": "Burrowing Spores",
       "category": "farming",
       "rarity": "RARE",
-      "sources": ["Very rare crop"],
+      "sources": [
+        "Very rare crop"
+      ],
       "detect": "rare_crop"
     },
     {
@@ -168,7 +208,9 @@
       "name": "Warty",
       "category": "farming",
       "rarity": "EPIC",
-      "sources": ["Rare crop"],
+      "sources": [
+        "Rare crop"
+      ],
       "detect": "rare_crop"
     },
     {
@@ -176,24 +218,10 @@
       "name": "Ray of Helios",
       "category": "farming",
       "rarity": "LEGENDARY",
-      "sources": ["Farming rare drop"],
+      "sources": [
+        "Farming rare drop"
+      ],
       "detect": "magic_find"
-    },
-    {
-      "id": "DYE_DUNG",
-      "name": "Dung Dye",
-      "category": "farming",
-      "rarity": "LEGENDARY",
-      "sources": ["Garden pests / Field Mouse / Lunar Moth"],
-      "detect": "dye_wow"
-    },
-    {
-      "id": "DYE_COPPER",
-      "name": "Copper Dye",
-      "category": "farming",
-      "rarity": "LEGENDARY",
-      "sources": ["Garden visitors"],
-      "detect": "dye_wow"
     }
   ]
 }

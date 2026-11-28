@@ -8,7 +8,9 @@
       "name": "Necron's Handle",
       "category": "dungeons",
       "rarity": "EPIC",
-      "sources": ["Floor 7 / Master 7 chests"],
+      "sources": [
+        "Floor 7 / Master 7 chests"
+      ],
       "detect": "chest"
     },
     {
@@ -16,7 +18,9 @@
       "name": "Wither Helmet",
       "category": "dungeons",
       "rarity": "LEGENDARY",
-      "sources": ["Floor 7 chests"],
+      "sources": [
+        "Floor 7 chests"
+      ],
       "detect": "chest"
     },
     {
@@ -24,7 +28,9 @@
       "name": "Wither Chestplate",
       "category": "dungeons",
       "rarity": "LEGENDARY",
-      "sources": ["Floor 7 chests"],
+      "sources": [
+        "Floor 7 chests"
+      ],
       "detect": "chest"
     },
     {
@@ -32,7 +38,9 @@
       "name": "Wither Leggings",
       "category": "dungeons",
       "rarity": "LEGENDARY",
-      "sources": ["Floor 7 chests"],
+      "sources": [
+        "Floor 7 chests"
+      ],
       "detect": "chest"
     },
     {
@@ -40,7 +48,9 @@
       "name": "Wither Boots",
       "category": "dungeons",
       "rarity": "LEGENDARY",
-      "sources": ["Floor 7 chests"],
+      "sources": [
+        "Floor 7 chests"
+      ],
       "detect": "chest"
     },
     {
@@ -48,7 +58,9 @@
       "name": "Shadow Fury",
       "category": "dungeons",
       "rarity": "LEGENDARY",
-      "sources": ["Floor 5+ chests"],
+      "sources": [
+        "Floor 5+ chests"
+      ],
       "detect": "chest"
     },
     {
@@ -56,7 +68,9 @@
       "name": "Livid Dagger",
       "category": "dungeons",
       "rarity": "LEGENDARY",
-      "sources": ["Floor 5 chests"],
+      "sources": [
+        "Floor 5 chests"
+      ],
       "detect": "chest"
     },
     {
@@ -64,7 +78,9 @@
       "name": "Flower of Truth",
       "category": "dungeons",
       "rarity": "LEGENDARY",
-      "sources": ["Floor 6 chests"],
+      "sources": [
+        "Floor 6 chests"
+      ],
       "detect": "chest"
     },
     {
@@ -72,7 +88,9 @@
       "name": "Spirit Wing",
       "category": "dungeons",
       "rarity": "EPIC",
-      "sources": ["Floor 4 chests"],
+      "sources": [
+        "Floor 4 chests"
+      ],
       "detect": "chest"
     },
     {
@@ -80,7 +98,9 @@
       "name": "Spirit Bone",
       "category": "dungeons",
       "rarity": "EPIC",
-      "sources": ["Floor 4 chests"],
+      "sources": [
+        "Floor 4 chests"
+      ],
       "detect": "chest"
     },
     {
@@ -88,7 +108,9 @@
       "name": "Dark Orb",
       "category": "dungeons",
       "rarity": "EPIC",
-      "sources": ["Dungeon chests"],
+      "sources": [
+        "Dungeon chests"
+      ],
       "detect": "chest",
       "notes": "Verify exact NEU id"
     },
@@ -97,7 +119,9 @@
       "name": "Giant's Sword",
       "category": "dungeons",
       "rarity": "LEGENDARY",
-      "sources": ["Floor 6 chests"],
+      "sources": [
+        "Floor 6 chests"
+      ],
       "detect": "chest"
     },
     {
@@ -105,40 +129,10 @@
       "name": "Precursor Eye",
       "category": "dungeons",
       "rarity": "EPIC",
-      "sources": ["Floor 6 chests"],
+      "sources": [
+        "Floor 6 chests"
+      ],
       "detect": "chest"
-    },
-    {
-      "id": "DYE_LIVID",
-      "name": "Livid Dye",
-      "category": "dungeons",
-      "rarity": "EPIC",
-      "sources": ["Master Mode Floor V Bedrock Chest"],
-      "detect": "dye_wow"
-    },
-    {
-      "id": "DYE_NECRON",
-      "name": "Necron Dye",
-      "category": "dungeons",
-      "rarity": "LEGENDARY",
-      "sources": ["Master Mode Floor VII Bedrock Chest"],
-      "detect": "dye_wow"
-    },
-    {
-      "id": "DYE_SECRET",
-      "name": "Secret Dye",
-      "category": "dungeons",
-      "rarity": "LEGENDARY",
-      "sources": ["Dungeon secrets"],
-      "detect": "dye_wow"
-    },
-    {
-      "id": "DYE_SPIRIT",
-      "name": "Spirit Dye",
-      "category": "dungeons",
-      "rarity": "LEGENDARY",
-      "sources": ["Dungeons"],
-      "detect": "dye_wow"
     }
   ]
 }

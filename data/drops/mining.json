@@ -8,7 +8,9 @@
       "name": "Sorrow",
       "category": "mining",
       "rarity": "LEGENDARY",
-      "sources": ["Ghosts (Crystal Hollows)"],
+      "sources": [
+        "Ghosts (Crystal Hollows)"
+      ],
       "detect": "magic_find"
     },
     {
@@ -16,7 +18,9 @@
       "name": "Plasma",
       "category": "mining",
       "rarity": "RARE",
-      "sources": ["Ghosts"],
+      "sources": [
+        "Ghosts"
+      ],
       "detect": "magic_find"
     },
     {
@@ -24,7 +28,9 @@
       "name": "Volta",
       "category": "mining",
       "rarity": "RARE",
-      "sources": ["Ghosts"],
+      "sources": [
+        "Ghosts"
+      ],
       "detect": "magic_find"
     },
     {
@@ -32,41 +38,23 @@
       "name": "Ghostly Boots",
       "category": "mining",
       "rarity": "EPIC",
-      "sources": ["Ghosts"],
-      "chatAliases": ["Ghost Boots"],
+      "sources": [
+        "Ghosts"
+      ],
+      "chatAliases": [
+        "Ghost Boots"
+      ],
       "detect": "magic_find",
       "notes": "Confirm internal id (GHOST_BOOTS vs GHOSTLY_BOOTS)"
-    },
-    {
-      "id": "DYE_JADE",
-      "name": "Jade Dye",
-      "category": "mining",
-      "rarity": "LEGENDARY",
-      "sources": ["Crystal Nucleus"],
-      "detect": "dye_wow"
-    },
-    {
-      "id": "DYE_FROSTBITTEN",
-      "name": "Frostbitten Dye",
-      "category": "mining",
-      "rarity": "LEGENDARY",
-      "sources": ["Glacite corpses"],
-      "detect": "dye_wow"
-    },
-    {
-      "id": "DYE_FOSSIL",
-      "name": "Fossil Dye",
-      "category": "mining",
-      "rarity": "LEGENDARY",
-      "sources": ["Suspicious Scrap"],
-      "detect": "dye_wow"
     },
     {
       "id": "DIVAN_FRAGMENT",
       "name": "Divan's Fragment",
       "category": "mining",
       "rarity": "EPIC",
-      "sources": ["Crystal Hollows"],
+      "sources": [
+        "Crystal Hollows"
+      ],
       "detect": "magic_find"
     },
     {
@@ -74,9 +62,11 @@
       "name": "Automaton Parts",
       "category": "mining",
       "rarity": "RARE",
-      "sources": ["Crystal Hollows automatons"],
+      "sources": [
+        "Crystal Hollows automatons"
+      ],
       "detect": "magic_find",
-      "notes": "Placeholder — expand into specific part ids"
+      "notes": "Placeholder \u2014 expand into specific part ids"
     }
   ]
 }

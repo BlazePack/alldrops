@@ -106,10 +106,17 @@ object DropCatalog {
                 val list = byCategory.getOrPut(categoryKey) { mutableListOf() }
                 for (raw in cat.entries.orEmpty()) {
                     val entry = raw.normalized() ?: continue
-                    if (!byId.containsKey(entry.safeId)) {
-                        byId[entry.safeId] = entry
-                        list += entry
+                    // One place only — first catalog file that owns the id wins
+                    if (byId.containsKey(entry.safeId)) {
+                        AllDropsClient.LOGGER.debug(
+                            "Skipping duplicate catalog id {} in {} (already loaded)",
+                            entry.safeId,
+                            fileName,
+                        )
+                        continue
                     }
+                    byId[entry.safeId] = entry
+                    list += entry
                     indexName(entry.safeName, entry.safeId)
                     entry.safeAliases.forEach { alias -> indexName(alias, entry.safeId) }
                 }
