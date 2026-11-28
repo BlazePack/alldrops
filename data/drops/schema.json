@@ -3,13 +3,20 @@
   "$id": "https://github.com/BlazePack/alldrops/data/drops/schema.json",
   "title": "AllDropsCatalogEntry",
   "type": "object",
-  "required": ["id", "name", "category", "rarity"],
+  "required": [
+    "id",
+    "name",
+    "category",
+    "rarity"
+  ],
   "properties": {
     "id": {
       "type": "string",
       "description": "SkyBlock internal item id (NEU / Hypixel style)"
     },
-    "name": { "type": "string" },
+    "name": {
+      "type": "string"
+    },
     "category": {
       "type": "string",
       "enum": [
@@ -27,22 +34,48 @@
     },
     "rarity": {
       "type": "string",
-      "enum": ["COMMON", "UNCOMMON", "RARE", "EPIC", "LEGENDARY", "MYTHIC", "SPECIAL", "UNKNOWN"]
+      "enum": [
+        "COMMON",
+        "UNCOMMON",
+        "RARE",
+        "EPIC",
+        "LEGENDARY",
+        "MYTHIC",
+        "SPECIAL",
+        "UNKNOWN"
+      ]
     },
     "sources": {
       "type": "array",
-      "items": { "type": "string" }
+      "items": {
+        "type": "string"
+      }
     },
     "chatAliases": {
       "type": "array",
-      "items": { "type": "string" },
+      "items": {
+        "type": "string"
+      },
       "description": "Alternate names that appear in rare-drop chat"
     },
     "detect": {
       "type": "string",
-      "enum": ["magic_find", "dye_wow", "rare_crop", "pet_drop", "chest", "manual"],
+      "enum": [
+        "magic_find",
+        "dye_wow",
+        "rare_crop",
+        "pet_drop",
+        "chest",
+        "manual"
+      ],
       "default": "magic_find"
     },
-    "notes": { "type": "string" }
+    "notes": {
+      "type": "string"
+    },
+    "subgroup": {
+      "type": "string",
+      "description": "Sub-bucket within a category (boss, floor, crop type, etc.)"
+    }
   }
 }

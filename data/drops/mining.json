@@ -11,7 +11,8 @@
       "sources": [
         "Ghosts (Crystal Hollows)"
       ],
-      "detect": "magic_find"
+      "detect": "magic_find",
+      "subgroup": "Crystal Hollows Ghosts"
     },
     {
       "id": "PLASMA",
@@ -21,7 +22,8 @@
       "sources": [
         "Ghosts"
       ],
-      "detect": "magic_find"
+      "detect": "magic_find",
+      "subgroup": "Crystal Hollows Ghosts"
     },
     {
       "id": "VOLTA",
@@ -31,7 +33,8 @@
       "sources": [
         "Ghosts"
       ],
-      "detect": "magic_find"
+      "detect": "magic_find",
+      "subgroup": "Crystal Hollows Ghosts"
     },
     {
       "id": "GHOSTLY_BOOTS",
@@ -45,7 +48,8 @@
         "Ghost Boots"
       ],
       "detect": "magic_find",
-      "notes": "Confirm internal id (GHOST_BOOTS vs GHOSTLY_BOOTS)"
+      "notes": "Confirm internal id (GHOST_BOOTS vs GHOSTLY_BOOTS)",
+      "subgroup": "Crystal Hollows Ghosts"
     },
     {
       "id": "DIVAN_FRAGMENT",
@@ -55,7 +59,8 @@
       "sources": [
         "Crystal Hollows"
       ],
-      "detect": "magic_find"
+      "detect": "magic_find",
+      "subgroup": "Crystal Hollows"
     },
     {
       "id": "AUTOMATON_PARTS",
@@ -66,7 +71,8 @@
         "Crystal Hollows automatons"
       ],
       "detect": "magic_find",
-      "notes": "Placeholder \u2014 expand into specific part ids"
+      "notes": "Placeholder \u2014 expand into specific part ids",
+      "subgroup": "Automatons"
     }
   ]
 }

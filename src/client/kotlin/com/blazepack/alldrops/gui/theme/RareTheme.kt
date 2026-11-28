@@ -55,6 +55,7 @@ object RareTheme {
         "fishing" -> cyan
         "mining" -> gold
         "diana" -> gold
+        "misc" -> cyan
         else -> purple
     }
 }

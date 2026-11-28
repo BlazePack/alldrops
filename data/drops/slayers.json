@@ -11,7 +11,8 @@
       "sources": [
         "Revenant Horror"
       ],
-      "detect": "magic_find"
+      "detect": "magic_find",
+      "subgroup": "Revenant Horror"
     },
     {
       "id": "SHARD_OF_THE_SHREDDED",
@@ -24,7 +25,8 @@
       "chatAliases": [
         "Shredded Sinew"
       ],
-      "detect": "magic_find"
+      "detect": "magic_find",
+      "subgroup": "Revenant Horror"
     },
     {
       "id": "SEVERED_HAND",
@@ -34,7 +36,8 @@
       "sources": [
         "Revenant Horror"
       ],
-      "detect": "magic_find"
+      "detect": "magic_find",
+      "subgroup": "Revenant Horror"
     },
     {
       "id": "WARDEN_HEART",
@@ -44,7 +47,8 @@
       "sources": [
         "Revenant Horror T5"
       ],
-      "detect": "magic_find"
+      "detect": "magic_find",
+      "subgroup": "Revenant Horror"
     },
     {
       "id": "REVENANT_CATALYST",
@@ -54,7 +58,8 @@
       "sources": [
         "Revenant Horror"
       ],
-      "detect": "magic_find"
+      "detect": "magic_find",
+      "subgroup": "Revenant Horror"
     },
     {
       "id": "UNDEAD_CATALYST",
@@ -64,7 +69,8 @@
       "sources": [
         "Revenant Horror"
       ],
-      "detect": "magic_find"
+      "detect": "magic_find",
+      "subgroup": "Revenant Horror"
     },
     {
       "id": "FOUL_FLESH",
@@ -74,7 +80,8 @@
       "sources": [
         "Revenant Horror"
       ],
-      "detect": "magic_find"
+      "detect": "magic_find",
+      "subgroup": "Revenant Horror"
     },
     {
       "id": "PESTILENCE_RUNE;1",
@@ -84,7 +91,8 @@
       "sources": [
         "Revenant Horror"
       ],
-      "detect": "magic_find"
+      "detect": "magic_find",
+      "subgroup": "Revenant Horror"
     },
     {
       "id": "BEHEADED_HORROR",
@@ -94,7 +102,8 @@
       "sources": [
         "Revenant Horror"
       ],
-      "detect": "magic_find"
+      "detect": "magic_find",
+      "subgroup": "Revenant Horror"
     },
     {
       "id": "SNAKE_RUNE;1",
@@ -104,7 +113,8 @@
       "sources": [
         "Tarantula Broodfather"
       ],
-      "detect": "magic_find"
+      "detect": "magic_find",
+      "subgroup": "Tarantula Broodfather"
     },
     {
       "id": "DIGESTED_MOSQUITO",
@@ -114,7 +124,8 @@
       "sources": [
         "Tarantula Broodfather"
       ],
-      "detect": "magic_find"
+      "detect": "magic_find",
+      "subgroup": "Tarantula Broodfather"
     },
     {
       "id": "SHRIVELED_WASP",
@@ -124,7 +135,8 @@
       "sources": [
         "Tarantula Broodfather"
       ],
-      "detect": "magic_find"
+      "detect": "magic_find",
+      "subgroup": "Tarantula Broodfather"
     },
     {
       "id": "ENSNARED_SNAIL",
@@ -134,7 +146,8 @@
       "sources": [
         "Tarantula Broodfather"
       ],
-      "detect": "magic_find"
+      "detect": "magic_find",
+      "subgroup": "Tarantula Broodfather"
     },
     {
       "id": "PRIMORDIAL_EYE",
@@ -144,7 +157,8 @@
       "sources": [
         "Tarantula Broodfather T5"
       ],
-      "detect": "magic_find"
+      "detect": "magic_find",
+      "subgroup": "Tarantula Broodfather"
     },
     {
       "id": "TARANTULA_TALISMAN",
@@ -154,7 +168,8 @@
       "sources": [
         "Tarantula Broodfather"
       ],
-      "detect": "magic_find"
+      "detect": "magic_find",
+      "subgroup": "Tarantula Broodfather"
     },
     {
       "id": "FLY_SWATTER",
@@ -164,7 +179,8 @@
       "sources": [
         "Tarantula Broodfather"
       ],
-      "detect": "magic_find"
+      "detect": "magic_find",
+      "subgroup": "Tarantula Broodfather"
     },
     {
       "id": "OVERFLUX_CAPACITOR",
@@ -174,7 +190,8 @@
       "sources": [
         "Sven Packmaster"
       ],
-      "detect": "magic_find"
+      "detect": "magic_find",
+      "subgroup": "Sven Packmaster"
     },
     {
       "id": "RED_CLAW_EGG",
@@ -184,7 +201,8 @@
       "sources": [
         "Sven Packmaster"
       ],
-      "detect": "magic_find"
+      "detect": "magic_find",
+      "subgroup": "Sven Packmaster"
     },
     {
       "id": "COUTURE_RUNE;1",
@@ -194,7 +212,8 @@
       "sources": [
         "Sven Packmaster"
       ],
-      "detect": "magic_find"
+      "detect": "magic_find",
+      "subgroup": "Sven Packmaster"
     },
     {
       "id": "GRIZZLY_BAIT",
@@ -204,7 +223,8 @@
       "sources": [
         "Sven Packmaster"
       ],
-      "detect": "magic_find"
+      "detect": "magic_find",
+      "subgroup": "Sven Packmaster"
     },
     {
       "id": "JUDGEMENT_CORE",
@@ -214,7 +234,8 @@
       "sources": [
         "Voidgloom Seraph"
       ],
-      "detect": "magic_find"
+      "detect": "magic_find",
+      "subgroup": "Voidgloom Seraph"
     },
     {
       "id": "END_STONE_IDOL",
@@ -224,7 +245,8 @@
       "sources": [
         "Voidgloom Seraph"
       ],
-      "detect": "magic_find"
+      "detect": "magic_find",
+      "subgroup": "Voidgloom Seraph"
     },
     {
       "id": "HANDY_BLOOD_CHALICE",
@@ -234,7 +256,8 @@
       "sources": [
         "Voidgloom Seraph"
       ],
-      "detect": "magic_find"
+      "detect": "magic_find",
+      "subgroup": "Voidgloom Seraph"
     },
     {
       "id": "SINSEEKER_SCYTHE",
@@ -244,7 +267,8 @@
       "sources": [
         "Voidgloom Seraph"
       ],
-      "detect": "magic_find"
+      "detect": "magic_find",
+      "subgroup": "Revenant Horror"
     },
     {
       "id": "ETHERWARP_MERGER",
@@ -254,7 +278,8 @@
       "sources": [
         "Voidgloom Seraph"
       ],
-      "detect": "magic_find"
+      "detect": "magic_find",
+      "subgroup": "Voidgloom Seraph"
     },
     {
       "id": "ENDERSNAKE_RUNE;1",
@@ -264,7 +289,8 @@
       "sources": [
         "Voidgloom Seraph"
       ],
-      "detect": "magic_find"
+      "detect": "magic_find",
+      "subgroup": "Tarantula Broodfather"
     },
     {
       "id": "HIGH_CLASS_ARCHFIEND_DICE",
@@ -274,7 +300,8 @@
       "sources": [
         "Inferno Demonlord"
       ],
-      "detect": "magic_find"
+      "detect": "magic_find",
+      "subgroup": "Inferno Demonlord"
     },
     {
       "id": "ARCHFIEND_DICE",
@@ -284,7 +311,8 @@
       "sources": [
         "Inferno Demonlord"
       ],
-      "detect": "magic_find"
+      "detect": "magic_find",
+      "subgroup": "Inferno Demonlord"
     },
     {
       "id": "GABAGOOL_DISTILLATE",
@@ -295,7 +323,8 @@
         "Inferno Demonlord"
       ],
       "detect": "magic_find",
-      "notes": "Verify internal id against NEU-REPO"
+      "notes": "Verify internal id against NEU-REPO",
+      "subgroup": "Inferno Demonlord"
     },
     {
       "id": "WILSON_ENGINEERING_PLANS",
@@ -305,7 +334,8 @@
       "sources": [
         "Inferno Demonlord"
       ],
-      "detect": "magic_find"
+      "detect": "magic_find",
+      "subgroup": "Inferno Demonlord"
     },
     {
       "id": "SUBZERO_INVERTER",
@@ -315,7 +345,8 @@
       "sources": [
         "Inferno Demonlord"
       ],
-      "detect": "magic_find"
+      "detect": "magic_find",
+      "subgroup": "Inferno Demonlord"
     }
   ]
 }

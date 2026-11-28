@@ -12,7 +12,8 @@
         "Aquatic sea creatures"
       ],
       "detect": "dye_wow",
-      "notes": "static"
+      "notes": "static",
+      "subgroup": "Fishing"
     },
     {
       "id": "DYE_ARCHFIEND",
@@ -23,7 +24,8 @@
         "Archfiend Dice"
       ],
       "detect": "dye_wow",
-      "notes": "static"
+      "notes": "static",
+      "subgroup": "Other Dyes"
     },
     {
       "id": "DYE_BINGO_BLUE",
@@ -34,7 +36,8 @@
         "Bingo Shop"
       ],
       "detect": "dye_wow",
-      "notes": "static"
+      "notes": "static",
+      "subgroup": "Bingo / Shop"
     },
     {
       "id": "DYE_BONE",
@@ -45,7 +48,8 @@
         "Skeletons"
       ],
       "detect": "dye_wow",
-      "notes": "static"
+      "notes": "static",
+      "subgroup": "Combat"
     },
     {
       "id": "DYE_BRICK_RED",
@@ -56,7 +60,8 @@
         "Tarantula Broodfather"
       ],
       "detect": "dye_wow",
-      "notes": "static"
+      "notes": "static",
+      "subgroup": "Slayer Drops"
     },
     {
       "id": "DYE_BYZANTIUM",
@@ -67,7 +72,8 @@
         "Voidgloom Seraph"
       ],
       "detect": "dye_wow",
-      "notes": "static"
+      "notes": "static",
+      "subgroup": "Slayer Drops"
     },
     {
       "id": "DYE_CARMINE",
@@ -78,7 +84,8 @@
         "Magmatic sea creatures"
       ],
       "detect": "dye_wow",
-      "notes": "static"
+      "notes": "static",
+      "subgroup": "Fishing"
     },
     {
       "id": "DYE_CELADON",
@@ -89,7 +96,8 @@
         "Bacte / Blobbercyst"
       ],
       "detect": "dye_wow",
-      "notes": "static"
+      "notes": "static",
+      "subgroup": "Other Dyes"
     },
     {
       "id": "DYE_CELESTE",
@@ -100,7 +108,8 @@
         "Sven Packmaster"
       ],
       "detect": "dye_wow",
-      "notes": "static"
+      "notes": "static",
+      "subgroup": "Slayer Drops"
     },
     {
       "id": "DYE_CHOCOLATE",
@@ -112,7 +121,8 @@
         "Chocolate Factory shop"
       ],
       "detect": "dye_wow",
-      "notes": "static"
+      "notes": "static",
+      "subgroup": "Other Dyes"
     },
     {
       "id": "DYE_COPPER",
@@ -123,7 +133,8 @@
         "Garden visitors"
       ],
       "detect": "dye_wow",
-      "notes": "static"
+      "notes": "static",
+      "subgroup": "Farming / Garden"
     },
     {
       "id": "DYE_CYCLAMEN",
@@ -134,7 +145,8 @@
         "Crimson Isle mobs"
       ],
       "detect": "dye_wow",
-      "notes": "static"
+      "notes": "static",
+      "subgroup": "Crimson Isle"
     },
     {
       "id": "DYE_DARK_PURPLE",
@@ -145,7 +157,8 @@
         "Dark Auction"
       ],
       "detect": "dye_wow",
-      "notes": "static"
+      "notes": "static",
+      "subgroup": "Other Dyes"
     },
     {
       "id": "DYE_DUNG",
@@ -157,7 +170,8 @@
         "Garden pests / Field Mouse / Lunar Moth"
       ],
       "detect": "dye_wow",
-      "notes": "static"
+      "notes": "static",
+      "subgroup": "Farming / Garden"
     },
     {
       "id": "DYE_EMERALD",
@@ -168,7 +182,8 @@
         "Critter Safari"
       ],
       "detect": "dye_wow",
-      "notes": "static"
+      "notes": "static",
+      "subgroup": "Other Dyes"
     },
     {
       "id": "DYE_FLAME",
@@ -179,7 +194,8 @@
         "Inferno Demonlord"
       ],
       "detect": "dye_wow",
-      "notes": "static"
+      "notes": "static",
+      "subgroup": "Slayer Drops"
     },
     {
       "id": "DYE_FOSSIL",
@@ -190,7 +206,8 @@
         "Suspicious Scrap"
       ],
       "detect": "dye_wow",
-      "notes": "static"
+      "notes": "static",
+      "subgroup": "Other Dyes"
     },
     {
       "id": "DYE_FROSTBITTEN",
@@ -201,7 +218,8 @@
         "Glacite corpses"
       ],
       "detect": "dye_wow",
-      "notes": "static"
+      "notes": "static",
+      "subgroup": "Mining"
     },
     {
       "id": "DYE_HOLLY",
@@ -212,7 +230,8 @@
         "Red Gifts"
       ],
       "detect": "dye_wow",
-      "notes": "static"
+      "notes": "static",
+      "subgroup": "Other Dyes"
     },
     {
       "id": "DYE_ICEBERG",
@@ -223,7 +242,8 @@
         "Frozen sea creatures"
       ],
       "detect": "dye_wow",
-      "notes": "static"
+      "notes": "static",
+      "subgroup": "Fishing"
     },
     {
       "id": "DYE_JADE",
@@ -234,7 +254,8 @@
         "Crystal Nucleus"
       ],
       "detect": "dye_wow",
-      "notes": "static"
+      "notes": "static",
+      "subgroup": "Mining"
     },
     {
       "id": "DYE_LIVID",
@@ -246,7 +267,8 @@
         "Master Mode Floor V Bedrock Chest"
       ],
       "detect": "dye_wow",
-      "notes": "static"
+      "notes": "static",
+      "subgroup": "Dungeons"
     },
     {
       "id": "DYE_MANGO",
@@ -257,7 +279,8 @@
         "Fig / Mangrove / Helix tree gifts"
       ],
       "detect": "dye_wow",
-      "notes": "static"
+      "notes": "static",
+      "subgroup": "Other Dyes"
     },
     {
       "id": "DYE_MATCHA",
@@ -268,7 +291,8 @@
         "Revenant Horror"
       ],
       "detect": "dye_wow",
-      "notes": "static"
+      "notes": "static",
+      "subgroup": "Slayer Drops"
     },
     {
       "id": "DYE_MIDNIGHT",
@@ -279,7 +303,8 @@
         "Various rare sources"
       ],
       "detect": "dye_wow",
-      "notes": "static"
+      "notes": "static",
+      "subgroup": "Other Dyes"
     },
     {
       "id": "DYE_MOCHA",
@@ -290,7 +315,8 @@
         "Various rare sources"
       ],
       "detect": "dye_wow",
-      "notes": "static"
+      "notes": "static",
+      "subgroup": "Other Dyes"
     },
     {
       "id": "DYE_MYTHOLOGICAL",
@@ -302,7 +328,8 @@
         "Mythological Ritual"
       ],
       "detect": "dye_wow",
-      "notes": "static"
+      "notes": "static",
+      "subgroup": "Diana / Mythos"
     },
     {
       "id": "DYE_NADESHIKO",
@@ -313,7 +340,8 @@
         "Various rare sources"
       ],
       "detect": "dye_wow",
-      "notes": "static"
+      "notes": "static",
+      "subgroup": "Other Dyes"
     },
     {
       "id": "DYE_NECRON",
@@ -325,7 +353,8 @@
         "Master Mode Floor VII Bedrock Chest"
       ],
       "detect": "dye_wow",
-      "notes": "static"
+      "notes": "static",
+      "subgroup": "Dungeons"
     },
     {
       "id": "DYE_NYANZA",
@@ -336,7 +365,8 @@
         "Various rare sources"
       ],
       "detect": "dye_wow",
-      "notes": "static"
+      "notes": "static",
+      "subgroup": "Other Dyes"
     },
     {
       "id": "DYE_PEARLESCENT",
@@ -347,7 +377,8 @@
         "Various rare sources"
       ],
       "detect": "dye_wow",
-      "notes": "static"
+      "notes": "static",
+      "subgroup": "Other Dyes"
     },
     {
       "id": "DYE_PELT",
@@ -358,7 +389,8 @@
         "Various rare sources"
       ],
       "detect": "dye_wow",
-      "notes": "static"
+      "notes": "static",
+      "subgroup": "Other Dyes"
     },
     {
       "id": "DYE_PERIWINKLE",
@@ -369,7 +401,8 @@
         "Various rare sources"
       ],
       "detect": "dye_wow",
-      "notes": "static"
+      "notes": "static",
+      "subgroup": "Other Dyes"
     },
     {
       "id": "DYE_PURE_BLACK",
@@ -380,7 +413,8 @@
         "Various rare sources"
       ],
       "detect": "dye_wow",
-      "notes": "static"
+      "notes": "static",
+      "subgroup": "Other Dyes"
     },
     {
       "id": "DYE_PURE_BLUE",
@@ -391,7 +425,8 @@
         "Various rare sources"
       ],
       "detect": "dye_wow",
-      "notes": "static"
+      "notes": "static",
+      "subgroup": "Other Dyes"
     },
     {
       "id": "DYE_PURE_WHITE",
@@ -402,7 +437,8 @@
         "Various rare sources"
       ],
       "detect": "dye_wow",
-      "notes": "static"
+      "notes": "static",
+      "subgroup": "Other Dyes"
     },
     {
       "id": "DYE_PURE_YELLOW",
@@ -413,7 +449,8 @@
         "Various rare sources"
       ],
       "detect": "dye_wow",
-      "notes": "static"
+      "notes": "static",
+      "subgroup": "Other Dyes"
     },
     {
       "id": "DYE_SANGRIA",
@@ -424,7 +461,8 @@
         "Riftstalker Bloodfiend"
       ],
       "detect": "dye_wow",
-      "notes": "static"
+      "notes": "static",
+      "subgroup": "Other Dyes"
     },
     {
       "id": "DYE_SECRET",
@@ -435,7 +473,8 @@
         "Dungeon secrets"
       ],
       "detect": "dye_wow",
-      "notes": "static"
+      "notes": "static",
+      "subgroup": "Dungeons"
     },
     {
       "id": "DYE_TREASURE",
@@ -446,7 +485,8 @@
         "Treasure / fishing"
       ],
       "detect": "dye_wow",
-      "notes": "static"
+      "notes": "static",
+      "subgroup": "Fishing"
     },
     {
       "id": "DYE_WILD_STRAWBERRY",
@@ -457,7 +497,8 @@
         "Various rare sources"
       ],
       "detect": "dye_wow",
-      "notes": "static"
+      "notes": "static",
+      "subgroup": "Other Dyes"
     },
     {
       "id": "TENTACLE_DYE",
@@ -469,7 +510,8 @@
         "Fishing"
       ],
       "detect": "dye_wow",
-      "notes": "static"
+      "notes": "static",
+      "subgroup": "Fishing"
     },
     {
       "id": "DYE_AURORA",
@@ -480,7 +522,8 @@
         "Animated dye"
       ],
       "detect": "dye_wow",
-      "notes": "animated"
+      "notes": "animated",
+      "subgroup": "Other Dyes"
     },
     {
       "id": "DYE_BEACH",
@@ -491,7 +534,8 @@
         "Animated dye"
       ],
       "detect": "dye_wow",
-      "notes": "animated"
+      "notes": "animated",
+      "subgroup": "Other Dyes"
     },
     {
       "id": "DYE_BLACK_ICE",
@@ -502,7 +546,8 @@
         "Animated dye"
       ],
       "detect": "dye_wow",
-      "notes": "animated"
+      "notes": "animated",
+      "subgroup": "Other Dyes"
     },
     {
       "id": "DYE_BLACK_OPAL",
@@ -513,7 +558,8 @@
         "Animated dye"
       ],
       "detect": "dye_wow",
-      "notes": "animated"
+      "notes": "animated",
+      "subgroup": "Other Dyes"
     },
     {
       "id": "DYE_CHARCOAL",
@@ -524,7 +570,8 @@
         "Animated dye"
       ],
       "detect": "dye_wow",
-      "notes": "animated"
+      "notes": "animated",
+      "subgroup": "Other Dyes"
     },
     {
       "id": "DYE_DUSK",
@@ -535,7 +582,8 @@
         "Animated dye"
       ],
       "detect": "dye_wow",
-      "notes": "animated"
+      "notes": "animated",
+      "subgroup": "Other Dyes"
     },
     {
       "id": "DYE_FOREST",
@@ -546,7 +594,8 @@
         "Animated dye"
       ],
       "detect": "dye_wow",
-      "notes": "animated"
+      "notes": "animated",
+      "subgroup": "Other Dyes"
     },
     {
       "id": "DYE_FROG",
@@ -557,7 +606,8 @@
         "Animated dye"
       ],
       "detect": "dye_wow",
-      "notes": "animated"
+      "notes": "animated",
+      "subgroup": "Other Dyes"
     },
     {
       "id": "DYE_HELLEBORE",
@@ -568,7 +618,8 @@
         "Animated dye"
       ],
       "detect": "dye_wow",
-      "notes": "animated"
+      "notes": "animated",
+      "subgroup": "Other Dyes"
     },
     {
       "id": "DYE_JERRY",
@@ -580,7 +631,8 @@
         "Mayor Jerry"
       ],
       "detect": "dye_wow",
-      "notes": "animated"
+      "notes": "animated",
+      "subgroup": "Events"
     },
     {
       "id": "DYE_KINGFISHER",
@@ -591,7 +643,8 @@
         "Animated dye"
       ],
       "detect": "dye_wow",
-      "notes": "animated"
+      "notes": "animated",
+      "subgroup": "Fishing"
     },
     {
       "id": "DYE_LAVA",
@@ -602,7 +655,8 @@
         "Animated dye"
       ],
       "detect": "dye_wow",
-      "notes": "animated"
+      "notes": "animated",
+      "subgroup": "Other Dyes"
     },
     {
       "id": "DYE_LUCKY",
@@ -613,7 +667,8 @@
         "Animated dye"
       ],
       "detect": "dye_wow",
-      "notes": "animated"
+      "notes": "animated",
+      "subgroup": "Other Dyes"
     },
     {
       "id": "DYE_MARINE",
@@ -624,7 +679,8 @@
         "Animated dye"
       ],
       "detect": "dye_wow",
-      "notes": "animated"
+      "notes": "animated",
+      "subgroup": "Other Dyes"
     },
     {
       "id": "DYE_OASIS",
@@ -635,7 +691,8 @@
         "Animated dye"
       ],
       "detect": "dye_wow",
-      "notes": "animated"
+      "notes": "animated",
+      "subgroup": "Other Dyes"
     },
     {
       "id": "DYE_OCEAN",
@@ -646,7 +703,8 @@
         "Animated dye"
       ],
       "detect": "dye_wow",
-      "notes": "animated"
+      "notes": "animated",
+      "subgroup": "Other Dyes"
     },
     {
       "id": "DYE_PASTEL_SKY",
@@ -657,7 +715,8 @@
         "Animated dye"
       ],
       "detect": "dye_wow",
-      "notes": "animated"
+      "notes": "animated",
+      "subgroup": "Other Dyes"
     },
     {
       "id": "DYE_PORTAL",
@@ -668,7 +727,8 @@
         "Animated dye"
       ],
       "detect": "dye_wow",
-      "notes": "animated"
+      "notes": "animated",
+      "subgroup": "Other Dyes"
     },
     {
       "id": "DYE_RED_TULIP",
@@ -679,7 +739,8 @@
         "Animated dye"
       ],
       "detect": "dye_wow",
-      "notes": "animated"
+      "notes": "animated",
+      "subgroup": "Other Dyes"
     },
     {
       "id": "DYE_ROSE",
@@ -690,7 +751,8 @@
         "Animated dye"
       ],
       "detect": "dye_wow",
-      "notes": "animated"
+      "notes": "animated",
+      "subgroup": "Other Dyes"
     },
     {
       "id": "DYE_SLUDGE",
@@ -701,7 +763,8 @@
         "Animated dye"
       ],
       "detect": "dye_wow",
-      "notes": "animated"
+      "notes": "animated",
+      "subgroup": "Other Dyes"
     },
     {
       "id": "DYE_SNOWFLAKE",
@@ -713,7 +776,8 @@
         "Winter events"
       ],
       "detect": "dye_wow",
-      "notes": "animated"
+      "notes": "animated",
+      "subgroup": "Events"
     },
     {
       "id": "DYE_SPIRIT",
@@ -725,7 +789,8 @@
         "Dungeons"
       ],
       "detect": "dye_wow",
-      "notes": "animated"
+      "notes": "animated",
+      "subgroup": "Dungeons"
     },
     {
       "id": "DYE_SPOOKY",
@@ -737,7 +802,8 @@
         "Spooky Festival"
       ],
       "detect": "dye_wow",
-      "notes": "animated"
+      "notes": "animated",
+      "subgroup": "Events"
     },
     {
       "id": "DYE_SUNFLOWER",
@@ -748,7 +814,8 @@
         "Animated dye"
       ],
       "detect": "dye_wow",
-      "notes": "animated"
+      "notes": "animated",
+      "subgroup": "Other Dyes"
     },
     {
       "id": "DYE_SUNSET",
@@ -759,7 +826,8 @@
         "Animated dye"
       ],
       "detect": "dye_wow",
-      "notes": "animated"
+      "notes": "animated",
+      "subgroup": "Other Dyes"
     },
     {
       "id": "DYE_WARDEN",
@@ -770,7 +838,8 @@
         "Animated dye / Revenant"
       ],
       "detect": "dye_wow",
-      "notes": "animated"
+      "notes": "animated",
+      "subgroup": "Slayer Drops"
     }
   ]
 }

@@ -4,6 +4,7 @@ import com.blazepack.alldrops.AllDropsClient
 import com.blazepack.alldrops.catalog.DropCatalog
 import com.blazepack.alldrops.progress.DropHistoryStore
 import com.blazepack.alldrops.progress.HistoryEntry
+import com.blazepack.alldrops.progress.PriceStore
 import com.blazepack.alldrops.progress.ProgressStore
 import com.blazepack.alldrops.progress.SettingsStore
 import net.fabricmc.fabric.api.client.message.v1.ClientReceiveMessageEvents
@@ -106,7 +107,7 @@ object DropDetector {
                 rarity = entry.safeRarity,
                 source = source,
                 at = System.currentTimeMillis(),
-                estimatedValue = 0.0,
+                estimatedValue = PriceStore.get(entry.safeId),
             ),
         )
         if (first) {

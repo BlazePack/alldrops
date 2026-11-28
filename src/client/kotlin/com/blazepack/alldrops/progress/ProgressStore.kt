@@ -92,4 +92,10 @@ object ProgressStore {
     fun obtainedCount(): Int = obtainedMap().size
 
     fun get(id: String): ObtainedEntry? = obtainedMap()[id]
+
+    /** Wipe all obtained marks for every profile. */
+    fun clearAll() {
+        profiles.clear()
+        save()
+    }
 }
