@@ -7,22 +7,49 @@ import net.fabricmc.loader.api.FabricLoader
 import java.io.InputStreamReader
 import java.nio.charset.StandardCharsets
 
+/**
+ * Gson does not apply Kotlin default parameter values — missing JSON fields become null.
+ * Keep list fields nullable and normalize after parse.
+ */
 data class DropEntry(
-    val id: String,
-    val name: String,
-    val category: String,
-    val rarity: String,
-    val sources: List<String> = emptyList(),
-    val chatAliases: List<String> = emptyList(),
-    val detect: String = "magic_find",
+    val id: String? = null,
+    val name: String? = null,
+    val category: String? = null,
+    val rarity: String? = null,
+    val sources: List<String>? = null,
+    val chatAliases: List<String>? = null,
+    val detect: String? = null,
     val notes: String? = null,
-)
+) {
+    fun normalized(): DropEntry? {
+        val safeId = id?.takeIf { it.isNotBlank() } ?: return null
+        val safeName = name?.takeIf { it.isNotBlank() } ?: return null
+        return DropEntry(
+            id = safeId,
+            name = safeName,
+            category = category ?: "misc",
+            rarity = rarity ?: "UNKNOWN",
+            sources = sources.orEmpty(),
+            chatAliases = chatAliases.orEmpty(),
+            detect = detect ?: "magic_find",
+            notes = notes,
+        )
+    }
+
+    val safeId: String get() = id.orEmpty()
+    val safeName: String get() = name.orEmpty()
+    val safeCategory: String get() = category ?: "misc"
+    val safeRarity: String get() = rarity ?: "UNKNOWN"
+    val safeSources: List<String> get() = sources.orEmpty()
+    val safeAliases: List<String> get() = chatAliases.orEmpty()
+    val safeDetect: String get() = detect ?: "magic_find"
+}
 
 data class CategoryFile(
-    val category: String,
-    val label: String,
+    val category: String? = null,
+    val label: String? = null,
     val description: String? = null,
-    val entries: List<DropEntry> = emptyList(),
+    val entries: List<DropEntry>? = null,
 )
 
 object DropCatalog {
@@ -43,13 +70,22 @@ object DropCatalog {
             return
         }
 
-        indexStream.use { stream ->
-            val index = gson.fromJson(InputStreamReader(stream, StandardCharsets.UTF_8), JsonObject::class.java)
-            val categories = index.getAsJsonArray("categories") ?: return
-            for (el in categories) {
-                val file = el.asJsonObject.get("file").asString
-                loadCategory(file)
+        try {
+            indexStream.use { stream ->
+                val index = gson.fromJson(InputStreamReader(stream, StandardCharsets.UTF_8), JsonObject::class.java)
+                val categories = index?.getAsJsonArray("categories")
+                if (categories == null) {
+                    AllDropsClient.LOGGER.warn("Drop catalog index missing categories array")
+                    return
+                }
+                for (el in categories) {
+                    val file = el.asJsonObject.get("file")?.asString ?: continue
+                    loadCategory(file)
+                }
             }
+        } catch (e: Exception) {
+            AllDropsClient.LOGGER.error("Failed to load drop catalog index", e)
+            return
         }
 
         AllDropsClient.LOGGER.info("Loaded {} drop entries", byId.size)
@@ -58,24 +94,33 @@ object DropCatalog {
     private fun loadCategory(fileName: String) {
         val stream = openResource("data/alldrops/drops/$fileName")
             ?: openDevFallback(fileName)
-            ?: return
-        stream.use {
-            val cat = gson.fromJson(InputStreamReader(it, StandardCharsets.UTF_8), CategoryFile::class.java)
-            val list = byCategory.getOrPut(cat.category) { mutableListOf() }
-            for (entry in cat.entries) {
-                if (byId.containsKey(entry.id)) {
-                    // Same id can appear in source tab + dyes tab — keep first, still index aliases
-                } else {
-                    byId[entry.id] = entry
-                    list += entry
-                }
-                indexName(entry.name, entry.id)
-                entry.chatAliases.forEach { alias -> indexName(alias, entry.id) }
+            ?: run {
+                AllDropsClient.LOGGER.warn("Missing drop catalog file: {}", fileName)
+                return
             }
+        try {
+            stream.use {
+                val cat = gson.fromJson(InputStreamReader(it, StandardCharsets.UTF_8), CategoryFile::class.java)
+                    ?: return
+                val categoryKey = cat.category ?: fileName.removeSuffix(".json")
+                val list = byCategory.getOrPut(categoryKey) { mutableListOf() }
+                for (raw in cat.entries.orEmpty()) {
+                    val entry = raw.normalized() ?: continue
+                    if (!byId.containsKey(entry.safeId)) {
+                        byId[entry.safeId] = entry
+                        list += entry
+                    }
+                    indexName(entry.safeName, entry.safeId)
+                    entry.safeAliases.forEach { alias -> indexName(alias, entry.safeId) }
+                }
+            }
+        } catch (e: Exception) {
+            AllDropsClient.LOGGER.error("Failed to load drop catalog file {}", fileName, e)
         }
     }
 
     private fun indexName(name: String, id: String) {
+        if (name.isBlank()) return
         nameIndex[name.lowercase()] = id
     }
 
@@ -92,7 +137,6 @@ object DropCatalog {
         for (p in candidates) {
             if (p.toFile().isFile) return p.toFile().inputStream()
         }
-        // Workspace-relative when gradle run from repo root
         val local = java.io.File("data/drops/$fileName")
         return if (local.isFile) local.inputStream() else null
     }
