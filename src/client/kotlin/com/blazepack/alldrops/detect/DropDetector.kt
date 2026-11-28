@@ -93,9 +93,9 @@ object DropDetector {
             AllDropsClient.LOGGER.debug("Untracked rare drop ({}): {}", source, displayName)
             return
         }
-        val first = ProgressStore.markObtained(entry.id)
+        val first = ProgressStore.markObtained(entry.safeId)
         if (first) {
-            AllDropsClient.LOGGER.info("New collection unlock: {} ({})", entry.name, entry.id)
+            AllDropsClient.LOGGER.info("New collection unlock: {} ({})", entry.safeName, entry.safeId)
             // TODO: toast + particles + GUI refresh
         }
     }

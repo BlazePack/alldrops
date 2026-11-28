@@ -42,7 +42,7 @@ class CollectionScreen : Screen(Component.literal("AllDrops")) {
         if (active == "overview") {
             for (cat in DropCatalog.categories().sorted()) {
                 val entries = DropCatalog.entriesIn(cat)
-                val got = entries.count { ProgressStore.isObtained(it.id) }
+                val got = entries.count { ProgressStore.isObtained(it.safeId) }
                 graphics.text(
                     font,
                     "${cat.replaceFirstChar { it.titlecase() }}: $got / ${entries.size}",
@@ -55,10 +55,10 @@ class CollectionScreen : Screen(Component.literal("AllDrops")) {
             }
         } else {
             for (entry in DropCatalog.entriesIn(active)) {
-                val obtained = ProgressStore.isObtained(entry.id)
-                val color = if (obtained) rarityColor(entry.rarity) else 0x3A4550
+                val obtained = ProgressStore.isObtained(entry.safeId)
+                val color = if (obtained) rarityColor(entry.safeRarity) else 0x3A4550
                 val mark = if (obtained) "+" else "-"
-                graphics.text(font, "$mark ${entry.name}", 40, y, color)
+                graphics.text(font, "$mark ${entry.safeName}", 40, y, color)
                 y += 12
                 if (y > height - 40) break
             }
