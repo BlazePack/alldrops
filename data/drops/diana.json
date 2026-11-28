@@ -1,0 +1,157 @@
+{
+  "category": "diana",
+  "label": "Diana / Mythological",
+  "description": "Rare drops from Mythological Ritual burrows and Diana mobs.",
+  "entries": [
+    {
+      "id": "MINOS_RELIC",
+      "name": "Minos Relic",
+      "category": "diana",
+      "rarity": "EPIC",
+      "sources": [
+        "Minos Inquisitor"
+      ],
+      "detect": "magic_find",
+      "subgroup": "Mythological Ritual"
+    },
+    {
+      "id": "DAEDALUS_STICK",
+      "name": "Daedalus Stick",
+      "category": "diana",
+      "rarity": "LEGENDARY",
+      "sources": [
+        "Minotaur"
+      ],
+      "detect": "magic_find",
+      "subgroup": "Minotaur"
+    },
+    {
+      "id": "ULTIMATE_CHIMERA;1",
+      "name": "Enchanted Book (Chimera I)",
+      "category": "diana",
+      "rarity": "LEGENDARY",
+      "sources": [
+        "Minos Inquisitor"
+      ],
+      "chatAliases": [
+        "Enchanted Book (Chimera I)",
+        "Chimera I"
+      ],
+      "detect": "magic_find",
+      "subgroup": "Enchanted Books"
+    },
+    {
+      "id": "CROWN_OF_GREED",
+      "name": "Crown of Greed",
+      "category": "diana",
+      "rarity": "LEGENDARY",
+      "sources": [
+        "Mythological Ritual"
+      ],
+      "detect": "magic_find",
+      "subgroup": "Mythological Ritual"
+    },
+    {
+      "id": "DWARF_TURTLE_SHELMET",
+      "name": "Dwarf Turtle Shelmet",
+      "category": "diana",
+      "rarity": "RARE",
+      "sources": [
+        "Mythological Ritual"
+      ],
+      "detect": "magic_find",
+      "subgroup": "Mythological Ritual"
+    },
+    {
+      "id": "CROCHET_TIGER_PLUSHIE",
+      "name": "Crochet Tiger Plushie",
+      "category": "diana",
+      "rarity": "RARE",
+      "sources": [
+        "Mythological Ritual"
+      ],
+      "detect": "magic_find",
+      "subgroup": "Mythological Ritual"
+    },
+    {
+      "id": "ANTIQUE_REMEDIES",
+      "name": "Antique Remedies",
+      "category": "diana",
+      "rarity": "EPIC",
+      "sources": [
+        "Mythological Ritual"
+      ],
+      "detect": "magic_find",
+      "subgroup": "Mythological Ritual"
+    },
+    {
+      "id": "WASHED_UP_SOUVENIR",
+      "name": "Washed-up Souvenir",
+      "category": "diana",
+      "rarity": "RARE",
+      "sources": [
+        "Mythological Ritual"
+      ],
+      "detect": "magic_find",
+      "subgroup": "Mythological Ritual"
+    },
+    {
+      "id": "FATEFUL_STINGER",
+      "name": "Fateful Stinger",
+      "category": "diana",
+      "rarity": "EPIC",
+      "sources": [
+        "Mythological Ritual"
+      ],
+      "detect": "magic_find",
+      "subgroup": "Mythological Ritual"
+    },
+    {
+      "id": "MANTI_CORE",
+      "name": "Manti-core",
+      "category": "diana",
+      "rarity": "EPIC",
+      "sources": [
+        "Mythological Ritual"
+      ],
+      "chatAliases": [
+        "Manti-core"
+      ],
+      "detect": "magic_find",
+      "subgroup": "Mythological Ritual"
+    },
+    {
+      "id": "SHIMMERING_WOOL",
+      "name": "Shimmering Wool",
+      "category": "diana",
+      "rarity": "RARE",
+      "sources": [
+        "Mythological Ritual"
+      ],
+      "detect": "magic_find",
+      "subgroup": "Mythological Ritual"
+    },
+    {
+      "id": "HILT_OF_REVELATIONS",
+      "name": "Hilt of Revelations",
+      "category": "diana",
+      "rarity": "EPIC",
+      "sources": [
+        "Mythological Ritual"
+      ],
+      "detect": "magic_find",
+      "subgroup": "Mythological Ritual"
+    },
+    {
+      "id": "CRETAN_URN",
+      "name": "Cretan Urn",
+      "category": "diana",
+      "rarity": "RARE",
+      "sources": [
+        "Mythological Ritual"
+      ],
+      "detect": "magic_find",
+      "subgroup": "Mythological Ritual"
+    }
+  ]
+}

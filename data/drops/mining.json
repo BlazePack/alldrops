@@ -1,0 +1,78 @@
+{
+  "category": "mining",
+  "label": "Mining",
+  "description": "Crystal Hollows ghosts, Glacite Mineshafts, nucleus, and mining dyes.",
+  "entries": [
+    {
+      "id": "SORROW",
+      "name": "Sorrow",
+      "category": "mining",
+      "rarity": "LEGENDARY",
+      "sources": [
+        "Ghosts (Crystal Hollows)"
+      ],
+      "detect": "magic_find",
+      "subgroup": "Crystal Hollows Ghosts"
+    },
+    {
+      "id": "PLASMA",
+      "name": "Plasma",
+      "category": "mining",
+      "rarity": "RARE",
+      "sources": [
+        "Ghosts"
+      ],
+      "detect": "magic_find",
+      "subgroup": "Crystal Hollows Ghosts"
+    },
+    {
+      "id": "VOLTA",
+      "name": "Volta",
+      "category": "mining",
+      "rarity": "RARE",
+      "sources": [
+        "Ghosts"
+      ],
+      "detect": "magic_find",
+      "subgroup": "Crystal Hollows Ghosts"
+    },
+    {
+      "id": "GHOSTLY_BOOTS",
+      "name": "Ghostly Boots",
+      "category": "mining",
+      "rarity": "EPIC",
+      "sources": [
+        "Ghosts"
+      ],
+      "chatAliases": [
+        "Ghost Boots"
+      ],
+      "detect": "magic_find",
+      "notes": "Confirm internal id (GHOST_BOOTS vs GHOSTLY_BOOTS)",
+      "subgroup": "Crystal Hollows Ghosts"
+    },
+    {
+      "id": "DIVAN_FRAGMENT",
+      "name": "Divan's Fragment",
+      "category": "mining",
+      "rarity": "EPIC",
+      "sources": [
+        "Crystal Hollows"
+      ],
+      "detect": "magic_find",
+      "subgroup": "Crystal Hollows"
+    },
+    {
+      "id": "AUTOMATON_PARTS",
+      "name": "Automaton Parts",
+      "category": "mining",
+      "rarity": "RARE",
+      "sources": [
+        "Crystal Hollows automatons"
+      ],
+      "detect": "magic_find",
+      "notes": "Placeholder \u2014 expand into specific part ids",
+      "subgroup": "Automatons"
+    }
+  ]
+}
