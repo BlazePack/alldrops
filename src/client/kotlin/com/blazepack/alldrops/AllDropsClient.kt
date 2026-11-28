@@ -2,7 +2,9 @@ package com.blazepack.alldrops
 
 import com.blazepack.alldrops.catalog.DropCatalog
 import com.blazepack.alldrops.detect.DropDetector
-import com.blazepack.alldrops.gui.CollectionScreen
+import com.blazepack.alldrops.gui.RareTrackScreen
+import com.blazepack.alldrops.progress.DropHistoryStore
+import com.blazepack.alldrops.progress.SettingsStore
 import net.fabricmc.api.ClientModInitializer
 import net.fabricmc.fabric.api.client.command.v2.ClientCommandRegistrationCallback
 import net.fabricmc.fabric.api.client.command.v2.ClientCommands
@@ -13,11 +15,13 @@ object AllDropsClient : ClientModInitializer {
     val LOGGER = LoggerFactory.getLogger("AllDrops")
 
     override fun onInitializeClient() {
+        SettingsStore.load()
         DropCatalog.load()
+        DropHistoryStore.load()
         DropDetector.register()
         registerCommands()
         LOGGER.info(
-            "AllDrops ready — {} catalog entries across {} categories",
+            "RareTrack ready — {} catalog entries across {} categories",
             DropCatalog.entryCount(),
             DropCatalog.categoryCount(),
         )
@@ -25,15 +29,22 @@ object AllDropsClient : ClientModInitializer {
 
     private fun registerCommands() {
         ClientCommandRegistrationCallback.EVENT.register { dispatcher, _ ->
-            dispatcher.register(
-                ClientCommands.literal("alldrops").executes {
-                    val mc = Minecraft.getInstance()
-                    mc.execute {
-                        mc.setScreenAndShow(CollectionScreen())
-                    }
-                    1
-                },
-            )
+            val open = ClientCommands.literal("alldrops").executes {
+                openUi()
+                1
+            }
+            dispatcher.register(open)
+            dispatcher.register(ClientCommands.literal("raretrack").executes {
+                openUi()
+                1
+            })
+        }
+    }
+
+    private fun openUi() {
+        val mc = Minecraft.getInstance()
+        mc.execute {
+            mc.setScreenAndShow(RareTrackScreen())
         }
     }
 }

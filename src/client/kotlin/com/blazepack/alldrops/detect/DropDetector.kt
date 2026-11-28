@@ -2,7 +2,10 @@ package com.blazepack.alldrops.detect
 
 import com.blazepack.alldrops.AllDropsClient
 import com.blazepack.alldrops.catalog.DropCatalog
+import com.blazepack.alldrops.progress.DropHistoryStore
+import com.blazepack.alldrops.progress.HistoryEntry
 import com.blazepack.alldrops.progress.ProgressStore
+import com.blazepack.alldrops.progress.SettingsStore
 import net.fabricmc.fabric.api.client.message.v1.ClientReceiveMessageEvents
 import net.minecraft.client.Minecraft
 import java.util.regex.Pattern
@@ -88,15 +91,27 @@ object DropDetector {
     }
 
     private fun complete(displayName: String, source: String) {
+        if (!SettingsStore.settings.trackingEnabled) return
         val entry = DropCatalog.resolveByChatName(displayName)
         if (entry == null) {
             AllDropsClient.LOGGER.debug("Untracked rare drop ({}): {}", source, displayName)
             return
         }
         val first = ProgressStore.markObtained(entry.safeId)
+        DropHistoryStore.record(
+            HistoryEntry(
+                id = entry.safeId,
+                name = entry.safeName,
+                category = entry.safeCategory,
+                rarity = entry.safeRarity,
+                source = source,
+                at = System.currentTimeMillis(),
+                estimatedValue = 0.0,
+            ),
+        )
         if (first) {
             AllDropsClient.LOGGER.info("New collection unlock: {} ({})", entry.safeName, entry.safeId)
-            // TODO: toast + particles + GUI refresh
+            // TODO: toast + particles when notificationsEnabled
         }
     }
 

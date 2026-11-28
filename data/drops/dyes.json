@@ -108,7 +108,8 @@
       "category": "dyes",
       "rarity": "EPIC",
       "sources": [
-        "Chocolate Shop"
+        "Chocolate Shop",
+        "Chocolate Factory shop"
       ],
       "detect": "dye_wow",
       "notes": "static"
@@ -152,7 +153,8 @@
       "category": "dyes",
       "rarity": "LEGENDARY",
       "sources": [
-        "Garden pests"
+        "Garden pests",
+        "Garden pests / Field Mouse / Lunar Moth"
       ],
       "detect": "dye_wow",
       "notes": "static"
@@ -240,7 +242,8 @@
       "category": "dyes",
       "rarity": "EPIC",
       "sources": [
-        "MM Floor V Bedrock Chest"
+        "MM Floor V Bedrock Chest",
+        "Master Mode Floor V Bedrock Chest"
       ],
       "detect": "dye_wow",
       "notes": "static"
@@ -295,7 +298,8 @@
       "category": "dyes",
       "rarity": "LEGENDARY",
       "sources": [
-        "Diana / Mythological Ritual"
+        "Diana / Mythological Ritual",
+        "Mythological Ritual"
       ],
       "detect": "dye_wow",
       "notes": "static"
@@ -317,7 +321,8 @@
       "category": "dyes",
       "rarity": "LEGENDARY",
       "sources": [
-        "MM Floor VII Bedrock Chest"
+        "MM Floor VII Bedrock Chest",
+        "Master Mode Floor VII Bedrock Chest"
       ],
       "detect": "dye_wow",
       "notes": "static"
@@ -460,7 +465,8 @@
       "category": "dyes",
       "rarity": "LEGENDARY",
       "sources": [
-        "Fishing / sea creatures"
+        "Fishing / sea creatures",
+        "Fishing"
       ],
       "detect": "dye_wow",
       "notes": "static"
@@ -570,7 +576,8 @@
       "category": "dyes",
       "rarity": "LEGENDARY",
       "sources": [
-        "Animated dye / Mayor Jerry"
+        "Animated dye / Mayor Jerry",
+        "Mayor Jerry"
       ],
       "detect": "dye_wow",
       "notes": "animated"
@@ -702,7 +709,8 @@
       "category": "dyes",
       "rarity": "LEGENDARY",
       "sources": [
-        "Animated dye / winter"
+        "Animated dye / winter",
+        "Winter events"
       ],
       "detect": "dye_wow",
       "notes": "animated"
@@ -713,7 +721,8 @@
       "category": "dyes",
       "rarity": "LEGENDARY",
       "sources": [
-        "Animated dye / dungeons"
+        "Animated dye / dungeons",
+        "Dungeons"
       ],
       "detect": "dye_wow",
       "notes": "animated"
@@ -724,7 +733,8 @@
       "category": "dyes",
       "rarity": "LEGENDARY",
       "sources": [
-        "Animated dye / Spooky Festival"
+        "Animated dye / Spooky Festival",
+        "Spooky Festival"
       ],
       "detect": "dye_wow",
       "notes": "animated"

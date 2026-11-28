@@ -8,7 +8,9 @@
       "name": "Scythe Blade",
       "category": "slayers",
       "rarity": "LEGENDARY",
-      "sources": ["Revenant Horror"],
+      "sources": [
+        "Revenant Horror"
+      ],
       "detect": "magic_find"
     },
     {
@@ -16,8 +18,12 @@
       "name": "Shard of the Shredded",
       "category": "slayers",
       "rarity": "LEGENDARY",
-      "sources": ["Revenant Horror"],
-      "chatAliases": ["Shredded Sinew"],
+      "sources": [
+        "Revenant Horror"
+      ],
+      "chatAliases": [
+        "Shredded Sinew"
+      ],
       "detect": "magic_find"
     },
     {
@@ -25,7 +31,9 @@
       "name": "Severed Hand",
       "category": "slayers",
       "rarity": "EPIC",
-      "sources": ["Revenant Horror"],
+      "sources": [
+        "Revenant Horror"
+      ],
       "detect": "magic_find"
     },
     {
@@ -33,7 +41,9 @@
       "name": "Warden Heart",
       "category": "slayers",
       "rarity": "LEGENDARY",
-      "sources": ["Revenant Horror T5"],
+      "sources": [
+        "Revenant Horror T5"
+      ],
       "detect": "magic_find"
     },
     {
@@ -41,7 +51,9 @@
       "name": "Revenant Catalyst",
       "category": "slayers",
       "rarity": "EPIC",
-      "sources": ["Revenant Horror"],
+      "sources": [
+        "Revenant Horror"
+      ],
       "detect": "magic_find"
     },
     {
@@ -49,7 +61,9 @@
       "name": "Undead Catalyst",
       "category": "slayers",
       "rarity": "RARE",
-      "sources": ["Revenant Horror"],
+      "sources": [
+        "Revenant Horror"
+      ],
       "detect": "magic_find"
     },
     {
@@ -57,7 +71,9 @@
       "name": "Foul Flesh",
       "category": "slayers",
       "rarity": "RARE",
-      "sources": ["Revenant Horror"],
+      "sources": [
+        "Revenant Horror"
+      ],
       "detect": "magic_find"
     },
     {
@@ -65,7 +81,9 @@
       "name": "Pestilence Rune I",
       "category": "slayers",
       "rarity": "RARE",
-      "sources": ["Revenant Horror"],
+      "sources": [
+        "Revenant Horror"
+      ],
       "detect": "magic_find"
     },
     {
@@ -73,7 +91,9 @@
       "name": "Beheaded Horror",
       "category": "slayers",
       "rarity": "EPIC",
-      "sources": ["Revenant Horror"],
+      "sources": [
+        "Revenant Horror"
+      ],
       "detect": "magic_find"
     },
     {
@@ -81,7 +101,9 @@
       "name": "Snake Rune I",
       "category": "slayers",
       "rarity": "LEGENDARY",
-      "sources": ["Tarantula Broodfather"],
+      "sources": [
+        "Tarantula Broodfather"
+      ],
       "detect": "magic_find"
     },
     {
@@ -89,7 +111,9 @@
       "name": "Digested Mosquito",
       "category": "slayers",
       "rarity": "LEGENDARY",
-      "sources": ["Tarantula Broodfather"],
+      "sources": [
+        "Tarantula Broodfather"
+      ],
       "detect": "magic_find"
     },
     {
@@ -97,7 +121,9 @@
       "name": "Shriveled Wasp",
       "category": "slayers",
       "rarity": "EPIC",
-      "sources": ["Tarantula Broodfather"],
+      "sources": [
+        "Tarantula Broodfather"
+      ],
       "detect": "magic_find"
     },
     {
@@ -105,7 +131,9 @@
       "name": "Ensnared Snail",
       "category": "slayers",
       "rarity": "EPIC",
-      "sources": ["Tarantula Broodfather"],
+      "sources": [
+        "Tarantula Broodfather"
+      ],
       "detect": "magic_find"
     },
     {
@@ -113,7 +141,9 @@
       "name": "Primordial Eye",
       "category": "slayers",
       "rarity": "LEGENDARY",
-      "sources": ["Tarantula Broodfather T5"],
+      "sources": [
+        "Tarantula Broodfather T5"
+      ],
       "detect": "magic_find"
     },
     {
@@ -121,7 +151,9 @@
       "name": "Tarantula Talisman",
       "category": "slayers",
       "rarity": "EPIC",
-      "sources": ["Tarantula Broodfather"],
+      "sources": [
+        "Tarantula Broodfather"
+      ],
       "detect": "magic_find"
     },
     {
@@ -129,7 +161,9 @@
       "name": "Fly Swatter",
       "category": "slayers",
       "rarity": "EPIC",
-      "sources": ["Tarantula Broodfather"],
+      "sources": [
+        "Tarantula Broodfather"
+      ],
       "detect": "magic_find"
     },
     {
@@ -137,7 +171,9 @@
       "name": "Overflux Capacitor",
       "category": "slayers",
       "rarity": "EPIC",
-      "sources": ["Sven Packmaster"],
+      "sources": [
+        "Sven Packmaster"
+      ],
       "detect": "magic_find"
     },
     {
@@ -145,7 +181,9 @@
       "name": "Red Claw Egg",
       "category": "slayers",
       "rarity": "EPIC",
-      "sources": ["Sven Packmaster"],
+      "sources": [
+        "Sven Packmaster"
+      ],
       "detect": "magic_find"
     },
     {
@@ -153,7 +191,9 @@
       "name": "Couture Rune I",
       "category": "slayers",
       "rarity": "LEGENDARY",
-      "sources": ["Sven Packmaster"],
+      "sources": [
+        "Sven Packmaster"
+      ],
       "detect": "magic_find"
     },
     {
@@ -161,7 +201,9 @@
       "name": "Grizzly Bait",
       "category": "slayers",
       "rarity": "RARE",
-      "sources": ["Sven Packmaster"],
+      "sources": [
+        "Sven Packmaster"
+      ],
       "detect": "magic_find"
     },
     {
@@ -169,7 +211,9 @@
       "name": "Judgement Core",
       "category": "slayers",
       "rarity": "LEGENDARY",
-      "sources": ["Voidgloom Seraph"],
+      "sources": [
+        "Voidgloom Seraph"
+      ],
       "detect": "magic_find"
     },
     {
@@ -177,7 +221,9 @@
       "name": "End Stone Idol",
       "category": "slayers",
       "rarity": "EPIC",
-      "sources": ["Voidgloom Seraph"],
+      "sources": [
+        "Voidgloom Seraph"
+      ],
       "detect": "magic_find"
     },
     {
@@ -185,7 +231,9 @@
       "name": "Handy Blood Chalice",
       "category": "slayers",
       "rarity": "EPIC",
-      "sources": ["Voidgloom Seraph"],
+      "sources": [
+        "Voidgloom Seraph"
+      ],
       "detect": "magic_find"
     },
     {
@@ -193,7 +241,9 @@
       "name": "Sinseeker Scythe",
       "category": "slayers",
       "rarity": "LEGENDARY",
-      "sources": ["Voidgloom Seraph"],
+      "sources": [
+        "Voidgloom Seraph"
+      ],
       "detect": "magic_find"
     },
     {
@@ -201,7 +251,9 @@
       "name": "Etherwarp Merger",
       "category": "slayers",
       "rarity": "EPIC",
-      "sources": ["Voidgloom Seraph"],
+      "sources": [
+        "Voidgloom Seraph"
+      ],
       "detect": "magic_find"
     },
     {
@@ -209,7 +261,9 @@
       "name": "Endersnake Rune I",
       "category": "slayers",
       "rarity": "LEGENDARY",
-      "sources": ["Voidgloom Seraph"],
+      "sources": [
+        "Voidgloom Seraph"
+      ],
       "detect": "magic_find"
     },
     {
@@ -217,7 +271,9 @@
       "name": "High Class Archfiend Dice",
       "category": "slayers",
       "rarity": "LEGENDARY",
-      "sources": ["Inferno Demonlord"],
+      "sources": [
+        "Inferno Demonlord"
+      ],
       "detect": "magic_find"
     },
     {
@@ -225,7 +281,9 @@
       "name": "Archfiend Dice",
       "category": "slayers",
       "rarity": "EPIC",
-      "sources": ["Inferno Demonlord"],
+      "sources": [
+        "Inferno Demonlord"
+      ],
       "detect": "magic_find"
     },
     {
@@ -233,7 +291,9 @@
       "name": "Gabagool Distillate",
       "category": "slayers",
       "rarity": "RARE",
-      "sources": ["Inferno Demonlord"],
+      "sources": [
+        "Inferno Demonlord"
+      ],
       "detect": "magic_find",
       "notes": "Verify internal id against NEU-REPO"
     },
@@ -242,7 +302,9 @@
       "name": "Wilson's Engineering Plans",
       "category": "slayers",
       "rarity": "LEGENDARY",
-      "sources": ["Inferno Demonlord"],
+      "sources": [
+        "Inferno Demonlord"
+      ],
       "detect": "magic_find"
     },
     {
@@ -250,57 +312,10 @@
       "name": "Subzero Inverter",
       "category": "slayers",
       "rarity": "EPIC",
-      "sources": ["Inferno Demonlord"],
+      "sources": [
+        "Inferno Demonlord"
+      ],
       "detect": "magic_find"
-    },
-    {
-      "id": "DYE_MATCHA",
-      "name": "Matcha Dye",
-      "category": "slayers",
-      "rarity": "LEGENDARY",
-      "sources": ["Revenant Horror"],
-      "detect": "dye_wow",
-      "notes": "Also listed under Dyes tab"
-    },
-    {
-      "id": "DYE_BRICK_RED",
-      "name": "Brick Red Dye",
-      "category": "slayers",
-      "rarity": "LEGENDARY",
-      "sources": ["Tarantula Broodfather"],
-      "detect": "dye_wow"
-    },
-    {
-      "id": "DYE_CELESTE",
-      "name": "Celeste Dye",
-      "category": "slayers",
-      "rarity": "LEGENDARY",
-      "sources": ["Sven Packmaster"],
-      "detect": "dye_wow"
-    },
-    {
-      "id": "DYE_BYZANTIUM",
-      "name": "Byzantium Dye",
-      "category": "slayers",
-      "rarity": "LEGENDARY",
-      "sources": ["Voidgloom Seraph"],
-      "detect": "dye_wow"
-    },
-    {
-      "id": "DYE_FLAME",
-      "name": "Flame Dye",
-      "category": "slayers",
-      "rarity": "LEGENDARY",
-      "sources": ["Inferno Demonlord"],
-      "detect": "dye_wow"
-    },
-    {
-      "id": "DYE_SANGRIA",
-      "name": "Sangria Dye",
-      "category": "slayers",
-      "rarity": "LEGENDARY",
-      "sources": ["Riftstalker Bloodfiend"],
-      "detect": "dye_wow"
     }
   ]
 }

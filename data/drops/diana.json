@@ -8,7 +8,9 @@
       "name": "Minos Relic",
       "category": "diana",
       "rarity": "EPIC",
-      "sources": ["Minos Inquisitor"],
+      "sources": [
+        "Minos Inquisitor"
+      ],
       "detect": "magic_find"
     },
     {
@@ -16,7 +18,9 @@
       "name": "Daedalus Stick",
       "category": "diana",
       "rarity": "LEGENDARY",
-      "sources": ["Minotaur"],
+      "sources": [
+        "Minotaur"
+      ],
       "detect": "magic_find"
     },
     {
@@ -24,8 +28,13 @@
       "name": "Enchanted Book (Chimera I)",
       "category": "diana",
       "rarity": "LEGENDARY",
-      "sources": ["Minos Inquisitor"],
-      "chatAliases": ["Enchanted Book (Chimera I)", "Chimera I"],
+      "sources": [
+        "Minos Inquisitor"
+      ],
+      "chatAliases": [
+        "Enchanted Book (Chimera I)",
+        "Chimera I"
+      ],
       "detect": "magic_find"
     },
     {
@@ -33,7 +42,9 @@
       "name": "Crown of Greed",
       "category": "diana",
       "rarity": "LEGENDARY",
-      "sources": ["Mythological Ritual"],
+      "sources": [
+        "Mythological Ritual"
+      ],
       "detect": "magic_find"
     },
     {
@@ -41,7 +52,9 @@
       "name": "Dwarf Turtle Shelmet",
       "category": "diana",
       "rarity": "RARE",
-      "sources": ["Mythological Ritual"],
+      "sources": [
+        "Mythological Ritual"
+      ],
       "detect": "magic_find"
     },
     {
@@ -49,7 +62,9 @@
       "name": "Crochet Tiger Plushie",
       "category": "diana",
       "rarity": "RARE",
-      "sources": ["Mythological Ritual"],
+      "sources": [
+        "Mythological Ritual"
+      ],
       "detect": "magic_find"
     },
     {
@@ -57,7 +72,9 @@
       "name": "Antique Remedies",
       "category": "diana",
       "rarity": "EPIC",
-      "sources": ["Mythological Ritual"],
+      "sources": [
+        "Mythological Ritual"
+      ],
       "detect": "magic_find"
     },
     {
@@ -65,7 +82,9 @@
       "name": "Washed-up Souvenir",
       "category": "diana",
       "rarity": "RARE",
-      "sources": ["Mythological Ritual"],
+      "sources": [
+        "Mythological Ritual"
+      ],
       "detect": "magic_find"
     },
     {
@@ -73,7 +92,9 @@
       "name": "Fateful Stinger",
       "category": "diana",
       "rarity": "EPIC",
-      "sources": ["Mythological Ritual"],
+      "sources": [
+        "Mythological Ritual"
+      ],
       "detect": "magic_find"
     },
     {
@@ -81,8 +102,12 @@
       "name": "Manti-core",
       "category": "diana",
       "rarity": "EPIC",
-      "sources": ["Mythological Ritual"],
-      "chatAliases": ["Manti-core"],
+      "sources": [
+        "Mythological Ritual"
+      ],
+      "chatAliases": [
+        "Manti-core"
+      ],
       "detect": "magic_find"
     },
     {
@@ -90,7 +115,9 @@
       "name": "Shimmering Wool",
       "category": "diana",
       "rarity": "RARE",
-      "sources": ["Mythological Ritual"],
+      "sources": [
+        "Mythological Ritual"
+      ],
       "detect": "magic_find"
     },
     {
@@ -98,7 +125,9 @@
       "name": "Hilt of Revelations",
       "category": "diana",
       "rarity": "EPIC",
-      "sources": ["Mythological Ritual"],
+      "sources": [
+        "Mythological Ritual"
+      ],
       "detect": "magic_find"
     },
     {
@@ -106,16 +135,10 @@
       "name": "Cretan Urn",
       "category": "diana",
       "rarity": "RARE",
-      "sources": ["Mythological Ritual"],
+      "sources": [
+        "Mythological Ritual"
+      ],
       "detect": "magic_find"
-    },
-    {
-      "id": "DYE_MYTHOLOGICAL",
-      "name": "Mythological Dye",
-      "category": "diana",
-      "rarity": "LEGENDARY",
-      "sources": ["Mythological Ritual"],
-      "detect": "dye_wow"
     }
   ]
 }
