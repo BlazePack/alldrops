@@ -70,7 +70,7 @@ class HistoryPage : RarePage {
             val ry = startY + row * rowH
             val bg = if (row % 2 == 0) RareTheme.bgPanel else RareTheme.bgRaised
             Draw.panel(g, x, ry, w, rowH - 1, bg, RareTheme.border)
-            g.item(ItemIcons.forEntry(e.category, e.id), x + 3, ry + 1)
+            ItemIcons.draw(g, e.id, e.category, x + 3, ry + 1, 14)
             Draw.text(g, font, e.name.take(28), x + 22, ry + 5, RareTheme.text)
             Draw.text(g, font, e.rarity, x + w / 3, ry + 5, RareTheme.rarityColor(e.rarity))
             Draw.text(g, font, e.source.take(22), x + w / 2, ry + 5, RareTheme.textMuted)

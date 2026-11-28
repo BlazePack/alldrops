@@ -25,8 +25,9 @@ object RareTheme {
     val border = rgb(0x2E3148)
     val borderGlow = purple
 
-    val sidebarW = 108
+    val sidebarW = 118
     val headerH = 28
+    val navItemH = 16
     val pad = 10
 
     fun rgb(hex: Int): Int = ARGB.opaque(hex and 0xFFFFFF)

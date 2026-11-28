@@ -1,6 +1,7 @@
 package com.blazepack.alldrops
 
 import com.blazepack.alldrops.catalog.DropCatalog
+import com.blazepack.alldrops.catalog.DropOdds
 import com.blazepack.alldrops.detect.DropDetector
 import com.blazepack.alldrops.gui.RareTrackScreen
 import com.blazepack.alldrops.progress.DropHistoryStore
@@ -17,6 +18,7 @@ object AllDropsClient : ClientModInitializer {
     override fun onInitializeClient() {
         SettingsStore.load()
         DropCatalog.load()
+        DropOdds.load()
         DropHistoryStore.load()
         DropDetector.register()
         registerCommands()

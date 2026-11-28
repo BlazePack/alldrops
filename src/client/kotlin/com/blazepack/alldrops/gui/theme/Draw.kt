@@ -4,7 +4,7 @@ import net.minecraft.client.gui.Font
 import net.minecraft.client.gui.GuiGraphicsExtractor
 import net.minecraft.network.chat.Component
 import kotlin.math.cos
-import kotlin.math.min
+import kotlin.math.roundToInt
 import kotlin.math.sin
 
 object Draw {
@@ -33,7 +33,9 @@ object Draw {
     fun hit(mx: Double, my: Double, x: Int, y: Int, w: Int, h: Int): Boolean =
         mx >= x && mx < x + w && my >= y && my < y + h
 
-    /** Simple ring progress using short radial segments (no fancy GL). */
+    /**
+     * Smooth circular progress ring — dense 1px arc samples (not chunky radial dashes).
+     */
     fun progressRing(
         g: GuiGraphicsExtractor,
         cx: Int,
@@ -44,20 +46,36 @@ object Draw {
         fill: Int,
         thickness: Int = 3,
     ) {
-        val steps = 48
-        val filled = (steps * progress.coerceIn(0f, 1f)).toInt()
-        for (i in 0 until steps) {
-            val a0 = Math.PI * 2.0 * i / steps - Math.PI / 2
-            val a1 = Math.PI * 2.0 * (i + 1) / steps - Math.PI / 2
+        val samples = (radius * 12).coerceIn(180, 720)
+        val filled = (samples * progress.coerceIn(0f, 1f)).roundToInt()
+        for (i in 0 until samples) {
+            val a = Math.PI * 2.0 * i / samples - Math.PI / 2
             val color = if (i < filled) fill else track
             for (t in 0 until thickness) {
-                val r = radius - t
-                val x0 = cx + (cos(a0) * r).toInt()
-                val y0 = cy + (sin(a0) * r).toInt()
-                val x1 = cx + (cos(a1) * r).toInt()
-                val y1 = cy + (sin(a1) * r).toInt()
-                g.fill(min(x0, x1), min(y0, y1), min(x0, x1) + 2, min(y0, y1) + 2, color)
+                val r = (radius - t).toDouble()
+                val x = cx + (cos(a) * r).roundToInt()
+                val y = cy + (sin(a) * r).roundToInt()
+                g.fill(x, y, x + 1, y + 1, color)
             }
+        }
+    }
+
+    /** Horizontal bar with muted track + filled accent (cleaner than a bare rectangle). */
+    fun bar(
+        g: GuiGraphicsExtractor,
+        x: Int,
+        y: Int,
+        w: Int,
+        h: Int,
+        fraction: Float,
+        fill: Int,
+        track: Int = RareTheme.bgRaised,
+    ) {
+        g.fill(x, y, x + w, y + h, track)
+        g.outline(x, y, w, h, RareTheme.border)
+        val fw = ((w - 2) * fraction.coerceIn(0f, 1f)).roundToInt().coerceAtLeast(if (fraction > 0f) 2 else 0)
+        if (fw > 0) {
+            g.fill(x + 1, y + 1, x + 1 + fw, y + h - 1, fill)
         }
     }
 }
