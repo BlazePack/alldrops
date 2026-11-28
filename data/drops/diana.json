@@ -11,7 +11,8 @@
       "sources": [
         "Minos Inquisitor"
       ],
-      "detect": "magic_find"
+      "detect": "magic_find",
+      "subgroup": "Mythological Ritual"
     },
     {
       "id": "DAEDALUS_STICK",
@@ -21,7 +22,8 @@
       "sources": [
         "Minotaur"
       ],
-      "detect": "magic_find"
+      "detect": "magic_find",
+      "subgroup": "Minotaur"
     },
     {
       "id": "ULTIMATE_CHIMERA;1",
@@ -35,7 +37,8 @@
         "Enchanted Book (Chimera I)",
         "Chimera I"
       ],
-      "detect": "magic_find"
+      "detect": "magic_find",
+      "subgroup": "Enchanted Books"
     },
     {
       "id": "CROWN_OF_GREED",
@@ -45,7 +48,8 @@
       "sources": [
         "Mythological Ritual"
       ],
-      "detect": "magic_find"
+      "detect": "magic_find",
+      "subgroup": "Mythological Ritual"
     },
     {
       "id": "DWARF_TURTLE_SHELMET",
@@ -55,7 +59,8 @@
       "sources": [
         "Mythological Ritual"
       ],
-      "detect": "magic_find"
+      "detect": "magic_find",
+      "subgroup": "Mythological Ritual"
     },
     {
       "id": "CROCHET_TIGER_PLUSHIE",
@@ -65,7 +70,8 @@
       "sources": [
         "Mythological Ritual"
       ],
-      "detect": "magic_find"
+      "detect": "magic_find",
+      "subgroup": "Mythological Ritual"
     },
     {
       "id": "ANTIQUE_REMEDIES",
@@ -75,7 +81,8 @@
       "sources": [
         "Mythological Ritual"
       ],
-      "detect": "magic_find"
+      "detect": "magic_find",
+      "subgroup": "Mythological Ritual"
     },
     {
       "id": "WASHED_UP_SOUVENIR",
@@ -85,7 +92,8 @@
       "sources": [
         "Mythological Ritual"
       ],
-      "detect": "magic_find"
+      "detect": "magic_find",
+      "subgroup": "Mythological Ritual"
     },
     {
       "id": "FATEFUL_STINGER",
@@ -95,7 +103,8 @@
       "sources": [
         "Mythological Ritual"
       ],
-      "detect": "magic_find"
+      "detect": "magic_find",
+      "subgroup": "Mythological Ritual"
     },
     {
       "id": "MANTI_CORE",
@@ -108,7 +117,8 @@
       "chatAliases": [
         "Manti-core"
       ],
-      "detect": "magic_find"
+      "detect": "magic_find",
+      "subgroup": "Mythological Ritual"
     },
     {
       "id": "SHIMMERING_WOOL",
@@ -118,7 +128,8 @@
       "sources": [
         "Mythological Ritual"
       ],
-      "detect": "magic_find"
+      "detect": "magic_find",
+      "subgroup": "Mythological Ritual"
     },
     {
       "id": "HILT_OF_REVELATIONS",
@@ -128,7 +139,8 @@
       "sources": [
         "Mythological Ritual"
       ],
-      "detect": "magic_find"
+      "detect": "magic_find",
+      "subgroup": "Mythological Ritual"
     },
     {
       "id": "CRETAN_URN",
@@ -138,7 +150,8 @@
       "sources": [
         "Mythological Ritual"
       ],
-      "detect": "magic_find"
+      "detect": "magic_find",
+      "subgroup": "Mythological Ritual"
     }
   ]
 }

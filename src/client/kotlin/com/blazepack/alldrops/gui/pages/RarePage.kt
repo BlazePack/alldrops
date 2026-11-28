@@ -6,7 +6,7 @@ import net.minecraft.client.input.MouseButtonEvent
 
 enum class NavSection(
     val label: String,
-    /** When set, Overview shows only this catalog category. */
+    /** When set, opens CategoryBrowsePage for this catalog category. */
     val categoryFilter: String? = null,
     val kind: Kind = Kind.PAGE,
 ) {
@@ -19,15 +19,12 @@ enum class NavSection(
     FISHING("Fishing", "fishing", Kind.CATEGORY),
     MINING("Mining", "mining", Kind.CATEGORY),
     DIANA("Diana", "diana", Kind.CATEGORY),
+    MISC("Misc", "misc", Kind.CATEGORY),
     STATS("Stats"),
     SETTINGS("Settings"),
     ;
 
     enum class Kind { PAGE, CATEGORY }
-
-    companion object {
-        val categorySections: List<NavSection> = entries.filter { it.kind == Kind.CATEGORY }
-    }
 }
 
 interface RarePage {

@@ -1,12 +1,12 @@
 package com.blazepack.alldrops.gui
 
 import com.blazepack.alldrops.catalog.DropCatalog
+import com.blazepack.alldrops.gui.pages.CategoryBrowsePage
 import com.blazepack.alldrops.gui.pages.HistoryPage
 import com.blazepack.alldrops.gui.pages.NavSection
 import com.blazepack.alldrops.gui.pages.OverviewPage
 import com.blazepack.alldrops.gui.pages.RarePage
 import com.blazepack.alldrops.gui.pages.SettingsPage
-import com.blazepack.alldrops.gui.pages.SlayerPage
 import com.blazepack.alldrops.gui.pages.StatsPage
 import com.blazepack.alldrops.gui.theme.Draw
 import com.blazepack.alldrops.gui.theme.RareTheme
@@ -25,45 +25,30 @@ class RareTrackScreen : Screen(Component.literal("RareTrack")) {
     private var section = NavSection.OVERVIEW
     private var navScroll = 0
 
-    private val overview = OverviewPage().also { it.bindSection(NavSection.OVERVIEW) }
+    private val overview = OverviewPage()
     private val history = HistoryPage()
-    private val slayer = SlayerPage()
+    private val browse = CategoryBrowsePage()
     private val stats = StatsPage()
     private val settings = SettingsPage()
 
     private fun page(): RarePage = when (section) {
         NavSection.OVERVIEW -> overview
         NavSection.HISTORY -> history
-        NavSection.SLAYERS -> slayer
         NavSection.STATS -> stats
         NavSection.SETTINGS -> settings
-        // Category collection grids
-        NavSection.DUNGEONS,
-        NavSection.DYES,
-        NavSection.FARMING,
-        NavSection.FISHING,
-        NavSection.MINING,
-        NavSection.DIANA,
-        -> overview
+        else -> browse
     }
 
     private fun select(nav: NavSection) {
         section = nav
-        when (nav) {
-            NavSection.OVERVIEW -> overview.bindSection(NavSection.OVERVIEW)
-            NavSection.DUNGEONS,
-            NavSection.DYES,
-            NavSection.FARMING,
-            NavSection.FISHING,
-            NavSection.MINING,
-            NavSection.DIANA,
-            -> overview.bindSection(nav)
-            // Slayers keeps the dedicated boss tracker; category items still via Overview chips
-            else -> Unit
+        if (nav.kind == NavSection.Kind.CATEGORY && nav.categoryFilter != null) {
+            browse.bind(nav.categoryFilter, nav.label)
+        }
+        if (nav == NavSection.OVERVIEW) {
+            overview.bindSection(NavSection.OVERVIEW)
         }
     }
 
-    /** Layout metrics shared by render + click. */
     private data class NavLayout(
         val sideX: Int,
         val sideY: Int,
@@ -220,8 +205,9 @@ class RareTrackScreen : Screen(Component.literal("RareTrack")) {
         val contentH = winH - RareTheme.headerH - 16
 
         when (val p = page()) {
-            is OverviewPage -> if (p.onChipClick(font, contentX, contentY, event.x(), event.y())) return true
+            is OverviewPage -> if (p.onChipClick(font, contentX, contentY, contentW, event.x(), event.y())) return true
             is HistoryPage -> if (p.onFilterClick(font, contentX, contentY, event.x(), event.y())) return true
+            is CategoryBrowsePage -> if (p.onClick(font, contentX, contentY, contentW, contentH, event)) return true
             is SettingsPage -> if (p.onClick(font, contentX, contentY, contentW, event)) return true
             else -> Unit
         }
@@ -236,7 +222,6 @@ class RareTrackScreen : Screen(Component.literal("RareTrack")) {
         val winH = height - 24
         val layout = navLayout(winX, winY, winW, winH)
 
-        // Scroll NAV when hovering sidebar list
         if (Draw.hit(mouseX, mouseY, layout.sideX, layout.listTop, RareTheme.sidebarW, layout.listH)) {
             navScroll = (navScroll - (scrollY * 14).toInt()).coerceIn(0, layout.maxScroll)
             return true

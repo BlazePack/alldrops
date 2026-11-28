@@ -43,6 +43,12 @@
       "file": "diana.json",
       "label": "Diana",
       "icon": "gold_ingot"
+    },
+    {
+      "id": "misc",
+      "file": "misc.json",
+      "label": "Misc",
+      "icon": "nether_star"
     }
   ],
   "notes": [

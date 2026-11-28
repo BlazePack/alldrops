@@ -6,6 +6,7 @@ import com.blazepack.alldrops.gui.ItemIcons
 import com.blazepack.alldrops.gui.theme.Draw
 import com.blazepack.alldrops.gui.theme.RareTheme
 import com.blazepack.alldrops.progress.DropHistoryStore
+import com.blazepack.alldrops.progress.PriceStore
 import com.blazepack.alldrops.progress.ProgressStore
 import net.minecraft.client.gui.Font
 import net.minecraft.client.gui.GuiGraphicsExtractor
@@ -39,14 +40,15 @@ class StatsPage : RarePage {
         Draw.text(g, font, "Statistics", x, y, RareTheme.gold)
 
         val history = DropHistoryStore.all()
-        val totalValue = DropHistoryStore.totalEstimatedValue()
+        val totalValue = PriceStore.totalHistoryValue()
+        val collectionValue = PriceStore.totalObtainedValue()
         val avg = if (history.isEmpty()) 0.0 else totalValue / history.size
 
         val cards = listOf(
-            Triple("Total drop value", format(totalValue), RareTheme.gold),
+            Triple("Live drop value", PriceStore.format(totalValue), RareTheme.gold),
             Triple("Drops logged", history.size.toString(), RareTheme.purple),
-            Triple("Avg value / drop", format(avg), RareTheme.cyan),
-            Triple("Collection %", "${ProgressStore.obtainedCount()}/${DropCatalog.entryCount()}", RareTheme.green),
+            Triple("Avg value / drop", PriceStore.format(avg), RareTheme.cyan),
+            Triple("Collection value", PriceStore.format(collectionValue), RareTheme.green),
         )
         val cw = (w - 12) / 2
         cards.forEachIndexed { i, (title, value, accent) ->
@@ -203,10 +205,4 @@ class StatsPage : RarePage {
         return "$cut…"
     }
 
-    private fun format(v: Double): String = when {
-        v >= 1_000_000_000 -> "${"%.2f".format(v / 1_000_000_000)}b"
-        v >= 1_000_000 -> "${"%.2f".format(v / 1_000_000)}m"
-        v >= 1_000 -> "${"%.1f".format(v / 1_000)}k"
-        else -> "%.0f".format(v)
-    }
 }

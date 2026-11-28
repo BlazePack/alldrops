@@ -15,6 +15,7 @@ data class DropEntry(
     val id: String? = null,
     val name: String? = null,
     val category: String? = null,
+    val subgroup: String? = null,
     val rarity: String? = null,
     val sources: List<String>? = null,
     val chatAliases: List<String>? = null,
@@ -28,6 +29,7 @@ data class DropEntry(
             id = safeId,
             name = safeName,
             category = category ?: "misc",
+            subgroup = subgroup?.takeIf { it.isNotBlank() } ?: "Other",
             rarity = rarity ?: "UNKNOWN",
             sources = sources.orEmpty(),
             chatAliases = chatAliases.orEmpty(),
@@ -39,6 +41,7 @@ data class DropEntry(
     val safeId: String get() = id.orEmpty()
     val safeName: String get() = name.orEmpty()
     val safeCategory: String get() = category ?: "misc"
+    val safeSubgroup: String get() = subgroup ?: "Other"
     val safeRarity: String get() = rarity ?: "UNKNOWN"
     val safeSources: List<String> get() = sources.orEmpty()
     val safeAliases: List<String> get() = chatAliases.orEmpty()
@@ -159,4 +162,11 @@ object DropCatalog {
     fun categories(): Set<String> = byCategory.keys
     fun entriesIn(category: String): List<DropEntry> = byCategory[category].orEmpty()
     fun all(): Collection<DropEntry> = byId.values
+    fun get(id: String): DropEntry? = byId[id]
+
+    fun subgroups(category: String): List<String> =
+        entriesIn(category).map { it.safeSubgroup }.distinct().sorted()
+
+    fun entriesInSubgroup(category: String, subgroup: String): List<DropEntry> =
+        entriesIn(category).filter { it.safeSubgroup == subgroup }
 }

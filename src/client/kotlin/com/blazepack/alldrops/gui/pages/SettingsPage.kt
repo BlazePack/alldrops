@@ -3,6 +3,8 @@ package com.blazepack.alldrops.gui.pages
 import com.blazepack.alldrops.gui.theme.Draw
 import com.blazepack.alldrops.gui.theme.RareTheme
 import com.blazepack.alldrops.progress.DropHistoryStore
+import com.blazepack.alldrops.progress.PriceStore
+import com.blazepack.alldrops.progress.ProgressStore
 import com.blazepack.alldrops.progress.SettingsStore
 import net.minecraft.client.gui.Font
 import net.minecraft.client.gui.GuiGraphicsExtractor
@@ -10,6 +12,7 @@ import net.minecraft.client.input.MouseButtonEvent
 
 class SettingsPage : RarePage {
     private var confirmClear = false
+    private var clearedFlash = 0L
 
     override fun render(
         g: GuiGraphicsExtractor,
@@ -33,19 +36,53 @@ class SettingsPage : RarePage {
         Draw.text(g, font, "Data", x, row, RareTheme.textMuted)
         row += 14
 
-        Draw.panel(g, x, row, 140, 18, RareTheme.bgPanel, RareTheme.orange)
-        Draw.centered(g, font, if (confirmClear) "Click again to confirm" else "Clear drop history", x + 70, row + 5, RareTheme.text)
+        val clearLabel = when {
+            System.currentTimeMillis() - clearedFlash < 2000 -> "Cleared all data"
+            confirmClear -> "Click again to confirm"
+            else -> "Clear ALL progress + history"
+        }
+        val clearAccent = when {
+            System.currentTimeMillis() - clearedFlash < 2000 -> RareTheme.green
+            confirmClear -> RareTheme.red
+            else -> RareTheme.orange
+        }
+        Draw.panel(g, x, row, 200, 18, RareTheme.bgPanel, clearAccent)
+        Draw.centered(g, font, clearLabel, x + 100, row + 5, RareTheme.text)
+        row += 24
+
+        Draw.panel(g, x, row, 160, 18, RareTheme.bgPanel, RareTheme.cyan)
+        Draw.centered(g, font, "Refresh live prices", x + 80, row + 5, RareTheme.text)
         row += 28
 
-        Draw.panel(g, x, row, w, 40, RareTheme.bgRaised, RareTheme.border)
-        Draw.text(g, font, "Export / import", x + 8, row + 8, RareTheme.text)
+        Draw.panel(g, x, row, w, 52, RareTheme.bgRaised, RareTheme.border)
+        Draw.text(g, font, "Storage", x + 8, row + 8, RareTheme.text)
         Draw.text(
             g,
             font,
-            "Progress: config/alldrops/progress.json · History: history.json",
+            "Progress: config/alldrops/progress.json",
             x + 8,
             row + 20,
             RareTheme.textDim,
+        )
+        Draw.text(
+            g,
+            font,
+            "History: history.json · Prices: prices.json",
+            x + 8,
+            row + 32,
+            RareTheme.textDim,
+        )
+        row += 60
+
+        val obtained = ProgressStore.obtainedCount()
+        val history = DropHistoryStore.all().size
+        Draw.text(
+            g,
+            font,
+            "Currently tracked: $obtained obtained · $history history events · value ${PriceStore.format(PriceStore.totalObtainedValue())}",
+            x,
+            row,
+            RareTheme.textMuted,
         )
     }
 
@@ -92,13 +129,20 @@ class SettingsPage : RarePage {
             return true
         }
         row += 24
-        if (Draw.hit(mx, my, x, row, 140, 18)) {
+        if (Draw.hit(mx, my, x, row, 200, 18)) {
             if (confirmClear) {
+                ProgressStore.clearAll()
                 DropHistoryStore.clear()
                 confirmClear = false
+                clearedFlash = System.currentTimeMillis()
             } else {
                 confirmClear = true
             }
+            return true
+        }
+        row += 24
+        if (Draw.hit(mx, my, x, row, 160, 18)) {
+            PriceStore.refreshAsync(force = true)
             return true
         }
         return false
