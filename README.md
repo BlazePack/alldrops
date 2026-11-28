@@ -15,15 +15,30 @@ Phase 1–2 foundation:
 
 Slayers · Dungeons · Dyes · Farming · Fishing · Mining · Diana · Events
 
-## Build
+## Build & download
 
 - Minecraft **26.2**, Fabric, Kotlin
 - Java **25** toolchain
-- `./gradlew build` (requires JDK 25)
 
-## Commands (coming)
+```bash
+./scripts/ship-jar.sh
+```
+
+That builds `build/libs/alldrops-*.jar` and copies a stamped copy into Cursor artifacts for download.
+
+Also: every push runs GitHub Actions → **Actions → Build jar → Artifacts → `alldrops-jar`**.
+
+### In-game
 
 - `/alldrops` — open the collection book
+
+### Testing deps
+
+Put the jar in `.minecraft/mods/` with:
+
+- Fabric Loader
+- Fabric API
+- Fabric Language Kotlin
 
 ## Inspiration
 
