@@ -12,21 +12,38 @@ import net.minecraft.client.input.MouseButtonEvent
 import kotlin.math.ceil
 
 class OverviewPage : RarePage {
+    /** Locked by sidebar category tabs; null = Overview (all). */
+    private var lockedCategory: String? = null
     private var filterCategory: String? = null
     private var showMissingOnly = false
     private var scroll = 0
-    private val maxScroll get() = (ceil(filtered().size / 4.0).toInt() * (CARD_H + 6) - 120).coerceAtLeast(0)
 
     companion object {
         private const val CARD_W = 92
         private const val CARD_H = 78
+        private const val RECENT_H = 48
+        private const val TOP_H = 86
     }
 
+    fun bindSection(section: NavSection) {
+        lockedCategory = section.categoryFilter
+        filterCategory = section.categoryFilter
+        scroll = 0
+    }
+
+    private fun activeCategory(): String? = lockedCategory ?: filterCategory
+
     private fun filtered() = DropCatalog.all().filter { entry ->
-        val catOk = filterCategory == null || entry.safeCategory == filterCategory
+        val cat = activeCategory()
+        val catOk = cat == null || entry.safeCategory == cat
         val missOk = !showMissingOnly || !ProgressStore.isObtained(entry.safeId)
         catOk && missOk
     }.sortedBy { it.safeName }
+
+    private fun contentHeight(cols: Int): Int {
+        val rows = ceil(filtered().size / cols.toDouble()).toInt()
+        return rows * (CARD_H + 6)
+    }
 
     override fun render(
         g: GuiGraphicsExtractor,
@@ -38,12 +55,18 @@ class OverviewPage : RarePage {
         mouseX: Int,
         mouseY: Int,
     ) {
-        val total = DropCatalog.entryCount().coerceAtLeast(1)
-        val got = ProgressStore.obtainedCount()
-        val pct = got.toFloat() / total
+        val totalAll = DropCatalog.entryCount().coerceAtLeast(1)
+        val items = filtered()
+        val total = if (activeCategory() == null) totalAll else items.size.coerceAtLeast(1)
+        val got = if (activeCategory() == null) {
+            ProgressStore.obtainedCount()
+        } else {
+            items.count { ProgressStore.isObtained(it.safeId) }
+        }
+        val pct = got.toFloat() / total.coerceAtLeast(1)
 
         // Top progress + stats row
-        val ringBox = 86
+        val ringBox = TOP_H
         Draw.glowPanel(g, x, y, ringBox, ringBox, RareTheme.bgPanel, RareTheme.purple)
         Draw.progressRing(g, x + ringBox / 2, y + ringBox / 2 - 4, 28, pct, RareTheme.border, RareTheme.purple, 4)
         Draw.centered(g, font, "${(pct * 1000).toInt() / 10.0}%", x + ringBox / 2, y + ringBox / 2 - 8, RareTheme.text)
@@ -58,9 +81,14 @@ class OverviewPage : RarePage {
         }
         statCard(0, "Rare drops logged", DropHistoryStore.all().size.toString(), RareTheme.gold)
         statCard(1, "Est. drop value", formatCoins(DropHistoryStore.totalEstimatedValue()), RareTheme.cyan)
-        statCard(2, "Categories", DropCatalog.categoryCount().toString(), RareTheme.green)
+        statCard(
+            2,
+            if (activeCategory() == null) "Categories" else "In tab",
+            if (activeCategory() == null) DropCatalog.categoryCount().toString() else items.size.toString(),
+            RareTheme.green,
+        )
 
-        // Mini rings for obtained vs missing
+        // Obtained / Missing summary
         val miniY = y + 48
         Draw.panel(g, x + ringBox + 8, miniY, cardW, 32, RareTheme.bgRaised, RareTheme.border)
         Draw.text(g, font, "Obtained", x + ringBox + 16, miniY + 6, RareTheme.textMuted)
@@ -69,24 +97,32 @@ class OverviewPage : RarePage {
         Draw.text(g, font, "Missing", x + ringBox + 20 + cardW, miniY + 6, RareTheme.textMuted)
         Draw.text(g, font, "${total - got}", x + ringBox + 20 + cardW, miniY + 17, RareTheme.orange)
 
-        // Category chips
+        // Filter chips (missing toggle always; category chips only on Overview)
         var chipX = x
         val chipY = y + ringBox + 8
-        drawChip(g, font, chipX, chipY, "All", filterCategory == null, mouseX, mouseY)
-        chipX += font.width("All") + 14
-        for (cat in DropCatalog.categories().sorted()) {
-            val label = cat.replaceFirstChar { it.titlecase() }
-            drawChip(g, font, chipX, chipY, label, filterCategory == cat, mouseX, mouseY, RareTheme.categoryAccent(cat))
-            chipX += font.width(label) + 14
+        if (lockedCategory == null) {
+            drawChip(g, font, chipX, chipY, "All", filterCategory == null, mouseX, mouseY)
+            chipX += font.width("All") + 14
+            for (cat in DropCatalog.categories().sorted()) {
+                val label = cat.replaceFirstChar { it.titlecase() }
+                drawChip(g, font, chipX, chipY, label, filterCategory == cat, mouseX, mouseY, RareTheme.categoryAccent(cat))
+                chipX += font.width(label) + 14
+            }
+            chipX += 8
         }
         val missLabel = if (showMissingOnly) "Missing only" else "Show all"
-        drawChip(g, font, chipX + 8, chipY, missLabel, showMissingOnly, mouseX, mouseY, RareTheme.orange)
+        drawChip(g, font, chipX, chipY, missLabel, showMissingOnly, mouseX, mouseY, RareTheme.orange)
 
-        // Item card grid
+        // Layout: grid scrolls inside a scissor region; Recent is fixed below and never overlapped
+        val showRecent = h > 220
+        val recentBlock = if (showRecent) RECENT_H else 0
         val gridY = chipY + 18
-        val gridH = h - (gridY - y)
+        val gridH = (h - (gridY - y) - recentBlock).coerceAtLeast(40)
         val cols = ((w - 4) / (CARD_W + 6)).coerceAtLeast(1)
-        val items = filtered()
+        val maxScroll = (contentHeight(cols) - gridH).coerceAtLeast(0)
+        scroll = scroll.coerceIn(0, maxScroll)
+
+        g.enableScissor(x, gridY, x + w, gridY + gridH)
         var col = 0
         var row = 0
         for (entry in items) {
@@ -107,7 +143,7 @@ class OverviewPage : RarePage {
             val border = if (obtained) accent else RareTheme.border
             Draw.panel(g, cx, cy, CARD_W, CARD_H, fill, border)
 
-            g.item(ItemIcons.forEntry(entry.safeCategory, entry.safeId), cx + CARD_W / 2 - 8, cy + 10)
+            ItemIcons.draw(g, entry.safeId, entry.safeCategory, cx + CARD_W / 2 - 8, cy + 8, 16)
 
             val nameColor = if (obtained) RareTheme.text else RareTheme.textDim
             val name = truncate(font, entry.safeName, CARD_W - 10)
@@ -134,16 +170,24 @@ class OverviewPage : RarePage {
                 row++
             }
         }
+        g.disableScissor()
 
-        // Recent drops strip at bottom of overview when space — skip if tight
-        if (h > 220) {
+        // Scroll hint
+        if (maxScroll > 0) {
+            Draw.text(g, font, "scroll", x + w - font.width("scroll") - 2, gridY + gridH - 10, RareTheme.textDim)
+        }
+
+        // Recent strip — fixed footer, outside scissor
+        if (showRecent) {
             val recentY = y + h - 36
-            Draw.text(g, font, "Recent", x, recentY - 10, RareTheme.textMuted)
-            var rx = x
+            Draw.panel(g, x, recentY - 12, w, RECENT_H, RareTheme.bgPanel, RareTheme.border)
+            Draw.text(g, font, "Recent", x + 6, recentY - 8, RareTheme.textMuted)
+            var rx = x + 6
             for (hist in DropHistoryStore.recent(4)) {
-                Draw.panel(g, rx, recentY, 110, 28, RareTheme.bgRaised, RareTheme.categoryAccent(hist.category))
-                Draw.text(g, font, truncate(font, hist.name, 100), rx + 5, recentY + 6, RareTheme.text)
-                Draw.text(g, font, hist.rarity, rx + 5, recentY + 16, RareTheme.rarityColor(hist.rarity))
+                Draw.panel(g, rx, recentY + 4, 110, 28, RareTheme.bgRaised, RareTheme.categoryAccent(hist.category))
+                ItemIcons.draw(g, hist.id, hist.category, rx + 4, recentY + 10, 14)
+                Draw.text(g, font, truncate(font, hist.name, 86), rx + 22, recentY + 8, RareTheme.text)
+                Draw.text(g, font, hist.rarity, rx + 22, recentY + 18, RareTheme.rarityColor(hist.rarity))
                 rx += 116
                 if (rx > x + w - 110) break
             }
@@ -172,49 +216,44 @@ class OverviewPage : RarePage {
         Draw.text(g, font, label, x + 5, y + 3, if (active) RareTheme.text else RareTheme.textMuted)
     }
 
-    override fun mouseClicked(event: MouseButtonEvent, x: Int, y: Int, w: Int, h: Int): Boolean {
-        if (event.button() != 0) return false
-        val chipY = y + 86 + 8
-        var chipX = x
-        // All
-        val allW = 10 + 3 // approx handled below
-        fun chip(label: String, action: () -> Unit): Boolean {
-            val cw = label.length * 6 + 14 // rough; use font later if needed
-            // Better: recompute with same layout as render — use fixed widths from labels
-            return false
-        }
-        // Recreate chip hitboxes precisely
-        val fontWidthApprox: (String) -> Int = { it.length * 6 + 4 } // fallback; Screen passes real clicks via RareTrackScreen with font
-
-        // Handled in RareTrackScreen with font access via onChipClick
-        return false
-    }
+    override fun mouseClicked(event: MouseButtonEvent, x: Int, y: Int, w: Int, h: Int): Boolean = false
 
     fun onChipClick(font: Font, contentX: Int, contentY: Int, mx: Double, my: Double): Boolean {
-        val chipY = contentY + 86 + 8
+        val chipY = contentY + TOP_H + 8
         var chipX = contentX
         fun tryChip(label: String, action: () -> Unit): Boolean {
             val w = font.width(label) + 10
             if (Draw.hit(mx, my, chipX, chipY, w, 14)) {
                 action()
+                scroll = 0
                 return true
             }
             chipX += w + 4
             return false
         }
-        if (tryChip("All") { filterCategory = null }) return true
-        for (cat in DropCatalog.categories().sorted()) {
-            val label = cat.replaceFirstChar { it.titlecase() }
-            if (tryChip(label) { filterCategory = cat }) return true
+        if (lockedCategory == null) {
+            if (tryChip("All") { filterCategory = null }) return true
+            for (cat in DropCatalog.categories().sorted()) {
+                val label = cat.replaceFirstChar { it.titlecase() }
+                if (tryChip(label) { filterCategory = cat }) return true
+            }
+            chipX += 8
         }
-        chipX += 8
         val missLabel = if (showMissingOnly) "Missing only" else "Show all"
         if (tryChip(missLabel) { showMissingOnly = !showMissingOnly }) return true
         return false
     }
 
     override fun mouseScrolled(mx: Double, my: Double, sx: Double, sy: Double, x: Int, y: Int, w: Int, h: Int): Boolean {
-        scroll = (scroll - (sy * 16).toInt()).coerceIn(0, maxScroll)
+        val showRecent = h > 220
+        val recentBlock = if (showRecent) RECENT_H else 0
+        val gridY = y + TOP_H + 8 + 18
+        val gridH = (h - (gridY - y) - recentBlock).coerceAtLeast(40)
+        // Only scroll when cursor is over the grid region
+        if (!Draw.hit(mx, my, x, gridY, w, gridH)) return false
+        val cols = ((w - 4) / (CARD_W + 6)).coerceAtLeast(1)
+        val maxScroll = (contentHeight(cols) - gridH).coerceAtLeast(0)
+        scroll = (scroll - (sy * 18).toInt()).coerceIn(0, maxScroll)
         return true
     }
 
