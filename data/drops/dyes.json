@@ -1,0 +1,766 @@
+{
+  "category": "dyes",
+  "label": "Dyes",
+  "description": "Custom armor dyes. Detected via WOW! found a \u2026 Dye chat lines.",
+  "entries": [
+    {
+      "id": "DYE_AQUAMARINE",
+      "name": "Aquamarine Dye",
+      "category": "dyes",
+      "rarity": "LEGENDARY",
+      "sources": [
+        "Aquatic sea creatures"
+      ],
+      "detect": "dye_wow",
+      "notes": "static"
+    },
+    {
+      "id": "DYE_ARCHFIEND",
+      "name": "Archfiend Dye",
+      "category": "dyes",
+      "rarity": "LEGENDARY",
+      "sources": [
+        "Archfiend Dice"
+      ],
+      "detect": "dye_wow",
+      "notes": "static"
+    },
+    {
+      "id": "DYE_BINGO_BLUE",
+      "name": "Bingo Blue Dye",
+      "category": "dyes",
+      "rarity": "LEGENDARY",
+      "sources": [
+        "Bingo Shop"
+      ],
+      "detect": "dye_wow",
+      "notes": "static"
+    },
+    {
+      "id": "DYE_BONE",
+      "name": "Bone Dye",
+      "category": "dyes",
+      "rarity": "LEGENDARY",
+      "sources": [
+        "Skeletons"
+      ],
+      "detect": "dye_wow",
+      "notes": "static"
+    },
+    {
+      "id": "DYE_BRICK_RED",
+      "name": "Brick Red Dye",
+      "category": "dyes",
+      "rarity": "LEGENDARY",
+      "sources": [
+        "Tarantula Broodfather"
+      ],
+      "detect": "dye_wow",
+      "notes": "static"
+    },
+    {
+      "id": "DYE_BYZANTIUM",
+      "name": "Byzantium Dye",
+      "category": "dyes",
+      "rarity": "LEGENDARY",
+      "sources": [
+        "Voidgloom Seraph"
+      ],
+      "detect": "dye_wow",
+      "notes": "static"
+    },
+    {
+      "id": "DYE_CARMINE",
+      "name": "Carmine Dye",
+      "category": "dyes",
+      "rarity": "LEGENDARY",
+      "sources": [
+        "Magmatic sea creatures"
+      ],
+      "detect": "dye_wow",
+      "notes": "static"
+    },
+    {
+      "id": "DYE_CELADON",
+      "name": "Celadon Dye",
+      "category": "dyes",
+      "rarity": "LEGENDARY",
+      "sources": [
+        "Bacte / Blobbercyst"
+      ],
+      "detect": "dye_wow",
+      "notes": "static"
+    },
+    {
+      "id": "DYE_CELESTE",
+      "name": "Celeste Dye",
+      "category": "dyes",
+      "rarity": "LEGENDARY",
+      "sources": [
+        "Sven Packmaster"
+      ],
+      "detect": "dye_wow",
+      "notes": "static"
+    },
+    {
+      "id": "DYE_CHOCOLATE",
+      "name": "Chocolate Dye",
+      "category": "dyes",
+      "rarity": "EPIC",
+      "sources": [
+        "Chocolate Shop"
+      ],
+      "detect": "dye_wow",
+      "notes": "static"
+    },
+    {
+      "id": "DYE_COPPER",
+      "name": "Copper Dye",
+      "category": "dyes",
+      "rarity": "LEGENDARY",
+      "sources": [
+        "Garden visitors"
+      ],
+      "detect": "dye_wow",
+      "notes": "static"
+    },
+    {
+      "id": "DYE_CYCLAMEN",
+      "name": "Cyclamen Dye",
+      "category": "dyes",
+      "rarity": "LEGENDARY",
+      "sources": [
+        "Crimson Isle mobs"
+      ],
+      "detect": "dye_wow",
+      "notes": "static"
+    },
+    {
+      "id": "DYE_DARK_PURPLE",
+      "name": "Dark Purple Dye",
+      "category": "dyes",
+      "rarity": "LEGENDARY",
+      "sources": [
+        "Dark Auction"
+      ],
+      "detect": "dye_wow",
+      "notes": "static"
+    },
+    {
+      "id": "DYE_DUNG",
+      "name": "Dung Dye",
+      "category": "dyes",
+      "rarity": "LEGENDARY",
+      "sources": [
+        "Garden pests"
+      ],
+      "detect": "dye_wow",
+      "notes": "static"
+    },
+    {
+      "id": "DYE_EMERALD",
+      "name": "Emerald Dye",
+      "category": "dyes",
+      "rarity": "LEGENDARY",
+      "sources": [
+        "Critter Safari"
+      ],
+      "detect": "dye_wow",
+      "notes": "static"
+    },
+    {
+      "id": "DYE_FLAME",
+      "name": "Flame Dye",
+      "category": "dyes",
+      "rarity": "LEGENDARY",
+      "sources": [
+        "Inferno Demonlord"
+      ],
+      "detect": "dye_wow",
+      "notes": "static"
+    },
+    {
+      "id": "DYE_FOSSIL",
+      "name": "Fossil Dye",
+      "category": "dyes",
+      "rarity": "LEGENDARY",
+      "sources": [
+        "Suspicious Scrap"
+      ],
+      "detect": "dye_wow",
+      "notes": "static"
+    },
+    {
+      "id": "DYE_FROSTBITTEN",
+      "name": "Frostbitten Dye",
+      "category": "dyes",
+      "rarity": "LEGENDARY",
+      "sources": [
+        "Glacite corpses"
+      ],
+      "detect": "dye_wow",
+      "notes": "static"
+    },
+    {
+      "id": "DYE_HOLLY",
+      "name": "Holly Dye",
+      "category": "dyes",
+      "rarity": "EPIC",
+      "sources": [
+        "Red Gifts"
+      ],
+      "detect": "dye_wow",
+      "notes": "static"
+    },
+    {
+      "id": "DYE_ICEBERG",
+      "name": "Iceberg Dye",
+      "category": "dyes",
+      "rarity": "LEGENDARY",
+      "sources": [
+        "Frozen sea creatures"
+      ],
+      "detect": "dye_wow",
+      "notes": "static"
+    },
+    {
+      "id": "DYE_JADE",
+      "name": "Jade Dye",
+      "category": "dyes",
+      "rarity": "LEGENDARY",
+      "sources": [
+        "Crystal Nucleus"
+      ],
+      "detect": "dye_wow",
+      "notes": "static"
+    },
+    {
+      "id": "DYE_LIVID",
+      "name": "Livid Dye",
+      "category": "dyes",
+      "rarity": "EPIC",
+      "sources": [
+        "MM Floor V Bedrock Chest"
+      ],
+      "detect": "dye_wow",
+      "notes": "static"
+    },
+    {
+      "id": "DYE_MANGO",
+      "name": "Mango Dye",
+      "category": "dyes",
+      "rarity": "LEGENDARY",
+      "sources": [
+        "Fig / Mangrove / Helix tree gifts"
+      ],
+      "detect": "dye_wow",
+      "notes": "static"
+    },
+    {
+      "id": "DYE_MATCHA",
+      "name": "Matcha Dye",
+      "category": "dyes",
+      "rarity": "LEGENDARY",
+      "sources": [
+        "Revenant Horror"
+      ],
+      "detect": "dye_wow",
+      "notes": "static"
+    },
+    {
+      "id": "DYE_MIDNIGHT",
+      "name": "Midnight Dye",
+      "category": "dyes",
+      "rarity": "LEGENDARY",
+      "sources": [
+        "Various rare sources"
+      ],
+      "detect": "dye_wow",
+      "notes": "static"
+    },
+    {
+      "id": "DYE_MOCHA",
+      "name": "Mocha Dye",
+      "category": "dyes",
+      "rarity": "LEGENDARY",
+      "sources": [
+        "Various rare sources"
+      ],
+      "detect": "dye_wow",
+      "notes": "static"
+    },
+    {
+      "id": "DYE_MYTHOLOGICAL",
+      "name": "Mythological Dye",
+      "category": "dyes",
+      "rarity": "LEGENDARY",
+      "sources": [
+        "Diana / Mythological Ritual"
+      ],
+      "detect": "dye_wow",
+      "notes": "static"
+    },
+    {
+      "id": "DYE_NADESHIKO",
+      "name": "Nadeshiko Dye",
+      "category": "dyes",
+      "rarity": "LEGENDARY",
+      "sources": [
+        "Various rare sources"
+      ],
+      "detect": "dye_wow",
+      "notes": "static"
+    },
+    {
+      "id": "DYE_NECRON",
+      "name": "Necron Dye",
+      "category": "dyes",
+      "rarity": "LEGENDARY",
+      "sources": [
+        "MM Floor VII Bedrock Chest"
+      ],
+      "detect": "dye_wow",
+      "notes": "static"
+    },
+    {
+      "id": "DYE_NYANZA",
+      "name": "Nyanza Dye",
+      "category": "dyes",
+      "rarity": "LEGENDARY",
+      "sources": [
+        "Various rare sources"
+      ],
+      "detect": "dye_wow",
+      "notes": "static"
+    },
+    {
+      "id": "DYE_PEARLESCENT",
+      "name": "Pearlescent Dye",
+      "category": "dyes",
+      "rarity": "LEGENDARY",
+      "sources": [
+        "Various rare sources"
+      ],
+      "detect": "dye_wow",
+      "notes": "static"
+    },
+    {
+      "id": "DYE_PELT",
+      "name": "Pelt Dye",
+      "category": "dyes",
+      "rarity": "LEGENDARY",
+      "sources": [
+        "Various rare sources"
+      ],
+      "detect": "dye_wow",
+      "notes": "static"
+    },
+    {
+      "id": "DYE_PERIWINKLE",
+      "name": "Periwinkle Dye",
+      "category": "dyes",
+      "rarity": "LEGENDARY",
+      "sources": [
+        "Various rare sources"
+      ],
+      "detect": "dye_wow",
+      "notes": "static"
+    },
+    {
+      "id": "DYE_PURE_BLACK",
+      "name": "Pure Black Dye",
+      "category": "dyes",
+      "rarity": "LEGENDARY",
+      "sources": [
+        "Various rare sources"
+      ],
+      "detect": "dye_wow",
+      "notes": "static"
+    },
+    {
+      "id": "DYE_PURE_BLUE",
+      "name": "Pure Blue Dye",
+      "category": "dyes",
+      "rarity": "LEGENDARY",
+      "sources": [
+        "Various rare sources"
+      ],
+      "detect": "dye_wow",
+      "notes": "static"
+    },
+    {
+      "id": "DYE_PURE_WHITE",
+      "name": "Pure White Dye",
+      "category": "dyes",
+      "rarity": "LEGENDARY",
+      "sources": [
+        "Various rare sources"
+      ],
+      "detect": "dye_wow",
+      "notes": "static"
+    },
+    {
+      "id": "DYE_PURE_YELLOW",
+      "name": "Pure Yellow Dye",
+      "category": "dyes",
+      "rarity": "LEGENDARY",
+      "sources": [
+        "Various rare sources"
+      ],
+      "detect": "dye_wow",
+      "notes": "static"
+    },
+    {
+      "id": "DYE_SANGRIA",
+      "name": "Sangria Dye",
+      "category": "dyes",
+      "rarity": "LEGENDARY",
+      "sources": [
+        "Riftstalker Bloodfiend"
+      ],
+      "detect": "dye_wow",
+      "notes": "static"
+    },
+    {
+      "id": "DYE_SECRET",
+      "name": "Secret Dye",
+      "category": "dyes",
+      "rarity": "LEGENDARY",
+      "sources": [
+        "Dungeon secrets"
+      ],
+      "detect": "dye_wow",
+      "notes": "static"
+    },
+    {
+      "id": "DYE_TREASURE",
+      "name": "Treasure Dye",
+      "category": "dyes",
+      "rarity": "LEGENDARY",
+      "sources": [
+        "Treasure / fishing"
+      ],
+      "detect": "dye_wow",
+      "notes": "static"
+    },
+    {
+      "id": "DYE_WILD_STRAWBERRY",
+      "name": "Wild Strawberry Dye",
+      "category": "dyes",
+      "rarity": "LEGENDARY",
+      "sources": [
+        "Various rare sources"
+      ],
+      "detect": "dye_wow",
+      "notes": "static"
+    },
+    {
+      "id": "TENTACLE_DYE",
+      "name": "Tentacle Dye",
+      "category": "dyes",
+      "rarity": "LEGENDARY",
+      "sources": [
+        "Fishing / sea creatures"
+      ],
+      "detect": "dye_wow",
+      "notes": "static"
+    },
+    {
+      "id": "DYE_AURORA",
+      "name": "Aurora Dye",
+      "category": "dyes",
+      "rarity": "LEGENDARY",
+      "sources": [
+        "Animated dye"
+      ],
+      "detect": "dye_wow",
+      "notes": "animated"
+    },
+    {
+      "id": "DYE_BEACH",
+      "name": "Beach Dye",
+      "category": "dyes",
+      "rarity": "LEGENDARY",
+      "sources": [
+        "Animated dye"
+      ],
+      "detect": "dye_wow",
+      "notes": "animated"
+    },
+    {
+      "id": "DYE_BLACK_ICE",
+      "name": "Black Ice Dye",
+      "category": "dyes",
+      "rarity": "LEGENDARY",
+      "sources": [
+        "Animated dye"
+      ],
+      "detect": "dye_wow",
+      "notes": "animated"
+    },
+    {
+      "id": "DYE_BLACK_OPAL",
+      "name": "Black Opal Dye",
+      "category": "dyes",
+      "rarity": "LEGENDARY",
+      "sources": [
+        "Animated dye"
+      ],
+      "detect": "dye_wow",
+      "notes": "animated"
+    },
+    {
+      "id": "DYE_CHARCOAL",
+      "name": "Charcoal Dye",
+      "category": "dyes",
+      "rarity": "LEGENDARY",
+      "sources": [
+        "Animated dye"
+      ],
+      "detect": "dye_wow",
+      "notes": "animated"
+    },
+    {
+      "id": "DYE_DUSK",
+      "name": "Dusk Dye",
+      "category": "dyes",
+      "rarity": "LEGENDARY",
+      "sources": [
+        "Animated dye"
+      ],
+      "detect": "dye_wow",
+      "notes": "animated"
+    },
+    {
+      "id": "DYE_FOREST",
+      "name": "Forest Dye",
+      "category": "dyes",
+      "rarity": "LEGENDARY",
+      "sources": [
+        "Animated dye"
+      ],
+      "detect": "dye_wow",
+      "notes": "animated"
+    },
+    {
+      "id": "DYE_FROG",
+      "name": "Frog Dye",
+      "category": "dyes",
+      "rarity": "LEGENDARY",
+      "sources": [
+        "Animated dye"
+      ],
+      "detect": "dye_wow",
+      "notes": "animated"
+    },
+    {
+      "id": "DYE_HELLEBORE",
+      "name": "Hellebore Dye",
+      "category": "dyes",
+      "rarity": "LEGENDARY",
+      "sources": [
+        "Animated dye"
+      ],
+      "detect": "dye_wow",
+      "notes": "animated"
+    },
+    {
+      "id": "DYE_JERRY",
+      "name": "Jerry Dye",
+      "category": "dyes",
+      "rarity": "LEGENDARY",
+      "sources": [
+        "Animated dye / Mayor Jerry"
+      ],
+      "detect": "dye_wow",
+      "notes": "animated"
+    },
+    {
+      "id": "DYE_KINGFISHER",
+      "name": "Kingfisher Dye",
+      "category": "dyes",
+      "rarity": "LEGENDARY",
+      "sources": [
+        "Animated dye"
+      ],
+      "detect": "dye_wow",
+      "notes": "animated"
+    },
+    {
+      "id": "DYE_LAVA",
+      "name": "Lava Dye",
+      "category": "dyes",
+      "rarity": "LEGENDARY",
+      "sources": [
+        "Animated dye"
+      ],
+      "detect": "dye_wow",
+      "notes": "animated"
+    },
+    {
+      "id": "DYE_LUCKY",
+      "name": "Lucky Dye",
+      "category": "dyes",
+      "rarity": "LEGENDARY",
+      "sources": [
+        "Animated dye"
+      ],
+      "detect": "dye_wow",
+      "notes": "animated"
+    },
+    {
+      "id": "DYE_MARINE",
+      "name": "Marine Dye",
+      "category": "dyes",
+      "rarity": "LEGENDARY",
+      "sources": [
+        "Animated dye"
+      ],
+      "detect": "dye_wow",
+      "notes": "animated"
+    },
+    {
+      "id": "DYE_OASIS",
+      "name": "Oasis Dye",
+      "category": "dyes",
+      "rarity": "LEGENDARY",
+      "sources": [
+        "Animated dye"
+      ],
+      "detect": "dye_wow",
+      "notes": "animated"
+    },
+    {
+      "id": "DYE_OCEAN",
+      "name": "Ocean Dye",
+      "category": "dyes",
+      "rarity": "LEGENDARY",
+      "sources": [
+        "Animated dye"
+      ],
+      "detect": "dye_wow",
+      "notes": "animated"
+    },
+    {
+      "id": "DYE_PASTEL_SKY",
+      "name": "Pastel Sky Dye",
+      "category": "dyes",
+      "rarity": "LEGENDARY",
+      "sources": [
+        "Animated dye"
+      ],
+      "detect": "dye_wow",
+      "notes": "animated"
+    },
+    {
+      "id": "DYE_PORTAL",
+      "name": "Portal Dye",
+      "category": "dyes",
+      "rarity": "LEGENDARY",
+      "sources": [
+        "Animated dye"
+      ],
+      "detect": "dye_wow",
+      "notes": "animated"
+    },
+    {
+      "id": "DYE_RED_TULIP",
+      "name": "Red Tulip Dye",
+      "category": "dyes",
+      "rarity": "LEGENDARY",
+      "sources": [
+        "Animated dye"
+      ],
+      "detect": "dye_wow",
+      "notes": "animated"
+    },
+    {
+      "id": "DYE_ROSE",
+      "name": "Rose Dye",
+      "category": "dyes",
+      "rarity": "LEGENDARY",
+      "sources": [
+        "Animated dye"
+      ],
+      "detect": "dye_wow",
+      "notes": "animated"
+    },
+    {
+      "id": "DYE_SLUDGE",
+      "name": "Sludge Dye",
+      "category": "dyes",
+      "rarity": "LEGENDARY",
+      "sources": [
+        "Animated dye"
+      ],
+      "detect": "dye_wow",
+      "notes": "animated"
+    },
+    {
+      "id": "DYE_SNOWFLAKE",
+      "name": "Snowflake Dye",
+      "category": "dyes",
+      "rarity": "LEGENDARY",
+      "sources": [
+        "Animated dye / winter"
+      ],
+      "detect": "dye_wow",
+      "notes": "animated"
+    },
+    {
+      "id": "DYE_SPIRIT",
+      "name": "Spirit Dye",
+      "category": "dyes",
+      "rarity": "LEGENDARY",
+      "sources": [
+        "Animated dye / dungeons"
+      ],
+      "detect": "dye_wow",
+      "notes": "animated"
+    },
+    {
+      "id": "DYE_SPOOKY",
+      "name": "Spooky Dye",
+      "category": "dyes",
+      "rarity": "LEGENDARY",
+      "sources": [
+        "Animated dye / Spooky Festival"
+      ],
+      "detect": "dye_wow",
+      "notes": "animated"
+    },
+    {
+      "id": "DYE_SUNFLOWER",
+      "name": "Sunflower Dye",
+      "category": "dyes",
+      "rarity": "LEGENDARY",
+      "sources": [
+        "Animated dye"
+      ],
+      "detect": "dye_wow",
+      "notes": "animated"
+    },
+    {
+      "id": "DYE_SUNSET",
+      "name": "Sunset Dye",
+      "category": "dyes",
+      "rarity": "LEGENDARY",
+      "sources": [
+        "Animated dye"
+      ],
+      "detect": "dye_wow",
+      "notes": "animated"
+    },
+    {
+      "id": "DYE_WARDEN",
+      "name": "Warden Dye",
+      "category": "dyes",
+      "rarity": "LEGENDARY",
+      "sources": [
+        "Animated dye / Revenant"
+      ],
+      "detect": "dye_wow",
+      "notes": "animated"
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "id": "alldrops",
+  "version": "${version}",
+  "name": "AllDrops",
+  "description": "Hypixel SkyBlock rare-drop collection tracker — assemble the list, fill it as you play.",
+  "authors": ["BlazePack"],
+  "contact": {
+    "sources": "https://github.com/BlazePack/alldrops"
+  },
+  "license": "MIT",
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      {
+        "adapter": "kotlin",
+        "value": "com.blazepack.alldrops.AllDropsClient"
+      }
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.19.0",
+    "minecraft": "~26.2",
+    "java": ">=25",
+    "fabric-api": "*",
+    "fabric-language-kotlin": "*"
+  }
+}

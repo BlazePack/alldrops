@@ -1,0 +1,144 @@
+{
+  "category": "dungeons",
+  "label": "Dungeons",
+  "description": "Catacombs / Master Mode chest rares and dungeon-exclusive dyes. Chest loot often needs GUI parsing in addition to chat.",
+  "entries": [
+    {
+      "id": "NECRON_HANDLE",
+      "name": "Necron's Handle",
+      "category": "dungeons",
+      "rarity": "EPIC",
+      "sources": ["Floor 7 / Master 7 chests"],
+      "detect": "chest"
+    },
+    {
+      "id": "WITHER_HELMET",
+      "name": "Wither Helmet",
+      "category": "dungeons",
+      "rarity": "LEGENDARY",
+      "sources": ["Floor 7 chests"],
+      "detect": "chest"
+    },
+    {
+      "id": "WITHER_CHESTPLATE",
+      "name": "Wither Chestplate",
+      "category": "dungeons",
+      "rarity": "LEGENDARY",
+      "sources": ["Floor 7 chests"],
+      "detect": "chest"
+    },
+    {
+      "id": "WITHER_LEGGINGS",
+      "name": "Wither Leggings",
+      "category": "dungeons",
+      "rarity": "LEGENDARY",
+      "sources": ["Floor 7 chests"],
+      "detect": "chest"
+    },
+    {
+      "id": "WITHER_BOOTS",
+      "name": "Wither Boots",
+      "category": "dungeons",
+      "rarity": "LEGENDARY",
+      "sources": ["Floor 7 chests"],
+      "detect": "chest"
+    },
+    {
+      "id": "SHADOW_FURY",
+      "name": "Shadow Fury",
+      "category": "dungeons",
+      "rarity": "LEGENDARY",
+      "sources": ["Floor 5+ chests"],
+      "detect": "chest"
+    },
+    {
+      "id": "LIVID_DAGGER",
+      "name": "Livid Dagger",
+      "category": "dungeons",
+      "rarity": "LEGENDARY",
+      "sources": ["Floor 5 chests"],
+      "detect": "chest"
+    },
+    {
+      "id": "FLOWER_OF_TRUTH",
+      "name": "Flower of Truth",
+      "category": "dungeons",
+      "rarity": "LEGENDARY",
+      "sources": ["Floor 6 chests"],
+      "detect": "chest"
+    },
+    {
+      "id": "SPIRIT_WING",
+      "name": "Spirit Wing",
+      "category": "dungeons",
+      "rarity": "EPIC",
+      "sources": ["Floor 4 chests"],
+      "detect": "chest"
+    },
+    {
+      "id": "SPIRIT_BONE",
+      "name": "Spirit Bone",
+      "category": "dungeons",
+      "rarity": "EPIC",
+      "sources": ["Floor 4 chests"],
+      "detect": "chest"
+    },
+    {
+      "id": "DARK_ORB",
+      "name": "Dark Orb",
+      "category": "dungeons",
+      "rarity": "EPIC",
+      "sources": ["Dungeon chests"],
+      "detect": "chest",
+      "notes": "Verify exact NEU id"
+    },
+    {
+      "id": "GIANTS_SWORD",
+      "name": "Giant's Sword",
+      "category": "dungeons",
+      "rarity": "LEGENDARY",
+      "sources": ["Floor 6 chests"],
+      "detect": "chest"
+    },
+    {
+      "id": "PRECURSOR_EYE",
+      "name": "Precursor Eye",
+      "category": "dungeons",
+      "rarity": "EPIC",
+      "sources": ["Floor 6 chests"],
+      "detect": "chest"
+    },
+    {
+      "id": "DYE_LIVID",
+      "name": "Livid Dye",
+      "category": "dungeons",
+      "rarity": "EPIC",
+      "sources": ["Master Mode Floor V Bedrock Chest"],
+      "detect": "dye_wow"
+    },
+    {
+      "id": "DYE_NECRON",
+      "name": "Necron Dye",
+      "category": "dungeons",
+      "rarity": "LEGENDARY",
+      "sources": ["Master Mode Floor VII Bedrock Chest"],
+      "detect": "dye_wow"
+    },
+    {
+      "id": "DYE_SECRET",
+      "name": "Secret Dye",
+      "category": "dungeons",
+      "rarity": "LEGENDARY",
+      "sources": ["Dungeon secrets"],
+      "detect": "dye_wow"
+    },
+    {
+      "id": "DYE_SPIRIT",
+      "name": "Spirit Dye",
+      "category": "dungeons",
+      "rarity": "LEGENDARY",
+      "sources": ["Dungeons"],
+      "detect": "dye_wow"
+    }
+  ]
+}
