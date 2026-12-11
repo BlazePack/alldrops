@@ -1,0 +1,60 @@
+{
+  "version": 1,
+  "name": "AllDrops Catalog",
+  "categories": [
+    {
+      "id": "dyes",
+      "file": "dyes.json",
+      "label": "Dyes",
+      "icon": "pink_dye"
+    },
+    {
+      "id": "slayers",
+      "file": "slayers.json",
+      "label": "Slayers",
+      "icon": "iron_sword"
+    },
+    {
+      "id": "dungeons",
+      "file": "dungeons.json",
+      "label": "Dungeons",
+      "icon": "wither_skeleton_skull"
+    },
+    {
+      "id": "farming",
+      "file": "farming.json",
+      "label": "Farming",
+      "icon": "wheat"
+    },
+    {
+      "id": "fishing",
+      "file": "fishing.json",
+      "label": "Fishing",
+      "icon": "fishing_rod"
+    },
+    {
+      "id": "mining",
+      "file": "mining.json",
+      "label": "Mining",
+      "icon": "diamond_pickaxe"
+    },
+    {
+      "id": "diana",
+      "file": "diana.json",
+      "label": "Diana",
+      "icon": "gold_ingot"
+    },
+    {
+      "id": "misc",
+      "file": "misc.json",
+      "label": "Misc",
+      "icon": "nether_star"
+    }
+  ],
+  "notes": [
+    "Dyes may appear in both the Dyes tab and their source tab; progress is keyed by id once.",
+    "Dungeon chest detection is planned; many dungeon entries use detect=chest.",
+    "Expand pets as a dedicated tab once pet-drop parsing is wired.",
+    "Validate all internal ids against NEU-REPO before release."
+  ]
+}

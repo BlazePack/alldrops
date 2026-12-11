@@ -1,0 +1,371 @@
+{
+  "category": "misc",
+  "label": "Misc Rares",
+  "description": "Recombobulators, potato books, attribute books, and other tracked rares.",
+  "entries": [
+    {
+      "id": "RECOMBOBULATOR_3000",
+      "name": "Recombobulator 3000",
+      "category": "misc",
+      "subgroup": "Recombobulators",
+      "rarity": "LEGENDARY",
+      "sources": [
+        "Dungeon reward chests",
+        "Experiments"
+      ],
+      "detect": "chest",
+      "chatAliases": [
+        "Recombobulator 3000"
+      ]
+    },
+    {
+      "id": "HOT_POTATO_BOOK",
+      "name": "Hot Potato Book",
+      "category": "misc",
+      "subgroup": "Potato Books",
+      "rarity": "EPIC",
+      "sources": [
+        "Slayers",
+        "Traveling Zoo"
+      ],
+      "detect": "magic_find",
+      "chatAliases": [
+        "Hot Potato Book"
+      ]
+    },
+    {
+      "id": "FUMING_POTATO_BOOK",
+      "name": "Fuming Potato Book",
+      "category": "misc",
+      "subgroup": "Potato Books",
+      "rarity": "EPIC",
+      "sources": [
+        "Kuudra"
+      ],
+      "detect": "magic_find",
+      "chatAliases": [
+        "Fuming Potato Book"
+      ]
+    },
+    {
+      "id": "BOOK_OF_STATS",
+      "name": "Book of Stats",
+      "category": "misc",
+      "subgroup": "Attribute Books",
+      "rarity": "EPIC",
+      "sources": [
+        "Dungeon chests"
+      ],
+      "detect": "chest"
+    },
+    {
+      "id": "THE_ART_OF_WAR",
+      "name": "The Art of War",
+      "category": "misc",
+      "subgroup": "Attribute Books",
+      "rarity": "EPIC",
+      "sources": [
+        "Dungeon chests"
+      ],
+      "detect": "chest"
+    },
+    {
+      "id": "THE_ART_OF_PEACE",
+      "name": "The Art of Peace",
+      "category": "misc",
+      "subgroup": "Attribute Books",
+      "rarity": "EPIC",
+      "sources": [
+        "Garden"
+      ],
+      "detect": "magic_find"
+    },
+    {
+      "id": "FARMING_FOR_DUMMIES",
+      "name": "Farming for Dummies",
+      "category": "misc",
+      "subgroup": "Attribute Books",
+      "rarity": "UNCOMMON",
+      "sources": [
+        "Garden visitors"
+      ],
+      "detect": "manual"
+    },
+    {
+      "id": "JALAPENO_BOOK",
+      "name": "Jalapeno Book",
+      "category": "misc",
+      "subgroup": "Attribute Books",
+      "rarity": "EPIC",
+      "sources": [
+        "Kuudra"
+      ],
+      "detect": "magic_find"
+    },
+    {
+      "id": "SCORCHED_BOOKS",
+      "name": "Scorched Books",
+      "category": "misc",
+      "subgroup": "Attribute Books",
+      "rarity": "EPIC",
+      "sources": [
+        "Kuudra"
+      ],
+      "detect": "magic_find"
+    },
+    {
+      "id": "DIVAN_ALLOY",
+      "name": "Divan's Alloy",
+      "category": "misc",
+      "subgroup": "Mining Rares",
+      "rarity": "LEGENDARY",
+      "sources": [
+        "Crystal Hollows"
+      ],
+      "detect": "magic_find"
+    },
+    {
+      "id": "JUNGLE_HEART",
+      "name": "Jungle Heart",
+      "category": "misc",
+      "subgroup": "Mining Rares",
+      "rarity": "LEGENDARY",
+      "sources": [
+        "Jungle Temple"
+      ],
+      "detect": "magic_find"
+    },
+    {
+      "id": "GEMSTONE_MIXTURE",
+      "name": "Gemstone Mixture",
+      "category": "misc",
+      "subgroup": "Mining Rares",
+      "rarity": "RARE",
+      "sources": [
+        "Crystal Hollows"
+      ],
+      "detect": "magic_find"
+    },
+    {
+      "id": "SLUDGE_JUICE",
+      "name": "Sludge Juice",
+      "category": "misc",
+      "subgroup": "Mining Rares",
+      "rarity": "UNCOMMON",
+      "sources": [
+        "Crystal Hollows"
+      ],
+      "detect": "magic_find"
+    },
+    {
+      "id": "CORLEONITE",
+      "name": "Corleonite",
+      "category": "misc",
+      "subgroup": "Mining Rares",
+      "rarity": "EPIC",
+      "sources": [
+        "Mineshafts"
+      ],
+      "detect": "magic_find"
+    },
+    {
+      "id": "UMBER_KEY",
+      "name": "Umber Key",
+      "category": "misc",
+      "subgroup": "Mineshaft Keys",
+      "rarity": "RARE",
+      "sources": [
+        "Glacite Tunnels"
+      ],
+      "detect": "magic_find"
+    },
+    {
+      "id": "TUNGSTEN_KEY",
+      "name": "Tungsten Key",
+      "category": "misc",
+      "subgroup": "Mineshaft Keys",
+      "rarity": "RARE",
+      "sources": [
+        "Glacite Tunnels"
+      ],
+      "detect": "magic_find",
+      "chatAliases": [
+        "Tungsten Key"
+      ]
+    },
+    {
+      "id": "SKELETON_KEY",
+      "name": "Skeleton Key",
+      "category": "misc",
+      "subgroup": "Mineshaft Keys",
+      "rarity": "EPIC",
+      "sources": [
+        "Glacite Mineshafts"
+      ],
+      "detect": "magic_find"
+    },
+    {
+      "id": "GIANT_FRAGMENT_BOULDER",
+      "name": "Giant's Fragment (Boulder)",
+      "category": "misc",
+      "subgroup": "Dungeon Fragments",
+      "rarity": "EPIC",
+      "sources": [
+        "Floor 6"
+      ],
+      "detect": "chest"
+    },
+    {
+      "id": "GIANT_FRAGMENT_LASER",
+      "name": "Giant's Fragment (Laser)",
+      "category": "misc",
+      "subgroup": "Dungeon Fragments",
+      "rarity": "EPIC",
+      "sources": [
+        "Floor 6"
+      ],
+      "detect": "chest"
+    },
+    {
+      "id": "GIANT_FRAGMENT_BIGFOOT",
+      "name": "Giant's Fragment (Bigfoot)",
+      "category": "misc",
+      "subgroup": "Dungeon Fragments",
+      "rarity": "EPIC",
+      "sources": [
+        "Floor 6"
+      ],
+      "detect": "chest"
+    },
+    {
+      "id": "GIANT_FRAGMENT_DIAMOND",
+      "name": "Giant's Fragment (Diamond)",
+      "category": "misc",
+      "subgroup": "Dungeon Fragments",
+      "rarity": "EPIC",
+      "sources": [
+        "Floor 6"
+      ],
+      "detect": "chest"
+    },
+    {
+      "id": "WITHER_CATALYST",
+      "name": "Wither Catalyst",
+      "category": "misc",
+      "subgroup": "Dungeon Fragments",
+      "rarity": "RARE",
+      "sources": [
+        "Floor 7"
+      ],
+      "detect": "chest"
+    },
+    {
+      "id": "PRECURSOR_GEAR",
+      "name": "Precursor Gear",
+      "category": "misc",
+      "subgroup": "Dungeon Fragments",
+      "rarity": "EPIC",
+      "sources": [
+        "Floor 6"
+      ],
+      "detect": "chest"
+    },
+    {
+      "id": "IMPLOSION_SCROLL",
+      "name": "Implosion",
+      "category": "misc",
+      "subgroup": "Wither Scrolls",
+      "rarity": "EPIC",
+      "sources": [
+        "Floor 7 / Master 7"
+      ],
+      "detect": "chest",
+      "chatAliases": [
+        "Implosion"
+      ]
+    },
+    {
+      "id": "WITHER_SHIELD_SCROLL",
+      "name": "Wither Shield",
+      "category": "misc",
+      "subgroup": "Wither Scrolls",
+      "rarity": "EPIC",
+      "sources": [
+        "Floor 7 / Master 7"
+      ],
+      "detect": "chest",
+      "chatAliases": [
+        "Wither Shield"
+      ]
+    },
+    {
+      "id": "SHADOW_WARP_SCROLL",
+      "name": "Shadow Warp",
+      "category": "misc",
+      "subgroup": "Wither Scrolls",
+      "rarity": "EPIC",
+      "sources": [
+        "Floor 7 / Master 7"
+      ],
+      "detect": "chest",
+      "chatAliases": [
+        "Shadow Warp"
+      ]
+    },
+    {
+      "id": "FIFTH_MASTER_STAR",
+      "name": "Fifth Master Star",
+      "category": "misc",
+      "subgroup": "Master Stars",
+      "rarity": "LEGENDARY",
+      "sources": [
+        "Master Mode 7"
+      ],
+      "detect": "chest"
+    },
+    {
+      "id": "FOURTH_MASTER_STAR",
+      "name": "Fourth Master Star",
+      "category": "misc",
+      "subgroup": "Master Stars",
+      "rarity": "EPIC",
+      "sources": [
+        "Master Mode 6"
+      ],
+      "detect": "chest"
+    },
+    {
+      "id": "THIRD_MASTER_STAR",
+      "name": "Third Master Star",
+      "category": "misc",
+      "subgroup": "Master Stars",
+      "rarity": "EPIC",
+      "sources": [
+        "Master Mode 5"
+      ],
+      "detect": "chest"
+    },
+    {
+      "id": "SECOND_MASTER_STAR",
+      "name": "Second Master Star",
+      "category": "misc",
+      "subgroup": "Master Stars",
+      "rarity": "EPIC",
+      "sources": [
+        "Master Mode 4"
+      ],
+      "detect": "chest"
+    },
+    {
+      "id": "FIRST_MASTER_STAR",
+      "name": "First Master Star",
+      "category": "misc",
+      "subgroup": "Master Stars",
+      "rarity": "EPIC",
+      "sources": [
+        "Master Mode 3"
+      ],
+      "detect": "chest"
+    }
+  ]
+}
