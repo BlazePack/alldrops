@@ -35,7 +35,7 @@ object DropDetector {
         if (!SettingsStore.settings.trackingEnabled) return
         val parsed = ChatDropParser.parse(raw) ?: return
         if (parsed.source == DropSource.DYE) {
-            val local = Minecraft.getInstance().user?.name ?: return
+            val local = Minecraft.getInstance().user.name
             if (!parsed.player.equals(local, ignoreCase = true)) return
         }
         complete(parsed.itemName, parsed.source.key)

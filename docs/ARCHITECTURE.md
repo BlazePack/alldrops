@@ -80,3 +80,18 @@ Unresolved drops go to a debug log / “Unknown rare drops” list so the catalo
 - Minecraft **26.2**, Fabric Loader, Fabric API, Kotlin
 - Java **25** toolchain
 - Split client source set (Fabric Loom)
+
+## Code layout (Dec 2026)
+
+- `src/main/kotlin/.../core/` — pure Kotlin, no Minecraft types, unit tested under `src/test/kotlin`:
+  `DropSorter` (see [SORTING.md](SORTING.md)), `Rarity`, `ChatDropParser` + `DropNames` (chat line parsing
+  and name normalisation), `SafeFiles` (atomic writes, corrupt-file backups).
+- `src/client/kotlin/.../gui/`
+  - `RareTrackScreen` computes one `ScreenLayout` per frame from the scaled window size. Margins and
+    the sidebar shrink on small windows; below a minimum size it shows a "lower your GUI scale" note.
+  - Pages implement `RarePage.render(PageContext)` and register click targets in a `HitMap` while drawing.
+    Clicks are resolved against what was drawn, so input can't drift from visuals.
+  - `layout/` holds `Rect`, `Flow` (wrapping chip rows), `Grid` (responsive card columns) and `ScrollState`.
+  - `DropGrid` + `DropListModel` are the shared toolbar, card grid, tooltip and cached sorted list.
+- Stores (`progress/`) write atomically, back up unreadable files as `<name>.corrupt-<time>` before starting
+  empty, expose a `revision` counter for GUI caches, and report load problems on the Settings page.
