@@ -2,6 +2,7 @@ package com.blazepack.alldrops.progress
 
 import com.blazepack.alldrops.AllDropsClient
 import com.blazepack.alldrops.catalog.DropCatalog
+import com.blazepack.alldrops.core.SafeFiles
 import com.google.gson.Gson
 import com.google.gson.JsonObject
 import net.fabricmc.loader.api.FabricLoader
@@ -9,14 +10,25 @@ import java.net.URI
 import java.net.http.HttpClient
 import java.net.http.HttpRequest
 import java.net.http.HttpResponse
-import java.nio.file.Files
 import java.time.Duration
 import java.util.concurrent.ConcurrentHashMap
 import java.util.concurrent.Executors
 import java.util.concurrent.atomic.AtomicBoolean
 
+/** What the price feed is doing, for the GUI. */
+sealed interface PriceStatus {
+    data object Idle : PriceStatus
+    data object Refreshing : PriceStatus
+    data class Updated(val at: Long, val sources: List<String>) : PriceStatus
+    data class Failed(val at: Long, val reason: String) : PriceStatus
+}
+
 /**
  * Live SkyBlock prices (Hypixel Bazaar + Coflnet AH fallback), cached locally.
+ *
+ * Each source fails independently: a Bazaar outage no longer skips the Coflnet pass, HTTP
+ * errors and non-JSON bodies are reported instead of thrown away, and one bad cache value
+ * cannot discard the whole cache. The last result is exposed as [status].
  */
 object PriceStore {
     private val gson = Gson()
@@ -56,42 +68,97 @@ object PriceStore {
     var lastUpdatedMs: Long = 0L
         private set
 
+    @Volatile
+    var status: PriceStatus = PriceStatus.Idle
+        private set
+
+    /** Bumped whenever prices change, so sorted GUI lists re-sort once instead of every frame. */
+    @Volatile
+    var revision: Long = 0L
+        private set
+
+    /** Items Coflnet has no price for (404 / empty); not re-asked until the game restarts. */
+    private val coflnetMisses = ConcurrentHashMap.newKeySet<String>()
+
+    private class HttpStatusException(val code: Int, url: String) : Exception("HTTP $code from $url")
+
     fun load() {
-        try {
-            if (Files.isRegularFile(cachePath)) {
-                Files.newBufferedReader(cachePath).use { reader ->
-                    val obj = gson.fromJson(reader, JsonObject::class.java) ?: return
-                    lastUpdatedMs = obj.get("updated")?.asLong ?: 0L
-                    val map = obj.getAsJsonObject("prices") ?: return
-                    for ((k, v) in map.entrySet()) {
-                        prices[k] = v.asDouble
+        when (val read = SafeFiles.read(cachePath)) {
+            SafeFiles.ReadResult.Missing -> Unit
+            is SafeFiles.ReadResult.Failed -> AllDropsClient.LOGGER.warn("Failed to read price cache", read.error)
+            is SafeFiles.ReadResult.Ok -> try {
+                val obj = gson.fromJson(read.text, JsonObject::class.java)
+                if (obj != null) {
+                    lastUpdatedMs = obj.get("updated")?.takeIf { it.isJsonPrimitive }?.asLong ?: 0L
+                    obj.getAsJsonObject("prices")?.entrySet()?.forEach { (k, v) ->
+                        // Skip single bad values instead of failing the whole cache.
+                        val price = runCatching { v.asDouble }.getOrNull()
+                        if (price != null && price.isFinite() && price > 0) prices[k] = price
                     }
                 }
+            } catch (e: Exception) {
+                SafeFiles.backupCorrupt(cachePath)
+                AllDropsClient.LOGGER.warn("Price cache is corrupt; ignoring it", e)
             }
-        } catch (e: Exception) {
-            AllDropsClient.LOGGER.warn("Failed to load price cache", e)
         }
         // Seed fallbacks for anything missing
         fallback.forEach { (id, v) -> prices.putIfAbsent(id, v) }
+        revision++
         refreshAsync(force = prices.size < 20)
     }
 
     fun refreshAsync(force: Boolean = false) {
         if (!force && System.currentTimeMillis() - lastUpdatedMs < 15 * 60_000L) return
         if (!refreshing.compareAndSet(false, true)) return
+        status = PriceStatus.Refreshing
         executor.execute {
+            val ok = mutableListOf<String>()
+            val failures = mutableListOf<String>()
             try {
-                fetchBazaar()
-                fetchCoflnetForMissing()
-                lastUpdatedMs = System.currentTimeMillis()
-                saveCache()
-                AllDropsClient.LOGGER.info("Price store refreshed ({} ids)", prices.size)
+                runSource("Bazaar", ok, failures) { fetchBazaar() }
+                runSource("Coflnet", ok, failures) { fetchCoflnetForMissing() }
+                val now = System.currentTimeMillis()
+                if (ok.isNotEmpty()) {
+                    lastUpdatedMs = now
+                    saveCache()
+                    status = PriceStatus.Updated(now, ok.toList())
+                    AllDropsClient.LOGGER.info("Price store refreshed from {} ({} ids)", ok, prices.size)
+                } else {
+                    status = PriceStatus.Failed(now, failures.joinToString("; ").ifEmpty { "no source answered" })
+                    AllDropsClient.LOGGER.warn("Price refresh failed: {}", failures)
+                }
             } catch (e: Exception) {
-                AllDropsClient.LOGGER.warn("Price refresh failed: {}", e.message)
+                status = PriceStatus.Failed(System.currentTimeMillis(), e.message ?: e.javaClass.simpleName)
+                AllDropsClient.LOGGER.warn("Price refresh crashed", e)
             } finally {
+                revision++
                 refreshing.set(false)
             }
         }
+    }
+
+    private inline fun runSource(name: String, ok: MutableList<String>, failures: MutableList<String>, block: () -> Int) {
+        try {
+            val n = block()
+            if (n > 0) ok += name else failures += "$name returned no prices"
+        } catch (e: Exception) {
+            failures += "$name: ${e.message ?: e.javaClass.simpleName}"
+        }
+    }
+
+    /** GET returning a parsed JSON object; throws on non-2xx or a body that is not a JSON object. */
+    private fun getJson(url: String, timeoutSec: Long): JsonObject {
+        val req = HttpRequest.newBuilder()
+            .uri(URI.create(url))
+            .timeout(Duration.ofSeconds(timeoutSec))
+            .header("User-Agent", "AllDrops/0.1 (Fabric rare-drop tracker)")
+            .header("Accept", "application/json")
+            .GET()
+            .build()
+        val res = http.send(req, HttpResponse.BodyHandlers.ofString())
+        if (res.statusCode() !in 200..299) throw HttpStatusException(res.statusCode(), url)
+        return gson.fromJson(res.body(), JsonObject::class.java)
+            ?: throw IllegalStateException("empty body from $url")
     }
 
     fun get(id: String): Double {
@@ -128,68 +195,99 @@ object PriceStore {
         else -> "%.0f".format(v)
     }
 
-    private fun fetchBazaar() {
-        val req = HttpRequest.newBuilder()
-            .uri(URI.create("https://api.hypixel.net/v2/skyblock/bazaar"))
-            .timeout(Duration.ofSeconds(12))
-            .header("User-Agent", "AllDrops/0.1 (Fabric rare-drop tracker)")
-            .GET()
-            .build()
-        val body = http.send(req, HttpResponse.BodyHandlers.ofString()).body()
-        val root = gson.fromJson(body, JsonObject::class.java) ?: return
-        if (root.get("success")?.asBoolean != true) return
-        val products = root.getAsJsonObject("products") ?: return
+    /** @return number of prices updated */
+    private fun fetchBazaar(): Int {
+        val root = getJson("https://api.hypixel.net/v2/skyblock/bazaar", 12)
+        if (root.get("success")?.asBoolean != true) {
+            throw IllegalStateException(root.get("cause")?.asString ?: "Bazaar answered success=false")
+        }
+        val products = root.getAsJsonObject("products") ?: return 0
+        var n = 0
         for ((id, el) in products.entrySet()) {
-            val prod = el.asJsonObject
-            val qs = prod.getAsJsonObject("quick_status") ?: continue
+            val qs = el.takeIf { it.isJsonObject }?.asJsonObject?.getAsJsonObject("quick_status") ?: continue
             // Prefer buy price (what you'd pay); fall back to sell
-            val buy = qs.get("buyPrice")?.asDouble ?: 0.0
-            val sell = qs.get("sellPrice")?.asDouble ?: 0.0
+            val buy = runCatching { qs.get("buyPrice")?.asDouble }.getOrNull() ?: 0.0
+            val sell = runCatching { qs.get("sellPrice")?.asDouble }.getOrNull() ?: 0.0
             val price = when {
-                buy > 0 -> buy
-                sell > 0 -> sell
+                buy > 0 && buy.isFinite() -> buy
+                sell > 0 && sell.isFinite() -> sell
                 else -> 0.0
             }
-            if (price > 0) prices[id] = price
-        }
-    }
-
-    private fun fetchCoflnetForMissing() {
-        val needed = DropCatalog.all().map { it.safeId }.filter { get(it) <= 0.0 }.take(40)
-        for (id in needed) {
-            try {
-                val tag = id.substringBefore(';')
-                val req = HttpRequest.newBuilder()
-                    .uri(URI.create("https://sky.coflnet.com/api/item/price/$tag"))
-                    .timeout(Duration.ofSeconds(6))
-                    .header("User-Agent", "AllDrops/0.1")
-                    .GET()
-                    .build()
-                val body = http.send(req, HttpResponse.BodyHandlers.ofString()).body()
-                val obj = gson.fromJson(body, JsonObject::class.java) ?: continue
-                val median = obj.get("median")?.asDouble ?: obj.get("mean")?.asDouble ?: 0.0
-                if (median > 0) {
-                    prices[id] = median
-                    prices[tag] = median
-                }
-                Thread.sleep(80)
-            } catch (_: Exception) {
-                // ignore single failures
+            if (price > 0) {
+                prices[id] = price
+                n++
             }
         }
+        return n
+    }
+
+    /** @return number of prices found; throws only if every request failed with an error. */
+    private fun fetchCoflnetForMissing(): Int {
+        val needed = DropCatalog.all().map { it.safeId }
+            .filter { get(it) <= 0.0 && it !in coflnetMisses }
+            .take(40)
+        if (needed.isEmpty()) return 1 // nothing to do counts as success
+        var found = 0
+        var errors = 0
+        var lastError: Exception? = null
+        for (id in needed) {
+            val tag = id.substringBefore(';')
+            try {
+                val obj = getJson("https://sky.coflnet.com/api/item/price/$tag", 6)
+                val median = runCatching { obj.get("median")?.asDouble ?: obj.get("mean")?.asDouble }.getOrNull() ?: 0.0
+                if (median > 0 && median.isFinite()) {
+                    prices[id] = median
+                    prices[tag] = median
+                    found++
+                } else {
+                    coflnetMisses.add(id)
+                }
+            } catch (e: HttpStatusException) {
+                if (e.code == 404 || e.code == 204) {
+                    coflnetMisses.add(id)
+                } else {
+                    errors++
+                    lastError = e
+                }
+                if (e.code == 429) break // rate limited — stop this pass
+            } catch (e: Exception) {
+                errors++
+                lastError = e
+            }
+            Thread.sleep(80)
+        }
+        if (found == 0 && errors > 0) throw lastError ?: IllegalStateException("all requests failed")
+        return found.coerceAtLeast(if (errors == 0) 1 else 0)
     }
 
     private fun saveCache() {
         try {
-            Files.createDirectories(cachePath.parent)
             val obj = JsonObject()
             obj.addProperty("updated", lastUpdatedMs)
             val map = JsonObject()
             prices.forEach { (k, v) -> map.addProperty(k, v) }
             obj.add("prices", map)
-            Files.newBufferedWriter(cachePath).use { gson.toJson(obj, it) }
+            SafeFiles.writeAtomic(cachePath, gson.toJson(obj))
         } catch (e: Exception) {
             AllDropsClient.LOGGER.warn("Failed to save price cache", e)
+        }
+    }
+
+    /** Short status line for the GUI, e.g. "Prices updated 4m ago". */
+    fun statusLine(now: Long = System.currentTimeMillis()): String = when (val s = status) {
+        PriceStatus.Idle -> if (lastUpdatedMs > 0) "Prices from cache (${ago(now - lastUpdatedMs)})" else "Prices: offline estimates"
+        PriceStatus.Refreshing -> "Refreshing prices…"
+        is PriceStatus.Updated -> "Prices updated ${ago(now - s.at)}"
+        is PriceStatus.Failed -> "Price refresh failed: ${s.reason}"
+    }
+
+    private fun ago(ms: Long): String {
+        val m = (ms / 60_000L).coerceAtLeast(0)
+        return when {
+            m < 1 -> "just now"
+            m < 60 -> "${m}m ago"
+            m < 48 * 60 -> "${m / 60}h ago"
+            else -> "${m / 1440}d ago"
         }
     }
 }

@@ -1,9 +1,9 @@
 package com.blazepack.alldrops.progress
 
 import com.blazepack.alldrops.AllDropsClient
+import com.blazepack.alldrops.core.SafeFiles
 import com.google.gson.GsonBuilder
 import net.fabricmc.loader.api.FabricLoader
-import java.nio.file.Files
 
 data class HistoryEntry(
     val id: String = "",
@@ -15,7 +15,23 @@ data class HistoryEntry(
     val estimatedValue: Double = 0.0,
 )
 
-data class HistoryFile(val entries: MutableList<HistoryEntry>? = null)
+data class HistoryFile(val entries: MutableList<HistoryEntry?>? = null)
+
+/** Gson can put explicit JSON nulls into non-null Kotlin fields; repair them after parsing. */
+@Suppress("SENSELESS_COMPARISON", "USELESS_ELVIS")
+private fun HistoryEntry.sanitized(): HistoryEntry? {
+    val safeId = (id ?: "").trim()
+    if (safeId.isEmpty()) return null
+    return HistoryEntry(
+        id = safeId,
+        name = (name ?: "").ifBlank { safeId },
+        category = (category ?: "").ifBlank { "misc" },
+        rarity = rarity ?: "",
+        source = source ?: "",
+        at = at.coerceAtLeast(0L),
+        estimatedValue = estimatedValue.takeIf { it.isFinite() && it >= 0.0 } ?: 0.0,
+    )
+}
 
 /**
  * Chronological rare-drop log (survives restarts).
@@ -26,33 +42,46 @@ object DropHistoryStore {
     private val path = FabricLoader.getInstance().configDir.resolve("alldrops/history.json")
     private val entries = mutableListOf<HistoryEntry>()
 
+    /** Bumped on every change so GUI caches can refresh. */
+    @Volatile
+    var revision: Long = 0L
+        private set
+
+    @Volatile
+    var loadProblem: String? = null
+        private set
+
     init {
         load()
     }
 
     fun load() {
         entries.clear()
-        try {
-            if (Files.isRegularFile(path)) {
-                Files.newBufferedReader(path).use { reader ->
-                    val parsed = gson.fromJson(reader, HistoryFile::class.java)
-                    parsed?.entries?.let { entries.addAll(it) }
-                }
-            } else {
-                // First launch only — preview rows for the GUI
-                seedSample()
+        loadProblem = null
+        when (val read = SafeFiles.read(path)) {
+            // First launch only — preview rows for the GUI, if the player wants them
+            SafeFiles.ReadResult.Missing -> if (SettingsStore.settings.showSampleHistory) seedSample()
+            is SafeFiles.ReadResult.Failed -> fail("could not read history.json", read.error)
+            is SafeFiles.ReadResult.Ok -> try {
+                val parsed = gson.fromJson(read.text, HistoryFile::class.java)
+                parsed?.entries?.forEach { raw -> raw?.sanitized()?.let(entries::add) }
+            } catch (e: Exception) {
+                fail("history.json is corrupt", e)
             }
-        } catch (e: Exception) {
-            AllDropsClient.LOGGER.error("Failed to load drop history", e)
         }
+        revision++
+    }
+
+    private fun fail(what: String, e: Exception) {
+        val backup = SafeFiles.backupCorrupt(path)
+        loadProblem = if (backup != null) "$what; backed up to ${backup.fileName}" else what
+        AllDropsClient.LOGGER.error("Failed to load drop history ({}); starting empty", loadProblem, e)
+        entries.clear()
     }
 
     fun save() {
         try {
-            Files.createDirectories(path.parent)
-            Files.newBufferedWriter(path).use { writer ->
-                gson.toJson(HistoryFile(entries = entries.toMutableList()), writer)
-            }
+            SafeFiles.writeAtomic(path, gson.toJson(HistoryFile(entries = entries.toMutableList<HistoryEntry?>())))
         } catch (e: Exception) {
             AllDropsClient.LOGGER.error("Failed to save drop history", e)
         }
@@ -61,7 +90,8 @@ object DropHistoryStore {
     fun record(entry: HistoryEntry) {
         entries.add(0, entry)
         // Cap log size
-        while (entries.size > 2000) entries.removeLast()
+        while (entries.size > 2000) entries.removeAt(entries.lastIndex)
+        revision++
         save()
     }
 
@@ -71,6 +101,7 @@ object DropHistoryStore {
 
     fun clear() {
         entries.clear()
+        revision++
         save()
     }
 

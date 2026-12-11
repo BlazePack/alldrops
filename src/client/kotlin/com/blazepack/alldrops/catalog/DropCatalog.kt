@@ -1,6 +1,7 @@
 package com.blazepack.alldrops.catalog
 
 import com.blazepack.alldrops.AllDropsClient
+import com.blazepack.alldrops.core.DropNames
 import com.google.gson.Gson
 import com.google.gson.JsonObject
 import net.fabricmc.loader.api.FabricLoader
@@ -8,8 +9,8 @@ import java.io.InputStreamReader
 import java.nio.charset.StandardCharsets
 
 /**
- * Gson does not apply Kotlin default parameter values — missing JSON fields become null.
- * Keep list fields nullable and normalize after parse.
+ * Fields stay nullable because JSON can hold explicit nulls or omit fields;
+ * [normalized] fills defaults after parsing.
  */
 data class DropEntry(
     val id: String? = null,
@@ -55,21 +56,32 @@ data class CategoryFile(
     val entries: List<DropEntry>? = null,
 )
 
+data class CategoryInfo(val id: String, val label: String)
+
 object DropCatalog {
     private val gson = Gson()
     private val byId = linkedMapOf<String, DropEntry>()
     private val byCategory = linkedMapOf<String, MutableList<DropEntry>>()
-    private val nameIndex = HashMap<String, String>() // lowercase display / alias -> id
+    private val categoryLabels = linkedMapOf<String, String>()
+    private val catalogIndex = HashMap<String, Int>()
+    private val nameIndex = HashMap<String, String>() // DropNames.key(display / alias) -> id
+    private val errors = mutableListOf<String>()
+
+    /** Human-readable problems from the last load (missing files, bad entries). Shown in the GUI. */
+    val loadErrors: List<String> get() = errors.toList()
 
     fun load() {
         byId.clear()
         byCategory.clear()
+        categoryLabels.clear()
+        catalogIndex.clear()
         nameIndex.clear()
+        errors.clear()
 
         val indexStream = openResource("data/alldrops/drops/index.json")
             ?: openDevFallback("index.json")
         if (indexStream == null) {
-            AllDropsClient.LOGGER.warn("Drop catalog index not found — GUI will be empty until data is packaged")
+            error("Drop catalog index.json not found")
             return
         }
 
@@ -78,46 +90,75 @@ object DropCatalog {
                 val index = gson.fromJson(InputStreamReader(stream, StandardCharsets.UTF_8), JsonObject::class.java)
                 val categories = index?.getAsJsonArray("categories")
                 if (categories == null) {
-                    AllDropsClient.LOGGER.warn("Drop catalog index missing categories array")
+                    error("index.json has no categories array")
                     return
                 }
                 for (el in categories) {
-                    val file = el.asJsonObject.get("file")?.asString ?: continue
-                    loadCategory(file)
+                    val obj = el.takeIf { it.isJsonObject }?.asJsonObject ?: continue
+                    val file = obj.get("file")?.takeIf { it.isJsonPrimitive }?.asString ?: continue
+                    val label = obj.get("label")?.takeIf { it.isJsonPrimitive }?.asString
+                    loadCategory(file, label)
                 }
             }
         } catch (e: Exception) {
             AllDropsClient.LOGGER.error("Failed to load drop catalog index", e)
+            error("index.json could not be read: ${e.message}")
             return
         }
 
-        AllDropsClient.LOGGER.info("Loaded {} drop entries", byId.size)
+        AllDropsClient.LOGGER.info("Loaded {} drop entries ({} problems)", byId.size, errors.size)
     }
 
-    private fun loadCategory(fileName: String) {
+    private fun error(msg: String) {
+        errors += msg
+        AllDropsClient.LOGGER.warn("Catalog: {}", msg)
+    }
+
+    /**
+     * Each entry is parsed on its own, so one malformed entry no longer drops
+     * the whole category file (Gson used to fail the full file on any type mismatch).
+     */
+    private fun loadCategory(fileName: String, indexLabel: String?) {
         val stream = openResource("data/alldrops/drops/$fileName")
             ?: openDevFallback(fileName)
             ?: run {
-                AllDropsClient.LOGGER.warn("Missing drop catalog file: {}", fileName)
+                error("Missing catalog file $fileName")
                 return
             }
         try {
             stream.use {
-                val cat = gson.fromJson(InputStreamReader(it, StandardCharsets.UTF_8), CategoryFile::class.java)
-                    ?: return
-                val categoryKey = cat.category ?: fileName.removeSuffix(".json")
+                val root = gson.fromJson(InputStreamReader(it, StandardCharsets.UTF_8), JsonObject::class.java)
+                    ?: run {
+                        error("$fileName is empty")
+                        return
+                    }
+                val categoryKey = root.get("category")?.takeIf { e -> e.isJsonPrimitive }?.asString
+                    ?: fileName.removeSuffix(".json")
+                categoryLabels.putIfAbsent(
+                    categoryKey,
+                    indexLabel ?: root.get("label")?.takeIf { e -> e.isJsonPrimitive }?.asString
+                        ?: categoryKey.replaceFirstChar { c -> c.titlecase() },
+                )
                 val list = byCategory.getOrPut(categoryKey) { mutableListOf() }
-                for (raw in cat.entries.orEmpty()) {
-                    val entry = raw.normalized() ?: continue
-                    // One place only — first catalog file that owns the id wins
-                    if (byId.containsKey(entry.safeId)) {
-                        AllDropsClient.LOGGER.debug(
-                            "Skipping duplicate catalog id {} in {} (already loaded)",
-                            entry.safeId,
-                            fileName,
-                        )
+                val entries = root.getAsJsonArray("entries") ?: return
+                for ((i, el) in entries.withIndex()) {
+                    val raw = try {
+                        gson.fromJson(el, DropEntry::class.java)
+                    } catch (e: Exception) {
+                        error("$fileName entry #$i is malformed: ${e.message}")
+                        null
+                    }
+                    // The file's category wins over a missing/mistyped per-entry category.
+                    val entry = raw?.copy(category = raw.category ?: categoryKey)?.normalized()
+                    if (entry == null) {
+                        if (raw != null) error("$fileName entry #$i has no id or name")
                         continue
                     }
+                    if (byId.containsKey(entry.safeId)) {
+                        AllDropsClient.LOGGER.debug("Skipping duplicate catalog id {} in {}", entry.safeId, fileName)
+                        continue
+                    }
+                    catalogIndex[entry.safeId] = byId.size
                     byId[entry.safeId] = entry
                     list += entry
                     indexName(entry.safeName, entry.safeId)
@@ -126,12 +167,17 @@ object DropCatalog {
             }
         } catch (e: Exception) {
             AllDropsClient.LOGGER.error("Failed to load drop catalog file {}", fileName, e)
+            error("$fileName could not be read: ${e.message}")
         }
     }
 
     private fun indexName(name: String, id: String) {
-        if (name.isBlank()) return
-        nameIndex[name.lowercase()] = id
+        val key = DropNames.key(name)
+        if (key.isEmpty()) return
+        val existing = nameIndex.putIfAbsent(key, id)
+        if (existing != null && existing != id) {
+            AllDropsClient.LOGGER.warn("Catalog name '{}' maps to both {} and {}; keeping {}", name, existing, id, existing)
+        }
     }
 
     private fun openResource(path: String) =
@@ -151,21 +197,32 @@ object DropCatalog {
         return if (local.isFile) local.inputStream() else null
     }
 
+    /** Resolves a chat display name (formatting, parentheses, quantities, "Pet" suffix tolerated). */
     fun resolveByChatName(rawName: String): DropEntry? {
-        val cleaned = rawName.trim().removePrefix("(").removeSuffix(")").trim()
-        val id = nameIndex[cleaned.lowercase()] ?: return null
-        return byId[id]
+        for (key in DropNames.candidates(rawName)) {
+            val id = nameIndex[key] ?: continue
+            return byId[id]
+        }
+        return null
     }
 
     fun entryCount(): Int = byId.size
     fun categoryCount(): Int = byCategory.size
+
+    /** Category ids in index.json order (matches the sidebar), not alphabetical. */
     fun categories(): Set<String> = byCategory.keys
+    fun categoryInfos(): List<CategoryInfo> = byCategory.keys.map { CategoryInfo(it, label(it)) }
+    fun label(category: String): String = categoryLabels[category] ?: category.replaceFirstChar { it.titlecase() }
     fun entriesIn(category: String): List<DropEntry> = byCategory[category].orEmpty()
     fun all(): Collection<DropEntry> = byId.values
     fun get(id: String): DropEntry? = byId[id]
 
+    /** Position in the shipped catalog; stable tie-breaker for sorting. */
+    fun indexOf(id: String): Int = catalogIndex[id] ?: Int.MAX_VALUE
+
+    /** Subgroups in catalog order (the order the JSON lists bosses / floors), not alphabetical. */
     fun subgroups(category: String): List<String> =
-        entriesIn(category).map { it.safeSubgroup }.distinct().sorted()
+        entriesIn(category).map { it.safeSubgroup }.distinct()
 
     fun entriesInSubgroup(category: String, subgroup: String): List<DropEntry> =
         entriesIn(category).filter { it.safeSubgroup == subgroup }

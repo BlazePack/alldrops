@@ -1,135 +1,57 @@
 package com.blazepack.alldrops.gui.pages
 
+import com.blazepack.alldrops.catalog.DropCatalog
+import com.blazepack.alldrops.gui.layout.Rect
 import com.blazepack.alldrops.gui.theme.Draw
 import com.blazepack.alldrops.gui.theme.RareTheme
 import com.blazepack.alldrops.progress.DropHistoryStore
+import com.blazepack.alldrops.progress.PriceStatus
 import com.blazepack.alldrops.progress.PriceStore
 import com.blazepack.alldrops.progress.ProgressStore
 import com.blazepack.alldrops.progress.SettingsStore
-import net.minecraft.client.gui.Font
-import net.minecraft.client.gui.GuiGraphicsExtractor
-import net.minecraft.client.input.MouseButtonEvent
 
 class SettingsPage : RarePage {
     private var confirmClear = false
     private var clearedFlash = 0L
 
-    override fun render(
-        g: GuiGraphicsExtractor,
-        font: Font,
-        x: Int,
-        y: Int,
-        w: Int,
-        h: Int,
-        mouseX: Int,
-        mouseY: Int,
-    ) {
+    override fun render(ctx: PageContext) {
+        val g = ctx.g
+        val font = ctx.font
+        val (x, y, w, _) = ctx.bounds
         Draw.text(g, font, "Settings", x, y, RareTheme.gold)
         val s = SettingsStore.settings
 
         var row = y + 18
-        row = toggle(g, font, x, row, w, "Enable drop tracking", s.trackingEnabled, mouseX, mouseY)
-        row = toggle(g, font, x, row, w, "Drop notifications", s.notificationsEnabled, mouseX, mouseY)
-        row = toggle(g, font, x, row, w, "Notification sounds", s.soundEnabled, mouseX, mouseY)
+        row = toggle(ctx, x, row, w, "Enable drop tracking", s.trackingEnabled) {
+            SettingsStore.update { trackingEnabled = !trackingEnabled }
+        }
+        row = toggle(ctx, x, row, w, "Drop notifications", s.notificationsEnabled) {
+            SettingsStore.update { notificationsEnabled = !notificationsEnabled }
+        }
+        row = toggle(ctx, x, row, w, "Notification sounds", s.soundEnabled) {
+            SettingsStore.update { soundEnabled = !soundEnabled }
+        }
 
         row += 10
         Draw.text(g, font, "Data", x, row, RareTheme.textMuted)
         row += 14
 
+        val now = System.currentTimeMillis()
+        val flashing = now - clearedFlash < 2000
         val clearLabel = when {
-            System.currentTimeMillis() - clearedFlash < 2000 -> "Cleared all data"
+            flashing -> "Cleared all data"
             confirmClear -> "Click again to confirm"
             else -> "Clear ALL progress + history"
         }
         val clearAccent = when {
-            System.currentTimeMillis() - clearedFlash < 2000 -> RareTheme.green
+            flashing -> RareTheme.green
             confirmClear -> RareTheme.red
             else -> RareTheme.orange
         }
-        Draw.panel(g, x, row, 200, 18, RareTheme.bgPanel, clearAccent)
-        Draw.centered(g, font, clearLabel, x + 100, row + 5, RareTheme.text)
-        row += 24
-
-        Draw.panel(g, x, row, 160, 18, RareTheme.bgPanel, RareTheme.cyan)
-        Draw.centered(g, font, "Refresh live prices", x + 80, row + 5, RareTheme.text)
-        row += 28
-
-        Draw.panel(g, x, row, w, 52, RareTheme.bgRaised, RareTheme.border)
-        Draw.text(g, font, "Storage", x + 8, row + 8, RareTheme.text)
-        Draw.text(
-            g,
-            font,
-            "Progress: config/alldrops/progress.json",
-            x + 8,
-            row + 20,
-            RareTheme.textDim,
-        )
-        Draw.text(
-            g,
-            font,
-            "History: history.json · Prices: prices.json",
-            x + 8,
-            row + 32,
-            RareTheme.textDim,
-        )
-        row += 60
-
-        val obtained = ProgressStore.obtainedCount()
-        val history = DropHistoryStore.all().size
-        Draw.text(
-            g,
-            font,
-            "Currently tracked: $obtained obtained · $history history events · value ${PriceStore.format(PriceStore.totalObtainedValue())}",
-            x,
-            row,
-            RareTheme.textMuted,
-        )
-    }
-
-    private fun toggle(
-        g: GuiGraphicsExtractor,
-        font: Font,
-        x: Int,
-        y: Int,
-        w: Int,
-        label: String,
-        on: Boolean,
-        mx: Int,
-        my: Int,
-    ): Int {
-        val hovered = Draw.hit(mx.toDouble(), my.toDouble(), x, y, w, 18)
-        Draw.panel(g, x, y, w, 18, if (hovered) RareTheme.bgHover else RareTheme.bgPanel, RareTheme.border)
-        Draw.text(g, font, label, x + 8, y + 5, RareTheme.text)
-        val bx = x + w - 36
-        Draw.panel(g, bx, y + 3, 28, 12, if (on) RareTheme.withAlpha(0x5CFF9A, 80) else RareTheme.bgRaised, if (on) RareTheme.green else RareTheme.border)
-        Draw.centered(g, font, if (on) "ON" else "OFF", bx + 14, y + 5, if (on) RareTheme.green else RareTheme.textDim)
-        return y + 22
-    }
-
-    fun onClick(font: Font, x: Int, y: Int, w: Int, event: MouseButtonEvent): Boolean {
-        if (event.button() != 0) return false
-        val mx = event.x()
-        val my = event.y()
-        var row = y + 18
-        fun hitRow(): Boolean {
-            val hit = Draw.hit(mx, my, x, row, w, 18)
-            row += 22
-            return hit
-        }
-        if (hitRow()) {
-            SettingsStore.update { trackingEnabled = !trackingEnabled }
-            return true
-        }
-        if (hitRow()) {
-            SettingsStore.update { notificationsEnabled = !notificationsEnabled }
-            return true
-        }
-        if (hitRow()) {
-            SettingsStore.update { soundEnabled = !soundEnabled }
-            return true
-        }
-        row += 24
-        if (Draw.hit(mx, my, x, row, 200, 18)) {
+        val clearRect = Rect(x, row, minOf(200, w), 18)
+        button(ctx, clearRect, clearLabel, clearAccent)
+        ctx.hits.add(clearRect) { b ->
+            if (b != 0) return@add false
             if (confirmClear) {
                 ProgressStore.clearAll()
                 DropHistoryStore.clear()
@@ -138,13 +60,79 @@ class SettingsPage : RarePage {
             } else {
                 confirmClear = true
             }
-            return true
+            true
         }
         row += 24
-        if (Draw.hit(mx, my, x, row, 160, 18)) {
+
+        val refreshing = PriceStore.status == PriceStatus.Refreshing
+        val refreshRect = Rect(x, row, minOf(160, w), 18)
+        button(ctx, refreshRect, if (refreshing) "Refreshing…" else "Refresh live prices", RareTheme.cyan)
+        ctx.hits.add(refreshRect) { b ->
+            if (b != 0) return@add false
             PriceStore.refreshAsync(force = true)
-            return true
+            true
         }
-        return false
+        val statusX = refreshRect.right + 8
+        Draw.textFit(
+            g, font, PriceStore.statusLine(now), statusX, row + 5, x + w - statusX,
+            if (PriceStore.status is PriceStatus.Failed) RareTheme.orange else RareTheme.textMuted,
+        )
+        row += 28
+
+        // Load problems: tell the player when a file was unreadable and where the backup went.
+        val problems = listOfNotNull(
+            ProgressStore.loadProblem?.let { "Progress: $it" },
+            DropHistoryStore.loadProblem?.let { "History: $it" },
+        ) + DropCatalog.loadErrors.take(3).map { "Catalog: $it" }
+        if (problems.isNotEmpty()) {
+            val boxH = 12 + problems.size * 11
+            Draw.panel(g, x, row, w, boxH, RareTheme.bgRaised, RareTheme.red)
+            problems.forEachIndexed { i, p -> Draw.textFit(g, font, p, x + 8, row + 6 + i * 11, w - 16, RareTheme.orange) }
+            row += boxH + 6
+        }
+
+        Draw.panel(g, x, row, w, 52, RareTheme.bgRaised, RareTheme.border)
+        Draw.text(g, font, "Storage", x + 8, row + 8, RareTheme.text)
+        Draw.textFit(g, font, "Progress: config/alldrops/progress.json", x + 8, row + 20, w - 16, RareTheme.textDim)
+        Draw.textFit(g, font, "History: history.json · Prices: prices.json", x + 8, row + 32, w - 16, RareTheme.textDim)
+        row += 60
+
+        val obtained = ProgressStore.obtainedCount()
+        val history = DropHistoryStore.all().size
+        Draw.textFit(
+            g, font,
+            "Currently tracked: $obtained obtained · $history history events · value ${PriceStore.format(PriceStore.totalObtainedValue())}",
+            x, row, w, RareTheme.textMuted,
+        )
+        row += 14
+        Draw.textFit(
+            g, font,
+            "Keys: Tab sections · ↑↓ PgUp/PgDn scroll · S sort · R reverse · M missing · Esc back",
+            x, row, w, RareTheme.textDim,
+        )
+    }
+
+    private fun button(ctx: PageContext, r: Rect, label: String, accent: Int) {
+        val hovered = ctx.hovered(r)
+        Draw.panel(ctx.g, r.x, r.y, r.w, r.h, if (hovered) RareTheme.bgHover else RareTheme.bgPanel, accent)
+        Draw.centeredFit(ctx.g, ctx.font, label, r.centerX, r.y + 5, r.w - 8, RareTheme.text)
+    }
+
+    private fun toggle(ctx: PageContext, x: Int, y: Int, w: Int, label: String, on: Boolean, onToggle: () -> Unit): Int {
+        val g = ctx.g
+        val font = ctx.font
+        val r = Rect(x, y, w, 18)
+        val hovered = ctx.hovered(r)
+        Draw.panel(g, x, y, w, 18, if (hovered) RareTheme.bgHover else RareTheme.bgPanel, RareTheme.border)
+        Draw.textFit(g, font, label, x + 8, y + 5, w - 52, RareTheme.text)
+        val bx = x + w - 36
+        Draw.panel(g, bx, y + 3, 28, 12, if (on) RareTheme.withAlpha(0x5CFF9A, 80) else RareTheme.bgRaised, if (on) RareTheme.green else RareTheme.border)
+        Draw.centered(g, font, if (on) "ON" else "OFF", bx + 14, y + 5, if (on) RareTheme.green else RareTheme.textDim)
+        ctx.hits.add(r) { b ->
+            if (b != 0) return@add false
+            onToggle()
+            true
+        }
+        return y + 22
     }
 }

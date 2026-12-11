@@ -33,6 +33,54 @@ object Draw {
     fun hit(mx: Double, my: Double, x: Int, y: Int, w: Int, h: Int): Boolean =
         mx >= x && mx < x + w && my >= y && my < y + h
 
+    /** Cuts [s] with an ellipsis so it fits in [maxW] pixels (binary search, not char-by-char). */
+    fun fit(font: Font, s: String, maxW: Int): String {
+        if (maxW <= 0) return ""
+        if (font.width(s) <= maxW) return s
+        var lo = 0
+        var hi = s.length
+        while (lo < hi) {
+            val mid = (lo + hi + 1) / 2
+            if (font.width(s.substring(0, mid).trimEnd() + "…") <= maxW) lo = mid else hi = mid - 1
+        }
+        return if (lo == 0) "…" else s.substring(0, lo).trimEnd() + "…"
+    }
+
+    /** Text clipped to [maxW] pixels. */
+    fun textFit(g: GuiGraphicsExtractor, font: Font, s: String, x: Int, y: Int, maxW: Int, color: Int) {
+        text(g, font, fit(font, s, maxW), x, y, color)
+    }
+
+    fun centeredFit(g: GuiGraphicsExtractor, font: Font, s: String, cx: Int, y: Int, maxW: Int, color: Int) {
+        centered(g, font, fit(font, s, maxW), cx, y, color)
+    }
+
+    /**
+     * Tooltip box near the cursor, flipped to stay inside the screen.
+     * Lines are (text, color) pairs; long lines are clipped to [maxW].
+     */
+    fun tooltip(
+        g: GuiGraphicsExtractor,
+        font: Font,
+        lines: List<Pair<String, Int>>,
+        mx: Int,
+        my: Int,
+        screenW: Int,
+        screenH: Int,
+        maxW: Int = 220,
+    ) {
+        if (lines.isEmpty()) return
+        val fitted = lines.map { (t, c) -> fit(font, t, maxW) to c }
+        val w = fitted.maxOf { font.width(it.first) } + 10
+        val h = fitted.size * 10 + 6
+        var x = mx + 10
+        var y = my + 6
+        if (x + w > screenW - 2) x = (mx - 10 - w).coerceAtLeast(2)
+        if (y + h > screenH - 2) y = (screenH - 2 - h).coerceAtLeast(2)
+        panel(g, x, y, w, h, RareTheme.withAlpha(0x0B0C14, 240), RareTheme.purple)
+        fitted.forEachIndexed { i, (t, c) -> text(g, font, t, x + 5, y + 4 + i * 10, c) }
+    }
+
     /**
      * Smooth circular progress ring — dense 1px arc samples (not chunky radial dashes).
      */

@@ -8,12 +8,12 @@ import com.blazepack.alldrops.gui.theme.RareTheme
 import com.blazepack.alldrops.progress.DropHistoryStore
 import com.blazepack.alldrops.progress.PriceStore
 import com.blazepack.alldrops.progress.ProgressStore
-import net.minecraft.client.gui.Font
-import net.minecraft.client.gui.GuiGraphicsExtractor
+import com.blazepack.alldrops.gui.layout.Rect
 import kotlin.math.ln
 
 class StatsPage : RarePage {
     private var luckScroll = 0
+    private var luckArea = Rect(0, 0, 0, 0)
 
     private data class LuckRow(
         val id: String,
@@ -27,16 +27,10 @@ class StatsPage : RarePage {
         val verdictColor: Int,
     )
 
-    override fun render(
-        g: GuiGraphicsExtractor,
-        font: Font,
-        x: Int,
-        y: Int,
-        w: Int,
-        h: Int,
-        mouseX: Int,
-        mouseY: Int,
-    ) {
+    override fun render(ctx: PageContext) {
+        val g = ctx.g
+        val font = ctx.font
+        val (x, y, w, h) = ctx.bounds
         Draw.text(g, font, "Statistics", x, y, RareTheme.gold)
 
         val history = DropHistoryStore.all()
@@ -55,8 +49,8 @@ class StatsPage : RarePage {
             val cx = x + (i % 2) * (cw + 12)
             val cy = y + 16 + (i / 2) * 42
             Draw.panel(g, cx, cy, cw, 36, RareTheme.bgPanel, accent)
-            Draw.text(g, font, title, cx + 10, cy + 8, RareTheme.textMuted)
-            Draw.text(g, font, value, cx + 10, cy + 20, RareTheme.text)
+            Draw.textFit(g, font, title, cx + 10, cy + 8, cw - 14, RareTheme.textMuted)
+            Draw.textFit(g, font, value, cx + 10, cy + 20, cw - 14, RareTheme.text)
         }
 
         // Distribution — cleaner tracked bars
@@ -73,7 +67,7 @@ class StatsPage : RarePage {
             if (barY + 14 > distEnd) break
             val accent = RareTheme.categoryAccent(cat)
             val frac = count.toFloat() / max
-            Draw.text(g, font, cat.replaceFirstChar { it.titlecase() }, x, barY + 1, RareTheme.textMuted)
+            Draw.textFit(g, font, DropCatalog.label(cat), x, barY + 1, labelW - 4, RareTheme.textMuted)
             Draw.bar(g, x + labelW, barY, barW, 10, frac, RareTheme.withAlpha(accent and 0xFFFFFF, 200))
             Draw.text(g, font, count.toString(), x + labelW + barW + 6, barY + 1, RareTheme.text)
             barY += 14
@@ -103,20 +97,22 @@ class StatsPage : RarePage {
             overall >= 0.85 -> RareTheme.gold
             else -> RareTheme.orange
         }
-        Draw.text(
+        Draw.textFit(
             g,
             font,
             if (overall == null) overallLabel else "Overall: $overallLabel (${"%.0f".format(overall * 100)}% of expected)",
             x + 8,
             luckY + 18,
+            w - 16,
             overallColor,
         )
-        Draw.text(
+        Draw.textFit(
             g,
             font,
             "Wiki odds vs logged counts · live kill rates unlock with counters",
             x + 8,
             luckY + 30,
+            w - 16,
             RareTheme.textDim,
         )
 
@@ -131,6 +127,7 @@ class StatsPage : RarePage {
         val visible = ((luckY + luckH - 6 - listTop) / rowH).coerceAtLeast(1)
         val maxScroll = (rows.size - visible).coerceAtLeast(0)
         luckScroll = luckScroll.coerceIn(0, maxScroll)
+        luckArea = Rect(x, listTop, w, (luckY + luckH - 4 - listTop).coerceAtLeast(0))
 
         g.enableScissor(x + 2, listTop, x + w - 2, luckY + luckH - 4)
         var drawn = 0
@@ -140,7 +137,10 @@ class StatsPage : RarePage {
             val bg = if (drawn % 2 == 0) RareTheme.bgRaised else RareTheme.bgCardDim
             g.fill(x + 4, ry, x + w - 4, ry + rowH - 1, bg)
             ItemIcons.draw(g, row.id, row.category, x + 6, ry, 14)
-            Draw.text(g, font, truncate(font, row.name, w / 2 - 50), x + 24, ry + 3, RareTheme.text)
+            Draw.textFit(g, font, row.name, x + 24, ry + 3, w / 2 - 50, RareTheme.text)
+            if (ctx.hovered(Rect(x + 4, ry, w - 8, rowH - 1), luckArea)) {
+                DropCatalog.get(row.id)?.let { ctx.tooltip = com.blazepack.alldrops.gui.DropGrid.tooltipFor(it) }
+            }
             Draw.text(g, font, row.oneIn.let { "1/$it" }, x + w / 2 - 20, ry + 3, RareTheme.textMuted)
             Draw.text(g, font, "×${row.count}", x + w * 2 / 3, ry + 3, RareTheme.text)
             Draw.text(g, font, row.verdict, x + w - 50, ry + 3, row.verdictColor)
@@ -149,20 +149,33 @@ class StatsPage : RarePage {
         g.disableScissor()
 
         if (rows.isEmpty()) {
-            Draw.text(
+            Draw.textFit(
                 g,
                 font,
                 "Log rare drops to compare them against wiki base odds.",
                 x + 8,
                 listTop + 8,
+                w - 16,
                 RareTheme.textDim,
             )
         }
     }
 
-    override fun mouseScrolled(mx: Double, my: Double, sx: Double, sy: Double, x: Int, y: Int, w: Int, h: Int): Boolean {
-        luckScroll = (luckScroll - sy.toInt()).coerceAtLeast(0)
+    override fun mouseScrolled(mx: Double, my: Double, amount: Double, bounds: Rect): Boolean {
+        if (!luckArea.contains(mx, my)) return false
+        // Clamped against the real max on the next render.
+        luckScroll = (luckScroll - kotlin.math.sign(amount).toInt()).coerceAtLeast(0)
         return true
+    }
+
+    override fun keyPressed(key: PageKey): Boolean = when (key) {
+        PageKey.DOWN -> { luckScroll++; true }
+        PageKey.UP -> { luckScroll = (luckScroll - 1).coerceAtLeast(0); true }
+        PageKey.PAGE_DOWN -> { luckScroll += 8; true }
+        PageKey.PAGE_UP -> { luckScroll = (luckScroll - 8).coerceAtLeast(0); true }
+        PageKey.HOME -> { luckScroll = 0; true }
+        PageKey.END -> { luckScroll = Int.MAX_VALUE; true }
+        else -> false
     }
 
     private fun buildLuckRows(): List<LuckRow> {
@@ -179,7 +192,7 @@ class StatsPage : RarePage {
         val rows = mutableListOf<LuckRow>()
         for ((id, count) in counts) {
             val odd = DropOdds.get(id) ?: continue
-            val entry = DropCatalog.all().find { it.safeId == id }
+            val entry = DropCatalog.get(id)
             val name = entry?.safeName ?: id
             val cat = entry?.safeCategory ?: "misc"
             // Without kill counters: score from rarity of the drop relative to how many times it appeared
@@ -198,11 +211,5 @@ class StatsPage : RarePage {
         return rows.sortedByDescending { it.oneIn }
     }
 
-    private fun truncate(font: Font, s: String, maxW: Int): String {
-        if (font.width(s) <= maxW) return s
-        var cut = s
-        while (cut.isNotEmpty() && font.width("$cut…") > maxW) cut = cut.dropLast(1)
-        return "$cut…"
-    }
 
 }

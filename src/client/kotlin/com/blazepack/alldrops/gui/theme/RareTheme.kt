@@ -21,7 +21,8 @@ object RareTheme {
 
     val text = rgb(0xF2F3F8)
     val textMuted = rgb(0x9AA0B5)
-    val textDim = rgb(0x6B7188)
+    // Raised from 0x6B7188 (3.1:1 on cards) to stay at or above ~4.5:1 on panels for readability.
+    val textDim = rgb(0x8A90A8)
     val border = rgb(0x2E3148)
     val borderGlow = purple
 
