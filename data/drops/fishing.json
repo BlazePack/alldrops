@@ -85,7 +85,10 @@
       ],
       "detect": "pet_drop",
       "notes": "Rarity tier varies; id may need multi-tier entries",
-      "subgroup": "Winter Island"
+      "subgroup": "Winter Island",
+      "chatAliases": [
+        "Baby Yeti"
+      ]
     },
     {
       "id": "FLYING_FISH;3",
@@ -96,7 +99,10 @@
         "Fishing"
       ],
       "detect": "pet_drop",
-      "subgroup": "Fishing Pets"
+      "subgroup": "Fishing Pets",
+      "chatAliases": [
+        "Flying Fish"
+      ]
     }
   ]
 }

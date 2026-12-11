@@ -1,8 +1,9 @@
 package com.blazepack.alldrops.gui.pages
 
+import com.blazepack.alldrops.gui.layout.HitMap
+import com.blazepack.alldrops.gui.layout.Rect
 import net.minecraft.client.gui.Font
 import net.minecraft.client.gui.GuiGraphicsExtractor
-import net.minecraft.client.input.MouseButtonEvent
 
 enum class NavSection(
     val label: String,
@@ -27,19 +28,37 @@ enum class NavSection(
     enum class Kind { PAGE, CATEGORY }
 }
 
+/**
+ * Everything a page needs for one frame. Pages draw, register click targets in [hits],
+ * and may set [tooltip]; the screen draws the tooltip last so it sits above everything.
+ */
+class PageContext(
+    val g: GuiGraphicsExtractor,
+    val font: Font,
+    val bounds: Rect,
+    val mouseX: Int,
+    val mouseY: Int,
+    val hits: HitMap,
+) {
+    var tooltip: List<Pair<String, Int>>? = null
+
+    fun hovered(r: Rect, clip: Rect? = null): Boolean {
+        val mx = mouseX.toDouble()
+        val my = mouseY.toDouble()
+        return r.contains(mx, my) && (clip == null || clip.contains(mx, my))
+    }
+}
+
+/** Keyboard keys pages react to, decoupled from GLFW codes so pages stay simple. */
+enum class PageKey { UP, DOWN, PAGE_UP, PAGE_DOWN, HOME, END, SORT_NEXT, SORT_PREVIOUS, SORT_REVERSE, TOGGLE_MISSING }
+
 interface RarePage {
-    fun render(
-        g: GuiGraphicsExtractor,
-        font: Font,
-        x: Int,
-        y: Int,
-        w: Int,
-        h: Int,
-        mouseX: Int,
-        mouseY: Int,
-    )
+    fun render(ctx: PageContext)
 
-    fun mouseClicked(event: MouseButtonEvent, x: Int, y: Int, w: Int, h: Int): Boolean = false
+    fun mouseScrolled(mx: Double, my: Double, amount: Double, bounds: Rect): Boolean = false
 
-    fun mouseScrolled(mx: Double, my: Double, sx: Double, sy: Double, x: Int, y: Int, w: Int, h: Int): Boolean = false
+    fun keyPressed(key: PageKey): Boolean = false
+
+    /** Escape inside the page (e.g. leave a subgroup). Return false to let the screen close. */
+    fun back(): Boolean = false
 }
