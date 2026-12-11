@@ -8,8 +8,9 @@ Phase 1–2 foundation:
 
 - Resource index for detection + GUI patterns → [`docs/RESOURCES.md`](docs/RESOURCES.md)
 - Architecture → [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md)
-- Seed catalog (~189 entries) → [`data/drops/`](data/drops/)
-- Fabric client scaffold with chat detectors + stub collection GUI
+- Catalog (193 entries) → [`data/drops/`](data/drops/)
+- Fabric client with chat detectors and the RareTrack collection GUI
+- Sorting and filtering → [`docs/SORTING.md`](docs/SORTING.md)
 
 ## Planned tabs
 
@@ -30,7 +31,17 @@ Also: every push runs GitHub Actions → **Actions → Build jar → Artifacts �
 
 ### In-game
 
-- `/alldrops` — open the collection book
+- `/alldrops` or `/raretrack` — open the collection book
+- Hover a card for details (sources, price, odds); right-click it to mark obtained by hand
+- Keys: `Tab` / `Shift+Tab` sections · arrows, `PgUp`/`PgDn`, `Home`/`End` scroll · `S` / `Shift+S` sort · `R` reverse · `M` missing only · `Esc` back
+
+### Tests
+
+```bash
+./gradlew test
+```
+
+Covers the pure logic in `src/main/kotlin` (sorting, chat parsing, crash-safe saves).
 
 ### Testing deps
 
