@@ -1,0 +1,102 @@
+{
+  "category": "fishing",
+  "label": "Fishing",
+  "description": "Rare sea creature and trophy fishing drops.",
+  "entries": [
+    {
+      "id": "RADIOACTIVE_VIAL",
+      "name": "Radioactive Vial",
+      "category": "fishing",
+      "rarity": "LEGENDARY",
+      "sources": [
+        "Lord Jawbus"
+      ],
+      "detect": "magic_find",
+      "subgroup": "Lord Jawbus"
+    },
+    {
+      "id": "TIKI_MASK",
+      "name": "Tiki Mask",
+      "category": "fishing",
+      "rarity": "LEGENDARY",
+      "sources": [
+        "Sea creatures"
+      ],
+      "detect": "magic_find",
+      "subgroup": "Water Hydra / Tropics"
+    },
+    {
+      "id": "TITANOBOA_SHED",
+      "name": "Titanoboa Shed",
+      "category": "fishing",
+      "rarity": "LEGENDARY",
+      "sources": [
+        "Sea creatures"
+      ],
+      "detect": "magic_find",
+      "subgroup": "Titanoboa"
+    },
+    {
+      "id": "POCKET_SIZED_IGLOO",
+      "name": "Pocket-sized Igloo",
+      "category": "fishing",
+      "rarity": "EPIC",
+      "sources": [
+        "Frozen sea creatures"
+      ],
+      "chatAliases": [
+        "Pocket-sized Igloo"
+      ],
+      "detect": "magic_find",
+      "subgroup": "Winter Island"
+    },
+    {
+      "id": "PRINCES_CROWN_JEWEL",
+      "name": "Prince's Crown Jewel",
+      "category": "fishing",
+      "rarity": "LEGENDARY",
+      "sources": [
+        "Sea creatures"
+      ],
+      "chatAliases": [
+        "Prince's Crown Jewel"
+      ],
+      "detect": "magic_find",
+      "subgroup": "Sea Creatures"
+    },
+    {
+      "id": "MAGMA_LORD_FRAGMENT",
+      "name": "Magma Lord Fragment",
+      "category": "fishing",
+      "rarity": "LEGENDARY",
+      "sources": [
+        "Magma Lord"
+      ],
+      "detect": "magic_find",
+      "subgroup": "Magma Lord"
+    },
+    {
+      "id": "BABY_YETI;4",
+      "name": "Baby Yeti Pet",
+      "category": "fishing",
+      "rarity": "EPIC",
+      "sources": [
+        "Winter fishing / yeti"
+      ],
+      "detect": "pet_drop",
+      "notes": "Rarity tier varies; id may need multi-tier entries",
+      "subgroup": "Winter Island"
+    },
+    {
+      "id": "FLYING_FISH;3",
+      "name": "Flying Fish Pet",
+      "category": "fishing",
+      "rarity": "RARE",
+      "sources": [
+        "Fishing"
+      ],
+      "detect": "pet_drop",
+      "subgroup": "Fishing Pets"
+    }
+  ]
+}
