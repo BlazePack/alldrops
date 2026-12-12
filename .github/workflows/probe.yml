@@ -1,0 +1,20 @@
+name: Probe MC API (temporary)
+on:
+  push:
+    branches: [claude/project-thread-fhpw8k]
+    paths: [.github/workflows/probe.yml]
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: "25" }
+      - run: ./gradlew compileClientKotlin --no-daemon -q || true
+      - name: javap
+        run: |
+          CP=$(find $HOME/.gradle .gradle -name "*.jar" 2>/dev/null | grep -i -E "minecraft-(client|common|merged|clientOnly)" | grep -v sources | tr '\n' ':')
+          echo "=== GuiGraphicsExtractor"; javap -cp "$CP" -p net.minecraft.client.gui.GuiGraphicsExtractor 2>&1 | grep -i -E "pose|item\(|blit\(|fill\(" | head -40
+          J=$(find $HOME/.gradle -name "joml*.jar" | head -1); echo "joml=$J"
+          javap -cp "$CP:$J" -public org.joml.Matrix3x2fStack 2>&1 | grep -E "push|pop|translate\(|scale\(" | head -12
+          javap -cp "$CP:$J" -public org.joml.Matrix3x2f 2>&1 | grep -E " scale\(| translate\(| shear|rotate\(" | head -12
