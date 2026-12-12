@@ -1,43 +1,20 @@
-name: Probe data sources (temporary)
+name: Fetch item icons (temporary)
 on:
   push:
     branches: [claude/project-thread-fhpw8k]
     paths: [.github/workflows/probe.yml]
 jobs:
-  probe:
+  icons:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
     steps:
       - uses: actions/checkout@v4
       - run: pip install pillow
-      - run: python3 scripts/catalog/fetch_icons.py | tee icons.log
-      - name: Price API shapes
+      - run: python3 scripts/catalog/fetch_icons.py
+      - name: Commit icons
         run: |
-          mkdir probe
-          curl -sS -m 30 -o probe/lowestbin.json -w "lowestbin %{http_code}\n" https://moulberry.codes/lowestbin.json || true
-          curl -sS -m 30 -o probe/avg3.json -w "avg3 %{http_code}\n" https://moulberry.codes/auction_averages/3day.json || true
-          curl -sS -m 30 -o probe/avg_lbin1.json -w "avglbin %{http_code}\n" https://moulberry.codes/auction_averages_lbin/1day.json || true
-          curl -sS -m 30 -o probe/bazaar.json -w "bazaar %{http_code}\n" https://api.hypixel.net/v2/skyblock/bazaar || true
-          curl -sS -m 60 -o probe/cofl_neu.json -w "cofl neu %{http_code}\n" https://sky.coflnet.com/api/prices/neu || true
-          python3 -c "import json;d=json.load(open('probe/cofl_neu.json'));print('neu',len(d),{k:d.get(k) for k in ['JUDGEMENT_CORE','BABY_YETI;4','BABY_YETI;3','ZOMBIE_SLAYER_RUNE;1','ULTIMATE_CHIMERA;1','ATTRIBUTE_SHARD_SLAYER_DISCOUNT;1','DYE_AQUAMARINE','NECRON_HANDLE']})" || true
-          for t in "PET_BABY_YETI?Rarity=LEGENDARY" "RUNE_ZOMBIE_SLAYER?RuneLevel=1" "ATTRIBUTE_SHARD_SLAYER_DISCOUNT" "DYE_AQUAMARINE" JUDGEMENT_CORE; do
-            curl -sS -m 30 -o probe/cofl_$(echo $t|tr "?=" "__").json -w "cofl $t %{http_code}\n" https://sky.coflnet.com/api/item/price/$t || true
-          done
-          python3 - <<'PY'
-          import json
-          for f in ['lowestbin','avg3','avg_lbin1']:
-              try:
-                  d=json.load(open(f'probe/{f}.json')); ks=list(d)[:3]
-                  print(f, len(d), {k:d[k] for k in ks}, {k:d.get(k) for k in ['JUDGEMENT_CORE','BABY_YETI;4','ZOMBIE_SLAYER_RUNE;1','NECRON_HANDLE','ULTIMATE_CHIMERA;1']})
-              except Exception as e: print(f, 'ERR', e)
-          b=json.load(open('probe/bazaar.json'))['products']
-          for k in ['JUDGEMENT_CORE','ENCHANTMENT_ULTIMATE_CHIMERA_1','RECOMBOBULATOR_3000','FUMING_POTATO_BOOK','NECRON_HANDLE','DYE_AQUAMARINE']:
-              print('bz',k, b.get(k,{}).get('quick_status'))
-          import glob
-          for f in glob.glob('probe/cofl_*.json'): print(f, open(f).read()[:400])
-          PY
-      - uses: actions/upload-artifact@v4
-        with:
-          name: probe
-          path: |
-            src/client/resources/assets/alldrops/textures/icons/
-            icons.log
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add src/client/resources/assets/alldrops/textures/icons
+          git commit -m "Add item icons fetched by scripts/catalog/fetch_icons.py" && git push
