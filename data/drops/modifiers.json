@@ -1,0 +1,382 @@
+{
+  "version": 1,
+  "vincentSource": "Hypixel SkyBlock Wiki, Vincent/Events/500s (community-maintained; first two dyes 2x, third 3x)",
+  "vincent": {
+    "525": {
+      "x2": [
+        "DYE_MYTHOLOGICAL",
+        "DYE_MATCHA"
+      ],
+      "x3": [
+        "DYE_LIVID"
+      ]
+    },
+    "526": {
+      "x2": [
+        "DYE_EMERALD",
+        "DYE_PELT"
+      ],
+      "x3": [
+        "DYE_PEARLESCENT"
+      ]
+    },
+    "527": {
+      "x2": [
+        "DYE_LIVID",
+        "DYE_ICEBERG"
+      ],
+      "x3": [
+        "DYE_BONE"
+      ]
+    },
+    "528": {
+      "x2": [
+        "DYE_PEARLESCENT",
+        "DYE_NECRON"
+      ],
+      "x3": [
+        "DYE_FOSSIL"
+      ]
+    },
+    "529": {
+      "x2": [
+        "DYE_BONE",
+        "DYE_MIDNIGHT"
+      ],
+      "x3": [
+        "DYE_FLAME"
+      ]
+    },
+    "530": {
+      "x2": [
+        "DYE_NECRON",
+        "DYE_TREASURE"
+      ],
+      "x3": [
+        "DYE_PEARLESCENT"
+      ]
+    },
+    "531": {
+      "x2": [
+        "DYE_MANGO",
+        "DYE_MYTHOLOGICAL"
+      ],
+      "x3": [
+        "DYE_CYCLAMEN"
+      ]
+    }
+  },
+  "modifiers": [
+    {
+      "id": "vincent_rotation",
+      "title": "Vincent's chosen dyes",
+      "effect": "Each SkyBlock year Vincent picks three dyes: two drop 2x as often and one 3x, for the whole year.",
+      "kind": "temporary",
+      "confidence": "confirmed",
+      "requirement": "None. Applies to every player while the dye is chosen",
+      "sourceName": "Hypixel patch notes (Aug 6 2024); yearly picks from the SkyBlock Wiki",
+      "sourceUrl": "https://hypixelskyblock.minecraft.wiki/w/Vincent/Events/500s",
+      "activation": {
+        "type": "vincent"
+      }
+    },
+    {
+      "id": "magic_find",
+      "title": "Magic Find and Pet Luck",
+      "effect": "Chance × (1 + (Magic Find + Pet Luck) / 100); Pet Luck only counts for pet drops. Applies to drops announced with a \"RARE DROP!\" or \"PET DROP!\" line, which show the Magic Find that was used.",
+      "kind": "conditional",
+      "confidence": "community",
+      "requirement": "Your own Magic Find stat",
+      "sourceName": "SkyBlock Wiki, Drop Chance (page flagged as possibly outdated)",
+      "sourceUrl": "https://hypixelskyblock.minecraft.wiki/w/Drop_Chance",
+      "appliesTo": {
+        "detects": [
+          "magic_find",
+          "pet_drop"
+        ],
+        "excludeSubgroups": [
+          "Pests"
+        ]
+      },
+      "activation": {
+        "type": "always"
+      }
+    },
+    {
+      "id": "overbloom",
+      "title": "Overbloom (pest drops)",
+      "effect": "For Garden pest drops, Overbloom replaces Magic Find: chance × (1 + Overbloom / 100).",
+      "kind": "conditional",
+      "confidence": "community",
+      "requirement": "Your own Overbloom stat",
+      "sourceName": "SkyBlock Wiki, Drop Chance",
+      "sourceUrl": "https://hypixelskyblock.minecraft.wiki/w/Drop_Chance",
+      "appliesTo": {
+        "subgroups": [
+          "Pests"
+        ]
+      },
+      "activation": {
+        "type": "always"
+      }
+    },
+    {
+      "id": "rng_meter",
+      "title": "RNG Meter",
+      "effect": "Selecting this item in its RNG Meter raises its chance as the meter fills; a full meter guarantees it on the next boss or run. Hypixel doesn't publish the per-step increase.",
+      "kind": "conditional",
+      "confidence": "confirmed",
+      "requirement": "Select the item in the RNG Meter (score needed is listed below)",
+      "sourceName": "SkyBlock Wiki, Slayer; scores from NEU-REPO rngscore.json",
+      "sourceUrl": "https://hypixelskyblock.minecraft.wiki/w/Slayer",
+      "appliesTo": {
+        "rngMeter": true
+      },
+      "activation": {
+        "type": "always"
+      }
+    },
+    {
+      "id": "aatrox_pathfinder",
+      "title": "Aatrox: Pathfinder",
+      "effect": "+20 Magic Find, doubled to +40 on Slayer bosses. With no other Magic Find that is 1.4x on boss drops; less if you already have Magic Find.",
+      "multiplierNote": "up to 1.4x",
+      "kind": "temporary",
+      "confidence": "confirmed",
+      "requirement": "Aatrox elected with the Pathfinder perk (or as minister with it)",
+      "sourceName": "SkyBlock Wiki, Mayor Elections",
+      "sourceUrl": "https://hypixelskyblock.minecraft.wiki/w/Mayor_Elections",
+      "appliesTo": {
+        "categories": [
+          "slayers"
+        ]
+      },
+      "activation": {
+        "type": "perk",
+        "perks": [
+          "Pathfinder"
+        ]
+      }
+    },
+    {
+      "id": "diana_ritual",
+      "title": "Diana: Mythological Ritual",
+      "effect": "Griffin Pets are sold, letting you dig up Mythological Creatures. Diana items can only drop while this perk is active.",
+      "kind": "event",
+      "confidence": "confirmed",
+      "requirement": "Diana as mayor or minister with Mythological Ritual, plus a Griffin Pet",
+      "sourceName": "Hypixel election API (live) and SkyBlock Wiki, Mythological Ritual",
+      "sourceUrl": "https://hypixelskyblock.minecraft.wiki/w/Mythological_Ritual",
+      "gatesAvailability": true,
+      "appliesTo": {
+        "categories": [
+          "diana"
+        ],
+        "ids": [
+          "DYE_MYTHOLOGICAL"
+        ]
+      },
+      "activation": {
+        "type": "perk",
+        "perks": [
+          "Mythological Ritual"
+        ]
+      }
+    },
+    {
+      "id": "fishing_festival",
+      "title": "Fishing Festival (Marina)",
+      "effect": "Sharks can be fished, with a base 15% chance to replace any sea creature, during the first 3 days of each SkyBlock month.",
+      "kind": "event",
+      "confidence": "confirmed",
+      "requirement": "Marina's Fishing Festival perk",
+      "sourceName": "Hypixel election API (live) and SkyBlock Wiki, Fishing Festival",
+      "sourceUrl": "https://hypixelskyblock.minecraft.wiki/w/Fishing_Festival",
+      "gatesAvailability": true,
+      "appliesTo": {
+        "sourceContains": [
+          "Shark"
+        ]
+      },
+      "activation": {
+        "type": "calendar",
+        "perks": [
+          "Fishing Festival"
+        ],
+        "notMayor": "Foxy",
+        "fromDay": 1,
+        "toDay": 3
+      }
+    },
+    {
+      "id": "fishing_festival_foxy",
+      "title": "Fishing Festival (Foxy's Extra Event)",
+      "effect": "When Foxy's Extra Event is the Fishing Festival, one bonus festival starts on Late Summer 22.",
+      "kind": "event",
+      "confidence": "community",
+      "requirement": "Foxy elected with Extra Event (Fishing Festival)",
+      "sourceName": "SkyBlock Wiki, Fishing Festival",
+      "sourceUrl": "https://hypixelskyblock.minecraft.wiki/w/Fishing_Festival",
+      "gatesAvailability": true,
+      "appliesTo": {
+        "sourceContains": [
+          "Shark"
+        ]
+      },
+      "activation": {
+        "type": "calendar",
+        "mayor": "Foxy",
+        "perks": [
+          "Fishing Festival",
+          "Extra Event"
+        ],
+        "month": 6,
+        "fromDay": 22,
+        "toDay": 24
+      }
+    },
+    {
+      "id": "marina_sea_creature_chance",
+      "title": "Marina: Luck of the Sea 2.0",
+      "effect": "+15 Sea Creature Chance, so sea creatures (and their drops) appear more often. The effect on one item's odds depends on your current Sea Creature Chance.",
+      "kind": "temporary",
+      "confidence": "confirmed",
+      "requirement": "Marina elected with Luck of the Sea 2.0",
+      "sourceName": "SkyBlock Wiki, Mayor Elections",
+      "sourceUrl": "https://hypixelskyblock.minecraft.wiki/w/Mayor_Elections",
+      "appliesTo": {
+        "categories": [
+          "fishing"
+        ]
+      },
+      "activation": {
+        "type": "perk",
+        "perks": [
+          "Luck of the Sea 2.0"
+        ]
+      }
+    },
+    {
+      "id": "spooky_festival",
+      "title": "Spooky Festival",
+      "effect": "Adds the spooky sea creature pool (Scarecrow, Nightmare, Werewolf, Phantom Fisher, Grim Reaper) with a base 15% chance to replace a water catch.",
+      "kind": "event",
+      "confidence": "confirmed",
+      "requirement": "Autumn 29–31 every SkyBlock year",
+      "sourceName": "SkyBlock Wiki, Spooky Festival",
+      "sourceUrl": "https://hypixelskyblock.minecraft.wiki/w/Spooky_Festival",
+      "gatesAvailability": true,
+      "appliesTo": {
+        "sourceContains": [
+          "Nightmare",
+          "Werewolf",
+          "Phantom Fisher",
+          "Grim Reaper",
+          "Scarecrow"
+        ]
+      },
+      "activation": {
+        "type": "calendar",
+        "month": 8,
+        "fromDay": 29,
+        "toDay": 31
+      }
+    },
+    {
+      "id": "jerrys_workshop",
+      "title": "Jerry's Workshop is open",
+      "effect": "Winter sea creatures (Reindrake, Yeti, Frozen Steve, …) can only be fished at Jerry's Workshop, which is open all of Late Winter and all of real-world December.",
+      "kind": "event",
+      "confidence": "confirmed",
+      "requirement": "Late Winter, or December in real life",
+      "sourceName": "SkyBlock Wiki, Jerry's Workshop",
+      "sourceUrl": "https://hypixelskyblock.minecraft.wiki/w/Jerry%27s_Workshop",
+      "gatesAvailability": true,
+      "appliesTo": {
+        "ids": [
+          "BABY_YETI;4",
+          "POCKET_SIZED_IGLOO"
+        ],
+        "sourceContains": [
+          "Reindrake",
+          "Yeti",
+          "Frozen Steve",
+          "Frosty",
+          "Grinch",
+          "cracker"
+        ]
+      },
+      "activation": {
+        "type": "calendar",
+        "month": 12,
+        "fromDay": 1,
+        "toDay": 31,
+        "realMonth": 12
+      }
+    },
+    {
+      "id": "foxy_party_gifts",
+      "title": "Foxy: A Time for Giving",
+      "effect": "Party Chests and Party Gifts can only be obtained while this perk is active.",
+      "kind": "event",
+      "confidence": "confirmed",
+      "requirement": "Foxy elected with A Time for Giving",
+      "sourceName": "SkyBlock Wiki, Mayor Elections",
+      "sourceUrl": "https://hypixelskyblock.minecraft.wiki/w/Mayor_Elections",
+      "gatesAvailability": true,
+      "appliesTo": {
+        "sourceContains": [
+          "Party Gift"
+        ]
+      },
+      "activation": {
+        "type": "perk",
+        "perks": [
+          "A Time for Giving"
+        ]
+      }
+    },
+    {
+      "id": "finnegan_pests",
+      "title": "Finnegan: Pest Eradicator",
+      "effect": "Pest spawn cooldown is 20% shorter, so pests (and their drops) come more often.",
+      "kind": "temporary",
+      "confidence": "confirmed",
+      "requirement": "Finnegan elected with Pest Eradicator",
+      "sourceName": "SkyBlock Wiki, Mayor Elections",
+      "sourceUrl": "https://hypixelskyblock.minecraft.wiki/w/Mayor_Elections",
+      "appliesTo": {
+        "subgroups": [
+          "Pests"
+        ]
+      },
+      "activation": {
+        "type": "perk",
+        "perks": [
+          "Pest Eradicator"
+        ]
+      }
+    },
+    {
+      "id": "paul_ezpz",
+      "title": "Paul: EZPZ",
+      "effect": "+10 extra bonus score in Dungeons. This is not a documented drop-rate change.",
+      "kind": "temporary",
+      "confidence": "confirmed",
+      "requirement": "Paul elected with EZPZ",
+      "sourceName": "SkyBlock Wiki, Mayor Elections",
+      "sourceUrl": "https://hypixelskyblock.minecraft.wiki/w/Mayor_Elections",
+      "appliesTo": {
+        "categories": [
+          "dungeons"
+        ]
+      },
+      "activation": {
+        "type": "perk",
+        "perks": [
+          "EZPZ"
+        ]
+      }
+    }
+  ]
+}

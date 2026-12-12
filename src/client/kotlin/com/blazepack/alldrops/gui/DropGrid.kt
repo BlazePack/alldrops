@@ -5,6 +5,7 @@ import com.blazepack.alldrops.catalog.DropEntry
 import com.blazepack.alldrops.catalog.DropOdds
 import com.blazepack.alldrops.core.DropSortFields
 import com.blazepack.alldrops.core.DropSorter
+import com.blazepack.alldrops.core.ModifierStatus
 import com.blazepack.alldrops.core.Rarity
 import com.blazepack.alldrops.core.SortSpec
 import com.blazepack.alldrops.gui.layout.Flow
@@ -18,6 +19,7 @@ import com.blazepack.alldrops.gui.theme.RareTheme
 import com.blazepack.alldrops.progress.PriceStore
 import com.blazepack.alldrops.progress.ProgressStore
 import com.blazepack.alldrops.progress.SettingsStore
+import com.blazepack.alldrops.rates.DropRates
 
 /**
  * Filtered + sorted drop list with a cache. The list is rebuilt only when its inputs change
@@ -244,6 +246,14 @@ object DropGrid {
         }
         // Rarity strip along the bottom edge.
         g.fill(r.x + 3, y + r.h - 2, r.right - 3, y + r.h - 1, RareTheme.withAlpha(rarityColor and 0xFFFFFF, if (obtained) 220 else 110))
+        // Boost badge (top-right) while a live modifier improves this item's chance: "×3" or "▲".
+        DropRates.badge(entry)?.let { badge ->
+            val bw = font.width(badge) + 6
+            val bx = r.right - bw - 3
+            Draw.rfill(g, bx, y + 3, bw, 11, RareTheme.withAlpha(0xFFD36B, 60))
+            Draw.routline(g, bx, y + 3, bw, 11, RareTheme.withAlpha(0xFFD36B, 160))
+            Draw.text(g, font, badge, bx + 3, y + 5, RareTheme.gold)
+        }
     }
 
     fun tooltipFor(entry: DropEntry): List<Pair<String, Int>> {
@@ -255,13 +265,12 @@ object DropGrid {
         val price = PriceStore.get(entry.safeId)
         lines += (if (price > 0) "Price: ${PriceStore.format(price)}" else "Price: unknown") to RareTheme.gold
         DropOdds.get(entry.safeId)?.let { lines += "Base odds: ${it.label} per ${it.per}" to RareTheme.cyan }
+        DropRates.applied(entry).filter { it.status == ModifierStatus.ACTIVE }.forEach { m ->
+            lines += ("▲ ${m.def.title}" + (m.multiplier?.let { " (${if (it % 1.0 == 0.0) it.toInt() else it}x)" } ?: "")) to RareTheme.gold
+        }
         val progress = ProgressStore.get(entry.safeId)
         lines += if (progress != null) "Obtained ${progress.count}x" to RareTheme.green else "Not obtained yet" to RareTheme.orange
-        if (entry.safeDetect == "chest" || entry.safeDetect == "manual") {
-            lines += "Chest loot: right-click to mark obtained" to RareTheme.textDim
-        } else {
-            lines += "Click for details · right-click to toggle obtained" to RareTheme.textDim
-        }
+        lines += "Click for details · right-click to toggle obtained" to RareTheme.textDim
         entry.notes?.takeIf { it.isNotBlank() }?.let { lines += it to RareTheme.textDim }
         return lines
     }

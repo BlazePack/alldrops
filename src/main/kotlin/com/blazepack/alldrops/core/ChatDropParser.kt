@@ -6,6 +6,7 @@ enum class DropSource(val key: String) {
     DYE("dye_wow"),
     RARE_CROP("rare_crop"),
     PET("pet_drop"),
+    DUNGEON_CHEST("dungeon_chest"),
 }
 
 /** A rare-drop chat line, parsed but not yet resolved against the catalog. */
@@ -14,6 +15,8 @@ data class ParsedDrop(
     val itemName: String,
     /** Set for broadcast lines (dyes) that name the finder; the caller checks it is the local player. */
     val player: String? = null,
+    /** Dungeon reward chest tier ("Obsidian", "Bedrock", …) for [DropSource.DUNGEON_CHEST]. */
+    val chest: String? = null,
 )
 
 /**
@@ -41,6 +44,11 @@ object ChatDropParser {
     // PET DROP! <pet> (+300% ✯ Magic Find)
     private val PET_DROP = Regex("""^PET DROP! (?<pet>.+?)$MAGIC_FIND_SUFFIX$""")
 
+    // RARE REWARD! [RANK] Player found a Recombobulator 3000 in their Obsidian Chest!
+    private val DUNGEON_CHEST = Regex(
+        """^RARE REWARD! (?:\[[A-Z+]+] )?(?<player>[A-Za-z0-9_]+) found (?:a |an )?(?<item>.+?) in their (?<chest>[A-Za-z]+) Chest!$""",
+    )
+
     fun stripFormatting(s: String): String = s.replace(FORMATTING, "")
 
     fun parse(raw: String): ParsedDrop? {
@@ -56,6 +64,9 @@ object ChatDropParser {
         }
         RARE_CROP.matchEntire(text)?.let { m ->
             return ParsedDrop(DropSource.RARE_CROP, m.groups["crop"]!!.value.trim())
+        }
+        DUNGEON_CHEST.matchEntire(text)?.let { m ->
+            return ParsedDrop(DropSource.DUNGEON_CHEST, m.groups["item"]!!.value.trim(), m.groups["player"]!!.value, m.groups["chest"]!!.value)
         }
         PET_DROP.matchEntire(text)?.let { m ->
             return ParsedDrop(DropSource.PET, m.groups["pet"]!!.value.trim())

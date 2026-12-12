@@ -12,7 +12,8 @@ data class ModSettings(
     var trackingEnabled: Boolean = true,
     var notificationsEnabled: Boolean = true,
     var soundEnabled: Boolean = true,
-    var showSampleHistory: Boolean = true,
+    /** Unused since sample history was removed; kept so older settings files still parse. */
+    var showSampleHistory: Boolean = false,
     /** Persisted drop-grid sort (stored as enum names so old/new files stay readable). */
     var sortKey: String? = SortKey.NAME.name,
     var sortDirection: String? = null,
