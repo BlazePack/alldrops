@@ -1,0 +1,105 @@
+{
+  "category": "events",
+  "label": "Events",
+  "description": "Seasonal gift rewards.",
+  "entries": [
+    {
+      "id": "GIFT_THE_FISH",
+      "name": "Gift the Fish",
+      "category": "events",
+      "subgroup": "Gifts",
+      "rarity": "SPECIAL",
+      "sources": [
+        "Green Gift (0.075%)",
+        "Red Gift (0.1%)",
+        "White Gift (0.059%)"
+      ],
+      "detect": "magic_find"
+    },
+    {
+      "id": "GOLD_GIFT",
+      "name": "Golden Gift",
+      "category": "events",
+      "subgroup": "Gifts",
+      "rarity": "SPECIAL",
+      "sources": [
+        "Green Gift (0.03%)",
+        "Red Gift (0.125%)"
+      ],
+      "detect": "magic_find"
+    },
+    {
+      "id": "PARTY_THE_FISH",
+      "name": "Party the Fish",
+      "category": "events",
+      "subgroup": "Gifts",
+      "rarity": "SPECIAL",
+      "sources": [
+        "Party Gift (0.179%)"
+      ],
+      "detect": "magic_find"
+    },
+    {
+      "id": "CRYOPOWDER_SHARD",
+      "name": "Fragmented Cryopowder",
+      "category": "events",
+      "subgroup": "Gifts",
+      "rarity": "LEGENDARY",
+      "sources": [
+        "Red Gift (0.025%)"
+      ],
+      "detect": "magic_find"
+    },
+    {
+      "id": "SNOWMAN;4",
+      "name": "Snowman Pet",
+      "category": "events",
+      "subgroup": "Gifts",
+      "rarity": "LEGENDARY",
+      "sources": [
+        "Red Gift (0.025%)"
+      ],
+      "detect": "pet_drop",
+      "chatAliases": [
+        "Snowman"
+      ]
+    },
+    {
+      "id": "KRAMPUS_HELMET",
+      "name": "Krampus Helmet",
+      "category": "events",
+      "subgroup": "Gifts",
+      "rarity": "EPIC",
+      "sources": [
+        "Red Gift (0.1%)"
+      ],
+      "detect": "magic_find"
+    },
+    {
+      "id": "PARTY_HAT",
+      "name": "Party Top Hat",
+      "category": "events",
+      "subgroup": "Gifts",
+      "rarity": "UNCOMMON",
+      "sources": [
+        "Party Gift (0.298%)"
+      ],
+      "detect": "magic_find"
+    },
+    {
+      "id": "SCAVENGER;4",
+      "name": "Scavenger IV Book",
+      "category": "events",
+      "subgroup": "Gifts",
+      "rarity": "COMMON",
+      "sources": [
+        "Green Gift (0.453%)",
+        "White Gift (0.371%)"
+      ],
+      "detect": "magic_find",
+      "chatAliases": [
+        "Enchanted Book (Scavenger IV)"
+      ]
+    }
+  ]
+}

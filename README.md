@@ -8,12 +8,14 @@ Phase 1–2 foundation:
 
 - Resource index for detection + GUI patterns → [`docs/RESOURCES.md`](docs/RESOURCES.md)
 - Architecture → [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md)
-- Seed catalog (~189 entries) → [`data/drops/`](data/drops/)
-- Fabric client scaffold with chat detectors + stub collection GUI
+- Catalog (451 entries, generated from NEU-REPO) → [`data/drops/`](data/drops/), see [`docs/DATA_AND_PRICES.md`](docs/DATA_AND_PRICES.md)
+- Fabric client with chat detectors and the RareTrack collection GUI
+- Sorting and filtering → [`docs/SORTING.md`](docs/SORTING.md)
+- Search, drop rates and acquisition history → [`docs/SEARCH_RATES_HISTORY.md`](docs/SEARCH_RATES_HISTORY.md)
 
-## Planned tabs
+## Tabs
 
-Slayers · Dungeons · Dyes · Farming · Fishing · Mining · Diana · Events
+Slayers · Dungeons (F1–F7, M1–M7, shared floor loot) · Dyes · Fishing · Mining · Farming · Diana · Bosses & Combat · Events · Other
 
 ## Build & download
 
@@ -26,11 +28,23 @@ Slayers · Dungeons · Dyes · Farming · Fishing · Mining · Diana · Events
 
 That builds `build/libs/alldrops-*.jar` and copies a stamped copy into Cursor artifacts for download.
 
-Also: every push runs GitHub Actions → **Actions → Build jar → Artifacts → `alldrops-jar`**.
+Also: every push runs GitHub Actions → **Build jar**, which publishes a rolling prerelease per branch:
+`https://github.com/BlazePack/alldrops/releases/download/dev-<branch, / → ->/alldrops-<same>.jar`.
 
 ### In-game
 
-- `/alldrops` — open the collection book
+- `/alldrops` or `/raretrack` — open the collection book
+- Click a card to open its details (lore, sources, chance, live price); click outside or `Esc` to close. Right-click a card to mark it obtained by hand
+- `/` or `Ctrl+F` searches every item; click a result to open it
+- Keys: `Tab` / `Shift+Tab` sections · arrows, `PgUp`/`PgDn`, `Home`/`End` scroll · `S` / `Shift+S` sort · `R` reverse · `M` missing only · `Esc` back
+
+### Tests
+
+```bash
+./gradlew test
+```
+
+Covers the pure logic in `src/main/kotlin` (sorting, chat parsing, crash-safe saves).
 
 ### Testing deps
 

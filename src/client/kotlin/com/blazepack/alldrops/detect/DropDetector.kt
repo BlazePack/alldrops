@@ -2,120 +2,95 @@ package com.blazepack.alldrops.detect
 
 import com.blazepack.alldrops.AllDropsClient
 import com.blazepack.alldrops.catalog.DropCatalog
-import com.blazepack.alldrops.progress.DropHistoryStore
-import com.blazepack.alldrops.progress.HistoryEntry
-import com.blazepack.alldrops.progress.PriceStore
+import com.blazepack.alldrops.core.ChatDropParser
+import com.blazepack.alldrops.core.DropSource
+import com.blazepack.alldrops.core.ProfileChat
+import com.blazepack.alldrops.core.SourceResolver
 import com.blazepack.alldrops.progress.ProgressStore
 import com.blazepack.alldrops.progress.SettingsStore
 import net.fabricmc.fabric.api.client.message.v1.ClientReceiveMessageEvents
 import net.minecraft.client.Minecraft
-import java.util.regex.Pattern
 
 /**
- * Chat-based rare drop detection.
- * Patterns inspired by Skyblocker / ravenAddons / SkyHanni (reimplemented).
+ * Chat-based rare drop detection. Line parsing lives in [ChatDropParser] and source attribution
+ * in [SourceResolver] (both pure, unit tested); this object wires them to the chat event, checks
+ * the local player and hands the drop to [DropRecorder]. Dungeon reward chests are also read
+ * from the chest screen by [RewardChestWatcher]; chat lines that belong to such a claim are
+ * merged with it instead of being counted again.
+ *
+ * Only real drop announcements are counted (RARE DROP!, RARE REWARD!, PET DROP!, RARE CROP!,
+ * WOW! … Dye). Buying, trading or crafting an item never produces these lines, so those are
+ * never counted as drops.
  */
 object DropDetector {
-    // Colorless Magic Find style: RARE / VERY RARE / CRAZY RARE / INSANE DROP!
-    private val MAGIC_FIND: Pattern = Pattern.compile(
-        "^(?!.*:)(?:RARE|VERY RARE|CRAZY RARE|INSANE) DROP!\\s+\\(?(?<item>.+?)\\)?(?:\\s+\\(\\+\\d+%? .*Magic Find\\))?$",
-    )
-
-    // Dye: WOW! [RANK] Player found a/an X Dye!
-    private val DYE_WOW: Pattern = Pattern.compile(
-        "^WOW! (?:\\[[A-Z+]+] )?(?<player>[A-Za-z0-9_]+) found (?:a|an) (?<dye>[A-Za-z ]+ Dye)(?: #[\\d,]+)?!$",
-    )
-
-    // Farming: RARE CROP! / VERY RARE CROP!
-    private val RARE_CROP: Pattern = Pattern.compile(
-        "^(?:VERY )?RARE CROP! (?<crop>.+?)(?: \\(.*)?$",
-    )
-
-    // Pets
-    private val PET_DROP: Pattern = Pattern.compile(
-        "^PET DROP! (?<pet>.+?)(?: \\(.*)?$",
-    )
+    private const val PROFILE_PAIR_MS = 10_000L
+    private var pendingProfileName: Pair<String, Long>? = null
+    private var lastProfileIdAt = 0L
 
     fun register() {
         ClientReceiveMessageEvents.GAME.register { message, overlay ->
             if (overlay) return@register
-            onChat(message.string)
+            try {
+                onChat(message.string)
+            } catch (e: Exception) {
+                // Never let a parsing bug break the chat pipeline.
+                AllDropsClient.LOGGER.warn("Drop detection failed for a chat line", e)
+            }
         }
+        SourceTracker.register()
+        RewardChestWatcher.register()
         AllDropsClient.LOGGER.info("DropDetector registered")
     }
 
     fun onChat(raw: String) {
-        val text = stripFormatting(raw).trim()
-        if (text.isEmpty()) return
-
-        matchMagicFind(text)
-            ?: matchDye(text)
-            ?: matchCrop(text)
-            ?: matchPet(text)
-    }
-
-    private fun matchMagicFind(text: String): Boolean? {
-        val m = MAGIC_FIND.matcher(text)
-        if (!m.matches()) return null
-        val item = m.group("item") ?: return false
-        complete(item, "magic_find")
-        return true
-    }
-
-    private fun matchDye(text: String): Boolean? {
-        val m = DYE_WOW.matcher(text)
-        if (!m.matches()) return null
-        val player = m.group("player")
-        val local = Minecraft.getInstance().user.name
-        if (!player.equals(local, ignoreCase = true)) return false
-        val dye = m.group("dye") ?: return false
-        complete(dye, "dye_wow")
-        return true
-    }
-
-    private fun matchCrop(text: String): Boolean? {
-        val m = RARE_CROP.matcher(text)
-        if (!m.matches()) return null
-        var crop = m.group("crop") ?: return false
-        // Strip trailing overbloom / donation suffixes already mostly handled; trim leftovers
-        crop = crop.replace(Regex("\\s+\\(.*"), "").trim()
-        complete(crop, "rare_crop")
-        return true
-    }
-
-    private fun matchPet(text: String): Boolean? {
-        val m = PET_DROP.matcher(text)
-        if (!m.matches()) return null
-        val pet = m.group("pet") ?: return false
-        complete(pet.trim(), "pet_drop")
-        return true
-    }
-
-    private fun complete(displayName: String, source: String) {
+        if (onProfileLine(raw)) return
         if (!SettingsStore.settings.trackingEnabled) return
-        val entry = DropCatalog.resolveByChatName(displayName)
+        RewardChestWatcher.onChatLine(raw)
+        val parsed = ChatDropParser.parse(raw) ?: return
+        // Broadcast formats name the finder: only count our own drops.
+        if (parsed.player != null) {
+            val local = Minecraft.getInstance().user.name
+            if (!parsed.player.equals(local, ignoreCase = true)) return
+        }
+        val entry = DropCatalog.resolveByChatName(parsed.itemName)
         if (entry == null) {
-            AllDropsClient.LOGGER.debug("Untracked rare drop ({}): {}", source, displayName)
+            AllDropsClient.LOGGER.info("Untracked rare drop ({}): {}", parsed.source.key, parsed.itemName)
             return
         }
-        val first = ProgressStore.markObtained(entry.safeId)
-        DropHistoryStore.record(
-            HistoryEntry(
-                id = entry.safeId,
-                name = entry.safeName,
-                category = entry.safeCategory,
-                rarity = entry.safeRarity,
-                source = source,
-                at = System.currentTimeMillis(),
-                estimatedValue = PriceStore.get(entry.safeId),
-            ),
-        )
-        if (first) {
-            AllDropsClient.LOGGER.info("New collection unlock: {} ({})", entry.safeName, entry.safeId)
-            // TODO: toast + particles when notificationsEnabled
+
+        if (parsed.source == DropSource.DUNGEON_CHEST) {
+            // Part of a chest claim the watcher already saw (or just recorded): merge, don't double count.
+            if (RewardChestWatcher.onRareReward(entry)) return
+            val source = RewardChestWatcher.fallbackSource()
+            DropRecorder.record(entry, source, parsed.source.key, parsed.chest?.let { "$it Chest" })
+            return
         }
+
+        val source = SourceResolver.resolve(SourceTracker.current(), entry.safeSubgroup, entry.safeCategory, entry.safeSources)
+        DropRecorder.record(entry, source, parsed.source.key)
     }
 
-    private fun stripFormatting(s: String): String =
-        s.replace(Regex("§."), "")
+    /**
+     * "Profile ID: …" and "You are playing on profile: Apple" arrive together on joining
+     * SkyBlock or switching profiles, in either order. @return true if [raw] was one of them.
+     */
+    private fun onProfileLine(raw: String): Boolean {
+        val now = System.currentTimeMillis()
+        ProfileChat.profileId(raw)?.let { id ->
+            ProgressStore.switchProfile(id)
+            lastProfileIdAt = now
+            pendingProfileName?.takeIf { now - it.second < PROFILE_PAIR_MS }?.let { ProgressStore.nameProfile(it.first) }
+            pendingProfileName = null
+            return true
+        }
+        ProfileChat.profileName(raw)?.let { name ->
+            if (now - lastProfileIdAt < PROFILE_PAIR_MS) {
+                ProgressStore.nameProfile(name)
+            } else {
+                pendingProfileName = name to now
+            }
+            return true
+        }
+        return false
+    }
 }

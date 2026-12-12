@@ -1,151 +1,1398 @@
 {
   "category": "dungeons",
   "label": "Dungeons",
-  "description": "Catacombs / Master Mode chest rares and dungeon-exclusive dyes. Chest loot often needs GUI parsing in addition to chat.",
+  "description": "Catacombs F1-F7 and Master Mode chest loot, sorted by floor; loot found on several floors is listed once under Shared.",
   "entries": [
     {
-      "id": "NECRON_HANDLE",
-      "name": "Necron's Handle",
+      "id": "ICE_SPRAY_WAND",
+      "name": "Ice Spray Wand",
       "category": "dungeons",
+      "subgroup": "Shared Floor Loot",
+      "rarity": "LEGENDARY",
+      "sources": [
+        "Frozen Lost Adventurer (0.5%)"
+      ],
+      "detect": "magic_find"
+    },
+    {
+      "id": "MIDAS_JEWEL",
+      "name": "Midas Jewel",
+      "category": "dungeons",
+      "subgroup": "Shared Floor Loot",
+      "rarity": "LEGENDARY",
+      "sources": [
+        "King Midas (1%)"
+      ],
+      "detect": "magic_find"
+    },
+    {
+      "id": "RECOMBOBULATOR_3000",
+      "name": "Recombobulator 3000",
+      "category": "dungeons",
+      "subgroup": "Shared Floor Loot",
+      "rarity": "LEGENDARY",
+      "sources": [
+        "Catacombs chests: F1, M1, F2, M2, F3, M3, F4, M4, F5, M5, F6, M6, F7, M7"
+      ],
+      "detect": "chest"
+    },
+    {
+      "id": "DIAMOND_ATOM",
+      "name": "Diamond Atom",
+      "category": "dungeons",
+      "subgroup": "Shared Floor Loot",
       "rarity": "EPIC",
       "sources": [
-        "Floor 7 / Master 7 chests"
+        "Angry Archeologist (0.1%)"
       ],
-      "detect": "chest",
-      "subgroup": "Master Mode 7"
+      "detect": "magic_find"
     },
     {
-      "id": "WITHER_HELMET",
-      "name": "Wither Helmet",
+      "id": "FUMING_POTATO_BOOK",
+      "name": "Fuming Potato Book",
       "category": "dungeons",
-      "rarity": "LEGENDARY",
-      "sources": [
-        "Floor 7 chests"
-      ],
-      "detect": "chest",
-      "subgroup": "Floor 7"
-    },
-    {
-      "id": "WITHER_CHESTPLATE",
-      "name": "Wither Chestplate",
-      "category": "dungeons",
-      "rarity": "LEGENDARY",
-      "sources": [
-        "Floor 7 chests"
-      ],
-      "detect": "chest",
-      "subgroup": "Floor 7"
-    },
-    {
-      "id": "WITHER_LEGGINGS",
-      "name": "Wither Leggings",
-      "category": "dungeons",
-      "rarity": "LEGENDARY",
-      "sources": [
-        "Floor 7 chests"
-      ],
-      "detect": "chest",
-      "subgroup": "Floor 7"
-    },
-    {
-      "id": "WITHER_BOOTS",
-      "name": "Wither Boots",
-      "category": "dungeons",
-      "rarity": "LEGENDARY",
-      "sources": [
-        "Floor 7 chests"
-      ],
-      "detect": "chest",
-      "subgroup": "Floor 7"
-    },
-    {
-      "id": "SHADOW_FURY",
-      "name": "Shadow Fury",
-      "category": "dungeons",
-      "rarity": "LEGENDARY",
-      "sources": [
-        "Floor 5+ chests"
-      ],
-      "detect": "chest",
-      "subgroup": "Floor 5"
-    },
-    {
-      "id": "LIVID_DAGGER",
-      "name": "Livid Dagger",
-      "category": "dungeons",
-      "rarity": "LEGENDARY",
-      "sources": [
-        "Floor 5 chests"
-      ],
-      "detect": "chest",
-      "subgroup": "Floor 5"
-    },
-    {
-      "id": "FLOWER_OF_TRUTH",
-      "name": "Flower of Truth",
-      "category": "dungeons",
-      "rarity": "LEGENDARY",
-      "sources": [
-        "Floor 6 chests"
-      ],
-      "detect": "chest",
-      "subgroup": "Floor 6"
-    },
-    {
-      "id": "SPIRIT_WING",
-      "name": "Spirit Wing",
-      "category": "dungeons",
+      "subgroup": "Shared Floor Loot",
       "rarity": "EPIC",
       "sources": [
-        "Floor 4 chests"
+        "Catacombs chests: F1, M1, F2, M2, F3, M3, F4, M4, F5, M5, F6, M6, F7, M7"
+      ],
+      "detect": "chest"
+    },
+    {
+      "id": "HOT_POTATO_BOOK",
+      "name": "Hot Potato Book",
+      "category": "dungeons",
+      "subgroup": "Shared Floor Loot",
+      "rarity": "EPIC",
+      "sources": [
+        "Catacombs chests: F1, M1, F2, M2, F3, M3, F4, M4, F7, M7"
+      ],
+      "detect": "chest"
+    },
+    {
+      "id": "NECROMANCER_BROOCH",
+      "name": "Necromancer's Brooch",
+      "category": "dungeons",
+      "subgroup": "Shared Floor Loot",
+      "rarity": "RARE",
+      "sources": [
+        "Catacombs chests: F1, M1, F2, M2, F3, M3"
+      ],
+      "detect": "chest"
+    },
+    {
+      "id": "REJUVENATE;1",
+      "name": "Rejuvenate I Book",
+      "category": "dungeons",
+      "subgroup": "Shared Floor Loot",
+      "rarity": "COMMON",
+      "sources": [
+        "Catacombs chests: F1, M1, F2, M2"
       ],
       "detect": "chest",
-      "subgroup": "Floor 4"
+      "chatAliases": [
+        "Enchanted Book (Rejuvenate I)"
+      ]
+    },
+    {
+      "id": "REJUVENATE;2",
+      "name": "Rejuvenate II Book",
+      "category": "dungeons",
+      "subgroup": "Shared Floor Loot",
+      "rarity": "COMMON",
+      "sources": [
+        "Catacombs chests: F3, M3, F4, M4"
+      ],
+      "detect": "chest",
+      "chatAliases": [
+        "Enchanted Book (Rejuvenate II)"
+      ]
+    },
+    {
+      "id": "REJUVENATE;3",
+      "name": "Rejuvenate III Book",
+      "category": "dungeons",
+      "subgroup": "Shared Floor Loot",
+      "rarity": "COMMON",
+      "sources": [
+        "Catacombs chests: F5, M5, F6, M6, F7, M7"
+      ],
+      "detect": "chest",
+      "chatAliases": [
+        "Enchanted Book (Rejuvenate III)"
+      ]
+    },
+    {
+      "id": "ULTIMATE_BANK;1",
+      "name": "Ultimate Bank I Book",
+      "category": "dungeons",
+      "subgroup": "Shared Floor Loot",
+      "rarity": "COMMON",
+      "sources": [
+        "Catacombs chests: F1, M1, F2, M2"
+      ],
+      "detect": "chest",
+      "chatAliases": [
+        "Enchanted Book (Ultimate Bank I)"
+      ]
+    },
+    {
+      "id": "ULTIMATE_BANK;2",
+      "name": "Ultimate Bank II Book",
+      "category": "dungeons",
+      "subgroup": "Shared Floor Loot",
+      "rarity": "COMMON",
+      "sources": [
+        "Catacombs chests: F3, M3, F4, M4"
+      ],
+      "detect": "chest",
+      "chatAliases": [
+        "Enchanted Book (Ultimate Bank II)"
+      ]
+    },
+    {
+      "id": "ULTIMATE_BANK;3",
+      "name": "Ultimate Bank III Book",
+      "category": "dungeons",
+      "subgroup": "Shared Floor Loot",
+      "rarity": "COMMON",
+      "sources": [
+        "Catacombs chests: F5, M5, F6, M6, F7, M7"
+      ],
+      "detect": "chest",
+      "chatAliases": [
+        "Enchanted Book (Ultimate Bank III)"
+      ]
+    },
+    {
+      "id": "ULTIMATE_COMBO;1",
+      "name": "Ultimate Combo I Book",
+      "category": "dungeons",
+      "subgroup": "Shared Floor Loot",
+      "rarity": "COMMON",
+      "sources": [
+        "Catacombs chests: F1, M1, F2, M2, F3, M3, F4, M4"
+      ],
+      "detect": "chest",
+      "chatAliases": [
+        "Enchanted Book (Ultimate Combo I)"
+      ]
+    },
+    {
+      "id": "ULTIMATE_COMBO;2",
+      "name": "Ultimate Combo II Book",
+      "category": "dungeons",
+      "subgroup": "Shared Floor Loot",
+      "rarity": "COMMON",
+      "sources": [
+        "Catacombs chests: F5, M5, F6, M6, F7, M7"
+      ],
+      "detect": "chest",
+      "chatAliases": [
+        "Enchanted Book (Ultimate Combo II)"
+      ]
+    },
+    {
+      "id": "ULTIMATE_JERRY;2",
+      "name": "Ultimate Jerry II Book",
+      "category": "dungeons",
+      "subgroup": "Shared Floor Loot",
+      "rarity": "COMMON",
+      "sources": [
+        "Catacombs chests: F3, M3, F4, M4"
+      ],
+      "detect": "chest",
+      "chatAliases": [
+        "Enchanted Book (Ultimate Jerry II)"
+      ]
+    },
+    {
+      "id": "ULTIMATE_JERRY;3",
+      "name": "Ultimate Jerry III Book",
+      "category": "dungeons",
+      "subgroup": "Shared Floor Loot",
+      "rarity": "COMMON",
+      "sources": [
+        "Catacombs chests: F5, M5, F6, M6, F7, M7"
+      ],
+      "detect": "chest",
+      "chatAliases": [
+        "Enchanted Book (Ultimate Jerry III)"
+      ]
+    },
+    {
+      "id": "ULTIMATE_LAST_STAND;1",
+      "name": "Ultimate Last Stand I Book",
+      "category": "dungeons",
+      "subgroup": "Shared Floor Loot",
+      "rarity": "COMMON",
+      "sources": [
+        "Catacombs chests: F3, M3, F4, M4"
+      ],
+      "detect": "chest",
+      "chatAliases": [
+        "Enchanted Book (Ultimate Last Stand I)"
+      ]
+    },
+    {
+      "id": "ULTIMATE_LAST_STAND;2",
+      "name": "Ultimate Last Stand II Book",
+      "category": "dungeons",
+      "subgroup": "Shared Floor Loot",
+      "rarity": "COMMON",
+      "sources": [
+        "Catacombs chests: F5, M5, F6, M6, F7, M7"
+      ],
+      "detect": "chest",
+      "chatAliases": [
+        "Enchanted Book (Ultimate Last Stand II)"
+      ]
+    },
+    {
+      "id": "ULTIMATE_NO_PAIN_NO_GAIN;1",
+      "name": "Ultimate No Pain No Gain I Book",
+      "category": "dungeons",
+      "subgroup": "Shared Floor Loot",
+      "rarity": "COMMON",
+      "sources": [
+        "Catacombs chests: F1, M1, F2, M2, F3, M3, F4, M4"
+      ],
+      "detect": "chest",
+      "chatAliases": [
+        "Enchanted Book (Ultimate No Pain No Gain I)"
+      ]
+    },
+    {
+      "id": "ULTIMATE_NO_PAIN_NO_GAIN;2",
+      "name": "Ultimate No Pain No Gain II Book",
+      "category": "dungeons",
+      "subgroup": "Shared Floor Loot",
+      "rarity": "COMMON",
+      "sources": [
+        "Catacombs chests: F5, M5, F6, M6, F7, M7"
+      ],
+      "detect": "chest",
+      "chatAliases": [
+        "Enchanted Book (Ultimate No Pain No Gain II)"
+      ]
+    },
+    {
+      "id": "ULTIMATE_WISDOM;1",
+      "name": "Ultimate Wisdom I Book",
+      "category": "dungeons",
+      "subgroup": "Shared Floor Loot",
+      "rarity": "COMMON",
+      "sources": [
+        "Catacombs chests: F3, M3, F4, M4"
+      ],
+      "detect": "chest",
+      "chatAliases": [
+        "Enchanted Book (Ultimate Wisdom I)"
+      ]
+    },
+    {
+      "id": "ULTIMATE_WISDOM;2",
+      "name": "Ultimate Wisdom II Book",
+      "category": "dungeons",
+      "subgroup": "Shared Floor Loot",
+      "rarity": "COMMON",
+      "sources": [
+        "Catacombs chests: F5, M5, F6, M6, F7, M7"
+      ],
+      "detect": "chest",
+      "chatAliases": [
+        "Enchanted Book (Ultimate Wisdom II)"
+      ]
+    },
+    {
+      "id": "ULTIMATE_WISE;1",
+      "name": "Ultimate Wise I Book",
+      "category": "dungeons",
+      "subgroup": "Shared Floor Loot",
+      "rarity": "COMMON",
+      "sources": [
+        "Catacombs chests: F2, M2, F3, M3, F4, M4"
+      ],
+      "detect": "chest",
+      "chatAliases": [
+        "Enchanted Book (Ultimate Wise I)"
+      ]
+    },
+    {
+      "id": "ULTIMATE_WISE;2",
+      "name": "Ultimate Wise II Book",
+      "category": "dungeons",
+      "subgroup": "Shared Floor Loot",
+      "rarity": "COMMON",
+      "sources": [
+        "Catacombs chests: F5, M5, F6, M6, F7, M7"
+      ],
+      "detect": "chest",
+      "chatAliases": [
+        "Enchanted Book (Ultimate Wise II)"
+      ]
+    },
+    {
+      "id": "FIFTH_MASTER_STAR",
+      "name": "Fifth Master Star",
+      "category": "dungeons",
+      "subgroup": "Master Stars & Skulls",
+      "rarity": "EPIC",
+      "sources": [
+        "Catacombs chests: M7",
+        "Necron (Master Mode) (0.33%)"
+      ],
+      "detect": "chest"
+    },
+    {
+      "id": "FIRST_MASTER_STAR",
+      "name": "First Master Star",
+      "category": "dungeons",
+      "subgroup": "Master Stars & Skulls",
+      "rarity": "EPIC",
+      "sources": [
+        "Catacombs chests: M3"
+      ],
+      "detect": "chest"
+    },
+    {
+      "id": "FOURTH_MASTER_STAR",
+      "name": "Fourth Master Star",
+      "category": "dungeons",
+      "subgroup": "Master Stars & Skulls",
+      "rarity": "EPIC",
+      "sources": [
+        "Catacombs chests: M6",
+        "Sadan (Master Mode) (0.359%)"
+      ],
+      "detect": "chest"
+    },
+    {
+      "id": "SECOND_MASTER_STAR",
+      "name": "Second Master Star",
+      "category": "dungeons",
+      "subgroup": "Master Stars & Skulls",
+      "rarity": "EPIC",
+      "sources": [
+        "Catacombs chests: M4"
+      ],
+      "detect": "chest"
+    },
+    {
+      "id": "THIRD_MASTER_STAR",
+      "name": "Third Master Star",
+      "category": "dungeons",
+      "subgroup": "Master Stars & Skulls",
+      "rarity": "EPIC",
+      "sources": [
+        "Catacombs chests: M5",
+        "Livid (Master Mode) (0.615%)"
+      ],
+      "detect": "chest"
+    },
+    {
+      "id": "MASTER_SKULL_TIER_5",
+      "name": "Master Skull - Tier 5",
+      "category": "dungeons",
+      "subgroup": "Master Stars & Skulls",
+      "rarity": "RARE",
+      "sources": [
+        "Catacombs chests: M7",
+        "Necron (Master Mode) (0.32%)"
+      ],
+      "detect": "chest"
+    },
+    {
+      "id": "MASTER_SKULL_TIER_3",
+      "name": "Master Skull - Tier 3",
+      "category": "dungeons",
+      "subgroup": "Master Stars & Skulls",
+      "rarity": "UNCOMMON",
+      "sources": [
+        "Catacombs chests: M3, M4"
+      ],
+      "detect": "chest"
+    },
+    {
+      "id": "MASTER_SKULL_TIER_4",
+      "name": "Master Skull - Tier 4",
+      "category": "dungeons",
+      "subgroup": "Master Stars & Skulls",
+      "rarity": "UNCOMMON",
+      "sources": [
+        "Catacombs chests: M5, M6",
+        "Sadan (Master Mode) (0.369%)"
+      ],
+      "detect": "chest"
+    },
+    {
+      "id": "MASTER_SKULL_TIER_1",
+      "name": "Master Skull - Tier 1",
+      "category": "dungeons",
+      "subgroup": "Master Stars & Skulls",
+      "rarity": "COMMON",
+      "sources": [
+        "Catacombs chests: M1"
+      ],
+      "detect": "chest"
+    },
+    {
+      "id": "MASTER_SKULL_TIER_2",
+      "name": "Master Skull - Tier 2",
+      "category": "dungeons",
+      "subgroup": "Master Stars & Skulls",
+      "rarity": "COMMON",
+      "sources": [
+        "Catacombs chests: M2"
+      ],
+      "detect": "chest"
+    },
+    {
+      "id": "BALLOON_SNAKE",
+      "name": "Balloon Snake",
+      "category": "dungeons",
+      "subgroup": "Floor 1 · Bonzo",
+      "rarity": "RARE",
+      "sources": [
+        "Catacombs chests: F1, M1"
+      ],
+      "detect": "chest"
+    },
+    {
+      "id": "BONZO_MASK",
+      "name": "Bonzo's Mask",
+      "category": "dungeons",
+      "subgroup": "Floor 1 · Bonzo",
+      "rarity": "RARE",
+      "sources": [
+        "Catacombs chests: F1, M1"
+      ],
+      "detect": "chest"
+    },
+    {
+      "id": "BONZO_STAFF",
+      "name": "Bonzo's Staff",
+      "category": "dungeons",
+      "subgroup": "Floor 1 · Bonzo",
+      "rarity": "RARE",
+      "sources": [
+        "Catacombs chests: F1, M1",
+        "Bonzo (0.943%)"
+      ],
+      "detect": "chest"
+    },
+    {
+      "id": "FEATHER_FALLING;6",
+      "name": "Feather Falling VI Book",
+      "category": "dungeons",
+      "subgroup": "Floor 1 · Bonzo",
+      "rarity": "RARE",
+      "sources": [
+        "Catacombs chests: F1, M1"
+      ],
+      "detect": "chest",
+      "chatAliases": [
+        "Enchanted Book (Feather Falling VI)"
+      ]
+    },
+    {
+      "id": "INFINITE_QUIVER;6",
+      "name": "Infinite Quiver VI Book",
+      "category": "dungeons",
+      "subgroup": "Floor 1 · Bonzo",
+      "rarity": "RARE",
+      "sources": [
+        "Catacombs chests: F1, M1"
+      ],
+      "detect": "chest",
+      "chatAliases": [
+        "Enchanted Book (Infinite Quiver VI)"
+      ]
+    },
+    {
+      "id": "RED_NOSE",
+      "name": "Red Nose",
+      "category": "dungeons",
+      "subgroup": "Floor 1 · Bonzo",
+      "rarity": "RARE",
+      "sources": [
+        "Catacombs chests: F1, M1"
+      ],
+      "detect": "chest"
+    },
+    {
+      "id": "ULTIMATE_JERRY;1",
+      "name": "Ultimate Jerry I Book",
+      "category": "dungeons",
+      "subgroup": "Floor 1 · Bonzo",
+      "rarity": "COMMON",
+      "sources": [
+        "Catacombs chests: F1, M1"
+      ],
+      "detect": "chest",
+      "chatAliases": [
+        "Enchanted Book (Ultimate Jerry I)"
+      ]
+    },
+    {
+      "id": "ADAPTIVE_BELT",
+      "name": "Adaptive Belt",
+      "category": "dungeons",
+      "subgroup": "Floor 2 · Scarf",
+      "rarity": "EPIC",
+      "sources": [
+        "Catacombs chests: F2, M2"
+      ],
+      "detect": "chest"
+    },
+    {
+      "id": "STONE_BLADE",
+      "name": "Adaptive Blade",
+      "category": "dungeons",
+      "subgroup": "Floor 2 · Scarf",
+      "rarity": "EPIC",
+      "sources": [
+        "Catacombs chests: F2, M2"
+      ],
+      "detect": "chest"
+    },
+    {
+      "id": "RED_SCARF",
+      "name": "Red Scarf",
+      "category": "dungeons",
+      "subgroup": "Floor 2 · Scarf",
+      "rarity": "RARE",
+      "sources": [
+        "Catacombs chests: F2, M2"
+      ],
+      "detect": "chest"
+    },
+    {
+      "id": "SCARF_STUDIES",
+      "name": "Scarf's Studies",
+      "category": "dungeons",
+      "subgroup": "Floor 2 · Scarf",
+      "rarity": "RARE",
+      "sources": [
+        "Catacombs chests: F2, M2"
+      ],
+      "detect": "chest"
+    },
+    {
+      "id": "ADAPTIVE_BOOTS",
+      "name": "Adaptive Boots",
+      "category": "dungeons",
+      "subgroup": "Floor 3 · The Professor",
+      "rarity": "EPIC",
+      "sources": [
+        "Catacombs chests: F3, M3"
+      ],
+      "detect": "chest"
+    },
+    {
+      "id": "ADAPTIVE_CHESTPLATE",
+      "name": "Adaptive Chestplate",
+      "category": "dungeons",
+      "subgroup": "Floor 3 · The Professor",
+      "rarity": "EPIC",
+      "sources": [
+        "Catacombs chests: F3, M3",
+        "The Professor (0.69%)"
+      ],
+      "detect": "chest"
+    },
+    {
+      "id": "ADAPTIVE_HELMET",
+      "name": "Adaptive Helmet",
+      "category": "dungeons",
+      "subgroup": "Floor 3 · The Professor",
+      "rarity": "EPIC",
+      "sources": [
+        "Catacombs chests: F3, M3"
+      ],
+      "detect": "chest"
+    },
+    {
+      "id": "ADAPTIVE_LEGGINGS",
+      "name": "Adaptive Leggings",
+      "category": "dungeons",
+      "subgroup": "Floor 3 · The Professor",
+      "rarity": "EPIC",
+      "sources": [
+        "Catacombs chests: F3, M3",
+        "The Professor (0.69%)"
+      ],
+      "detect": "chest"
+    },
+    {
+      "id": "SUSPICIOUS_VIAL",
+      "name": "Suspicious Vial",
+      "category": "dungeons",
+      "subgroup": "Floor 3 · The Professor",
+      "rarity": "RARE",
+      "sources": [
+        "Catacombs chests: F3, M3"
+      ],
+      "detect": "chest"
+    },
+    {
+      "id": "SPIRIT;4",
+      "name": "Spirit Pet",
+      "category": "dungeons",
+      "subgroup": "Floor 4 · Thorn",
+      "rarity": "LEGENDARY",
+      "sources": [
+        "Catacombs chests: F4, M4"
+      ],
+      "detect": "chest",
+      "chatAliases": [
+        "Spirit"
+      ]
+    },
+    {
+      "id": "ITEM_SPIRIT_BOW",
+      "name": "Spirit Shortbow",
+      "category": "dungeons",
+      "subgroup": "Floor 4 · Thorn",
+      "rarity": "LEGENDARY",
+      "sources": [
+        "Catacombs chests: F4, M4"
+      ],
+      "detect": "chest"
     },
     {
       "id": "SPIRIT_BONE",
       "name": "Spirit Bone",
       "category": "dungeons",
+      "subgroup": "Floor 4 · Thorn",
       "rarity": "EPIC",
       "sources": [
-        "Floor 4 chests"
+        "Catacombs chests: F4, M4"
+      ],
+      "detect": "chest"
+    },
+    {
+      "id": "THORNS_BOOTS",
+      "name": "Spirit Boots",
+      "category": "dungeons",
+      "subgroup": "Floor 4 · Thorn",
+      "rarity": "EPIC",
+      "sources": [
+        "Catacombs chests: F4, M4"
+      ],
+      "detect": "chest"
+    },
+    {
+      "id": "SPIRIT_MASK",
+      "name": "Spirit Mask",
+      "category": "dungeons",
+      "subgroup": "Floor 4 · Thorn",
+      "rarity": "EPIC",
+      "sources": [
+        "Catacombs chests: M4",
+        "Thorn (Master Mode) (0.3413%)"
+      ],
+      "detect": "chest"
+    },
+    {
+      "id": "SPIRIT_DECOY",
+      "name": "Spirit Stone",
+      "category": "dungeons",
+      "subgroup": "Floor 4 · Thorn",
+      "rarity": "EPIC",
+      "sources": [
+        "Catacombs chests: F4, M4"
+      ],
+      "detect": "chest"
+    },
+    {
+      "id": "SPIRIT_SWORD",
+      "name": "Spirit Sword",
+      "category": "dungeons",
+      "subgroup": "Floor 4 · Thorn",
+      "rarity": "EPIC",
+      "sources": [
+        "Catacombs chests: F4, M4"
+      ],
+      "detect": "chest"
+    },
+    {
+      "id": "SPIRIT_WING",
+      "name": "Spirit Wing",
+      "category": "dungeons",
+      "subgroup": "Floor 4 · Thorn",
+      "rarity": "EPIC",
+      "sources": [
+        "Catacombs chests: F4, M4"
+      ],
+      "detect": "chest"
+    },
+    {
+      "id": "ULTIMATE_REND;2",
+      "name": "Ultimate Rend II Book",
+      "category": "dungeons",
+      "subgroup": "Floor 4 · Thorn",
+      "rarity": "COMMON",
+      "sources": [
+        "Catacombs chests: F4, M4"
       ],
       "detect": "chest",
-      "subgroup": "Floor 4"
+      "chatAliases": [
+        "Enchanted Book (Ultimate Rend II)"
+      ]
+    },
+    {
+      "id": "LAST_BREATH",
+      "name": "Last Breath",
+      "category": "dungeons",
+      "subgroup": "Floor 5 · Livid",
+      "rarity": "LEGENDARY",
+      "sources": [
+        "Catacombs chests: F5, M5",
+        "Livid (0.262%)",
+        "Livid (Master Mode) (0.308%)"
+      ],
+      "detect": "chest"
+    },
+    {
+      "id": "LIVID_DAGGER",
+      "name": "Livid Dagger",
+      "category": "dungeons",
+      "subgroup": "Floor 5 · Livid",
+      "rarity": "LEGENDARY",
+      "sources": [
+        "Catacombs chests: F5, M5"
+      ],
+      "detect": "chest"
+    },
+    {
+      "id": "SHADOW_FURY",
+      "name": "Shadow Fury",
+      "category": "dungeons",
+      "subgroup": "Floor 5 · Livid",
+      "rarity": "LEGENDARY",
+      "sources": [
+        "Catacombs chests: F5, M5",
+        "Livid (0.262%)",
+        "Livid (Master Mode) (0.308%)"
+      ],
+      "detect": "chest"
+    },
+    {
+      "id": "SHADOW_ASSASSIN_BOOTS",
+      "name": "Shadow Assassin Boots",
+      "category": "dungeons",
+      "subgroup": "Floor 5 · Livid",
+      "rarity": "EPIC",
+      "sources": [
+        "Catacombs chests: F5, M5"
+      ],
+      "detect": "chest"
+    },
+    {
+      "id": "SHADOW_ASSASSIN_CHESTPLATE",
+      "name": "Shadow Assassin Chestplate",
+      "category": "dungeons",
+      "subgroup": "Floor 5 · Livid",
+      "rarity": "EPIC",
+      "sources": [
+        "Catacombs chests: F5, M5",
+        "Livid (0.525%)",
+        "Livid (Master Mode) (0.615%)"
+      ],
+      "detect": "chest"
+    },
+    {
+      "id": "SHADOW_ASSASSIN_CLOAK",
+      "name": "Shadow Assassin Cloak",
+      "category": "dungeons",
+      "subgroup": "Floor 5 · Livid",
+      "rarity": "EPIC",
+      "sources": [
+        "Catacombs chests: F5, M5"
+      ],
+      "detect": "chest"
+    },
+    {
+      "id": "SHADOW_ASSASSIN_HELMET",
+      "name": "Shadow Assassin Helmet",
+      "category": "dungeons",
+      "subgroup": "Floor 5 · Livid",
+      "rarity": "EPIC",
+      "sources": [
+        "Catacombs chests: F5, M5"
+      ],
+      "detect": "chest"
+    },
+    {
+      "id": "SHADOW_ASSASSIN_LEGGINGS",
+      "name": "Shadow Assassin Leggings",
+      "category": "dungeons",
+      "subgroup": "Floor 5 · Livid",
+      "rarity": "EPIC",
+      "sources": [
+        "Catacombs chests: F5, M5"
+      ],
+      "detect": "chest"
+    },
+    {
+      "id": "AOTE_STONE",
+      "name": "Warped Stone",
+      "category": "dungeons",
+      "subgroup": "Floor 5 · Livid",
+      "rarity": "EPIC",
+      "sources": [
+        "Catacombs chests: F5, M5",
+        "Livid (0.525%)",
+        "Livid (Master Mode) (0.615%)"
+      ],
+      "detect": "chest"
     },
     {
       "id": "DARK_ORB",
       "name": "Dark Orb",
       "category": "dungeons",
-      "rarity": "EPIC",
+      "subgroup": "Floor 5 · Livid",
+      "rarity": "RARE",
       "sources": [
-        "Dungeon chests"
+        "Catacombs chests: F5, M5"
       ],
       "detect": "chest",
-      "notes": "Verify exact NEU id",
-      "subgroup": "Floor 5"
+      "notes": "Verify exact NEU id"
+    },
+    {
+      "id": "LETHALITY;6",
+      "name": "Lethality VI Book",
+      "category": "dungeons",
+      "subgroup": "Floor 5 · Livid",
+      "rarity": "RARE",
+      "sources": [
+        "Catacombs chests: F5, M5"
+      ],
+      "detect": "chest",
+      "chatAliases": [
+        "Enchanted Book (Lethality VI)"
+      ]
+    },
+    {
+      "id": "OVERLOAD;1",
+      "name": "Overload I Book",
+      "category": "dungeons",
+      "subgroup": "Floor 5 · Livid",
+      "rarity": "COMMON",
+      "sources": [
+        "Catacombs chests: F5, M5"
+      ],
+      "detect": "chest",
+      "chatAliases": [
+        "Enchanted Book (Overload I)"
+      ]
+    },
+    {
+      "id": "ULTIMATE_LEGION;1",
+      "name": "Ultimate Legion I Book",
+      "category": "dungeons",
+      "subgroup": "Floor 5 · Livid",
+      "rarity": "COMMON",
+      "sources": [
+        "Catacombs chests: F5, M5"
+      ],
+      "detect": "chest",
+      "chatAliases": [
+        "Enchanted Book (Ultimate Legion I)"
+      ]
+    },
+    {
+      "id": "FEL_SKULL",
+      "name": "Fel Skull",
+      "category": "dungeons",
+      "subgroup": "Floor 6 · Sadan",
+      "rarity": "LEGENDARY",
+      "sources": [
+        "Catacombs chests: F6, M6",
+        "Sadan (0.562%)",
+        "Sadan (Master Mode) (0.554%)"
+      ],
+      "detect": "chest"
+    },
+    {
+      "id": "FLOWER_OF_TRUTH",
+      "name": "Flower of Truth",
+      "category": "dungeons",
+      "subgroup": "Floor 6 · Sadan",
+      "rarity": "LEGENDARY",
+      "sources": [
+        "Floor 6 chests"
+      ],
+      "detect": "chest"
     },
     {
       "id": "GIANTS_SWORD",
       "name": "Giant's Sword",
       "category": "dungeons",
+      "subgroup": "Floor 6 · Sadan",
       "rarity": "LEGENDARY",
       "sources": [
-        "Floor 6 chests"
+        "Catacombs chests: F6, M6",
+        "Sadan (0.187%)",
+        "Sadan (Master Mode) (0.222%)"
       ],
-      "detect": "chest",
-      "subgroup": "Floor 6"
+      "detect": "chest"
+    },
+    {
+      "id": "NECROMANCER_LORD_BOOTS",
+      "name": "Necromancer Lord Boots",
+      "category": "dungeons",
+      "subgroup": "Floor 6 · Sadan",
+      "rarity": "LEGENDARY",
+      "sources": [
+        "Catacombs chests: F6, M6"
+      ],
+      "detect": "chest"
+    },
+    {
+      "id": "NECROMANCER_LORD_CHESTPLATE",
+      "name": "Necromancer Lord Chestplate",
+      "category": "dungeons",
+      "subgroup": "Floor 6 · Sadan",
+      "rarity": "LEGENDARY",
+      "sources": [
+        "Catacombs chests: F6, M6",
+        "Sadan (0.300%)",
+        "Sadan (Master Mode) (0.295%)"
+      ],
+      "detect": "chest"
+    },
+    {
+      "id": "NECROMANCER_LORD_HELMET",
+      "name": "Necromancer Lord Helmet",
+      "category": "dungeons",
+      "subgroup": "Floor 6 · Sadan",
+      "rarity": "LEGENDARY",
+      "sources": [
+        "Catacombs chests: F6, M6"
+      ],
+      "detect": "chest"
+    },
+    {
+      "id": "NECROMANCER_LORD_LEGGINGS",
+      "name": "Necromancer Lord Leggings",
+      "category": "dungeons",
+      "subgroup": "Floor 6 · Sadan",
+      "rarity": "LEGENDARY",
+      "sources": [
+        "Catacombs chests: F6, M6"
+      ],
+      "detect": "chest"
+    },
+    {
+      "id": "NECROMANCER_SWORD",
+      "name": "Necromancer Sword",
+      "category": "dungeons",
+      "subgroup": "Floor 6 · Sadan",
+      "rarity": "LEGENDARY",
+      "sources": [
+        "Catacombs chests: F6, M6",
+        "Sadan (0.750%)",
+        "Sadan (Master Mode) (0.739%)"
+      ],
+      "detect": "chest"
     },
     {
       "id": "PRECURSOR_EYE",
       "name": "Precursor Eye",
       "category": "dungeons",
+      "subgroup": "Floor 6 · Sadan",
+      "rarity": "LEGENDARY",
+      "sources": [
+        "Catacombs chests: F6, M6",
+        "Sadan (0.112%)",
+        "Sadan (Master Mode) (0.111%)"
+      ],
+      "detect": "chest"
+    },
+    {
+      "id": "GIANT_FRAGMENT_BIGFOOT",
+      "name": "Bigfoot's Bola",
+      "category": "dungeons",
+      "subgroup": "Floor 6 · Sadan",
       "rarity": "EPIC",
       "sources": [
-        "Floor 6 chests"
+        "Floor 6"
+      ],
+      "detect": "chest"
+    },
+    {
+      "id": "GIANT_FRAGMENT_DIAMOND",
+      "name": "Diamante's Handle",
+      "category": "dungeons",
+      "subgroup": "Floor 6 · Sadan",
+      "rarity": "EPIC",
+      "sources": [
+        "Floor 6"
+      ],
+      "detect": "chest"
+    },
+    {
+      "id": "GIANT_TOOTH",
+      "name": "Giant Tooth",
+      "category": "dungeons",
+      "subgroup": "Floor 6 · Sadan",
+      "rarity": "EPIC",
+      "sources": [
+        "Catacombs chests: F6, M6"
+      ],
+      "detect": "chest"
+    },
+    {
+      "id": "GIANT_FRAGMENT_BOULDER",
+      "name": "Jolly Pink Rock",
+      "category": "dungeons",
+      "subgroup": "Floor 6 · Sadan",
+      "rarity": "EPIC",
+      "sources": [
+        "Floor 6"
+      ],
+      "detect": "chest"
+    },
+    {
+      "id": "GIANT_FRAGMENT_LASER",
+      "name": "L.A.S.R.'s Eye",
+      "category": "dungeons",
+      "subgroup": "Floor 6 · Sadan",
+      "rarity": "EPIC",
+      "sources": [
+        "Floor 6"
+      ],
+      "detect": "chest"
+    },
+    {
+      "id": "SADAN_BROOCH",
+      "name": "Sadan's Brooch",
+      "category": "dungeons",
+      "subgroup": "Floor 6 · Sadan",
+      "rarity": "EPIC",
+      "sources": [
+        "Catacombs chests: F6, M6"
+      ],
+      "detect": "chest"
+    },
+    {
+      "id": "SOULWEAVER_GLOVES",
+      "name": "Soulweaver Gloves",
+      "category": "dungeons",
+      "subgroup": "Floor 6 · Sadan",
+      "rarity": "EPIC",
+      "sources": [
+        "Catacombs chests: F6, M6"
+      ],
+      "detect": "chest"
+    },
+    {
+      "id": "SUMMONING_RING",
+      "name": "Summoning Ring",
+      "category": "dungeons",
+      "subgroup": "Floor 6 · Sadan",
+      "rarity": "RARE",
+      "sources": [
+        "Catacombs chests: F6, M6",
+        "Sadan (0.375%)",
+        "Sadan (Master Mode) (0.369%)"
+      ],
+      "detect": "chest"
+    },
+    {
+      "id": "ULTIMATE_SWARM;1",
+      "name": "Ultimate Swarm I Book",
+      "category": "dungeons",
+      "subgroup": "Floor 6 · Sadan",
+      "rarity": "COMMON",
+      "sources": [
+        "Catacombs chests: F6, M6"
       ],
       "detect": "chest",
-      "subgroup": "Floor 6"
+      "chatAliases": [
+        "Enchanted Book (Ultimate Swarm I)"
+      ]
+    },
+    {
+      "id": "GOLDOR_THE_FISH",
+      "name": "Goldor the Fish",
+      "category": "dungeons",
+      "subgroup": "Floor 7 · Necron",
+      "rarity": "SPECIAL",
+      "sources": [
+        "Catacombs chests: F7, M7",
+        "Necron (0.32%)",
+        "Necron (Master Mode) (0.3%)"
+      ],
+      "detect": "chest"
+    },
+    {
+      "id": "MAXOR_THE_FISH",
+      "name": "Maxor the Fish",
+      "category": "dungeons",
+      "subgroup": "Floor 7 · Necron",
+      "rarity": "SPECIAL",
+      "sources": [
+        "Catacombs chests: F7, M7",
+        "Necron (0.32%)",
+        "Necron (Master Mode) (0.3%)"
+      ],
+      "detect": "chest"
+    },
+    {
+      "id": "STORM_THE_FISH",
+      "name": "Storm the Fish",
+      "category": "dungeons",
+      "subgroup": "Floor 7 · Necron",
+      "rarity": "SPECIAL",
+      "sources": [
+        "Catacombs chests: F7, M7",
+        "Necron (0.32%)",
+        "Necron (Master Mode) (0.3%)"
+      ],
+      "detect": "chest"
+    },
+    {
+      "id": "AUTO_RECOMBOBULATOR",
+      "name": "Auto Recombobulator 3000",
+      "category": "dungeons",
+      "subgroup": "Floor 7 · Necron",
+      "rarity": "LEGENDARY",
+      "sources": [
+        "Catacombs chests: F7, M7",
+        "Necron (0.53%)",
+        "Necron (Master Mode) (0.89%)"
+      ],
+      "detect": "chest"
+    },
+    {
+      "id": "DARK_CLAYMORE",
+      "name": "Dark Claymore",
+      "category": "dungeons",
+      "subgroup": "Floor 7 · Necron",
+      "rarity": "LEGENDARY",
+      "sources": [
+        "Catacombs chests: M7",
+        "Necron (Master Mode) (0.08%)"
+      ],
+      "detect": "chest"
+    },
+    {
+      "id": "NECRON_HANDLE",
+      "name": "Necron's Handle",
+      "category": "dungeons",
+      "subgroup": "Floor 7 · Necron",
+      "rarity": "LEGENDARY",
+      "sources": [
+        "Catacombs chests: F7, M7",
+        "Necron (0.1%)",
+        "Necron (Master Mode) (0.13%)"
+      ],
+      "detect": "chest"
+    },
+    {
+      "id": "WITHER_BOOTS",
+      "name": "Wither Boots",
+      "category": "dungeons",
+      "subgroup": "Floor 7 · Necron",
+      "rarity": "LEGENDARY",
+      "sources": [
+        "Catacombs chests: F7, M7"
+      ],
+      "detect": "chest"
+    },
+    {
+      "id": "WITHER_CHESTPLATE",
+      "name": "Wither Chestplate",
+      "category": "dungeons",
+      "subgroup": "Floor 7 · Necron",
+      "rarity": "LEGENDARY",
+      "sources": [
+        "Catacombs chests: F7, M7",
+        "Necron (0.53%)",
+        "Necron (Master Mode) (0.95%)"
+      ],
+      "detect": "chest"
+    },
+    {
+      "id": "WITHER_HELMET",
+      "name": "Wither Helmet",
+      "category": "dungeons",
+      "subgroup": "Floor 7 · Necron",
+      "rarity": "LEGENDARY",
+      "sources": [
+        "Catacombs chests: F7, M7"
+      ],
+      "detect": "chest"
+    },
+    {
+      "id": "WITHER_LEGGINGS",
+      "name": "Wither Leggings",
+      "category": "dungeons",
+      "subgroup": "Floor 7 · Necron",
+      "rarity": "LEGENDARY",
+      "sources": [
+        "Catacombs chests: F7, M7"
+      ],
+      "detect": "chest"
+    },
+    {
+      "id": "FEATHER_FALLING;7",
+      "name": "Feather Falling VII Book",
+      "category": "dungeons",
+      "subgroup": "Floor 7 · Necron",
+      "rarity": "EPIC",
+      "sources": [
+        "Catacombs chests: F7, M7"
+      ],
+      "detect": "chest",
+      "chatAliases": [
+        "Enchanted Book (Feather Falling VII)"
+      ]
+    },
+    {
+      "id": "IMPLOSION_SCROLL",
+      "name": "Implosion",
+      "category": "dungeons",
+      "subgroup": "Floor 7 · Necron",
+      "rarity": "EPIC",
+      "sources": [
+        "Catacombs chests: F7, M7",
+        "Necron (0.13%)",
+        "Necron (Master Mode) (0.18%)"
+      ],
+      "detect": "chest"
+    },
+    {
+      "id": "INFINITE_QUIVER;7",
+      "name": "Infinite Quiver VII Book",
+      "category": "dungeons",
+      "subgroup": "Floor 7 · Necron",
+      "rarity": "EPIC",
+      "sources": [
+        "Catacombs chests: F7, M7"
+      ],
+      "detect": "chest",
+      "chatAliases": [
+        "Enchanted Book (Infinite Quiver VII)"
+      ]
+    },
+    {
+      "id": "PRECURSOR_GEAR",
+      "name": "Precursor Gear",
+      "category": "dungeons",
+      "subgroup": "Floor 7 · Necron",
+      "rarity": "EPIC",
+      "sources": [
+        "Catacombs chests: F7, M7"
+      ],
+      "detect": "chest"
+    },
+    {
+      "id": "SHADOW_WARP_SCROLL",
+      "name": "Shadow Warp",
+      "category": "dungeons",
+      "subgroup": "Floor 7 · Necron",
+      "rarity": "EPIC",
+      "sources": [
+        "Catacombs chests: F7, M7",
+        "Necron (0.13%)",
+        "Necron (Master Mode) (0.18%)"
+      ],
+      "detect": "chest"
+    },
+    {
+      "id": "THUNDERLORD;7",
+      "name": "Thunderlord VII Book",
+      "category": "dungeons",
+      "subgroup": "Floor 7 · Necron",
+      "rarity": "EPIC",
+      "sources": [
+        "Catacombs chests: M7",
+        "Necron (Master Mode) (0.3%)"
+      ],
+      "detect": "chest",
+      "chatAliases": [
+        "Enchanted Book (Thunderlord VII)"
+      ]
+    },
+    {
+      "id": "WITHER_BLOOD",
+      "name": "Wither Blood",
+      "category": "dungeons",
+      "subgroup": "Floor 7 · Necron",
+      "rarity": "EPIC",
+      "sources": [
+        "Catacombs chests: F7, M7"
+      ],
+      "detect": "chest"
+    },
+    {
+      "id": "WITHER_CLOAK",
+      "name": "Wither Cloak Sword",
+      "category": "dungeons",
+      "subgroup": "Floor 7 · Necron",
+      "rarity": "EPIC",
+      "sources": [
+        "Catacombs chests: F7, M7"
+      ],
+      "detect": "chest"
+    },
+    {
+      "id": "WITHER_SHIELD_SCROLL",
+      "name": "Wither Shield",
+      "category": "dungeons",
+      "subgroup": "Floor 7 · Necron",
+      "rarity": "EPIC",
+      "sources": [
+        "Catacombs chests: F7, M7",
+        "Necron (0.13%)",
+        "Necron (Master Mode) (0.18%)"
+      ],
+      "detect": "chest"
+    },
+    {
+      "id": "WITHER_CATALYST",
+      "name": "Wither Catalyst",
+      "category": "dungeons",
+      "subgroup": "Floor 7 · Necron",
+      "rarity": "RARE",
+      "sources": [
+        "Catacombs chests: F7, M7"
+      ],
+      "detect": "chest"
+    },
+    {
+      "id": "ULTIMATE_ONE_FOR_ALL;1",
+      "name": "Ultimate One For All I Book",
+      "category": "dungeons",
+      "subgroup": "Floor 7 · Necron",
+      "rarity": "COMMON",
+      "sources": [
+        "Catacombs chests: F7, M7",
+        "Necron (0.59%)",
+        "Necron (Master Mode) (1%)"
+      ],
+      "detect": "chest",
+      "chatAliases": [
+        "Enchanted Book (Ultimate One For All I)"
+      ]
+    },
+    {
+      "id": "ULTIMATE_SOUL_EATER;1",
+      "name": "Ultimate Soul Eater I Book",
+      "category": "dungeons",
+      "subgroup": "Floor 7 · Necron",
+      "rarity": "COMMON",
+      "sources": [
+        "Catacombs chests: F7, M7"
+      ],
+      "detect": "chest",
+      "chatAliases": [
+        "Enchanted Book (Ultimate Soul Eater I)"
+      ]
     }
   ]
 }

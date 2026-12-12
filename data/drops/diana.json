@@ -1,157 +1,196 @@
 {
   "category": "diana",
-  "label": "Diana / Mythological",
-  "description": "Rare drops from Mythological Ritual burrows and Diana mobs.",
+  "label": "Diana",
+  "description": "Mythological Ritual creature drops.",
   "entries": [
     {
-      "id": "MINOS_RELIC",
-      "name": "Minos Relic",
+      "id": "CROWN_OF_GREED",
+      "name": "Crown of Greed",
       "category": "diana",
-      "rarity": "EPIC",
+      "subgroup": "Mythological Creatures",
+      "rarity": "LEGENDARY",
       "sources": [
-        "Minos Inquisitor"
+        "Mythological Ritual"
       ],
-      "detect": "magic_find",
-      "subgroup": "Mythological Ritual"
+      "detect": "magic_find"
     },
     {
       "id": "DAEDALUS_STICK",
       "name": "Daedalus Stick",
       "category": "diana",
+      "subgroup": "Mythological Creatures",
       "rarity": "LEGENDARY",
       "sources": [
-        "Minotaur"
+        "Venerable Minotaur (0.3%)",
+        "Exalted Minotaur (0.35%)",
+        "Empyrean Minotaur (0.4%)"
       ],
-      "detect": "magic_find",
-      "subgroup": "Minotaur"
-    },
-    {
-      "id": "ULTIMATE_CHIMERA;1",
-      "name": "Enchanted Book (Chimera I)",
-      "category": "diana",
-      "rarity": "LEGENDARY",
-      "sources": [
-        "Minos Inquisitor"
-      ],
-      "chatAliases": [
-        "Enchanted Book (Chimera I)",
-        "Chimera I"
-      ],
-      "detect": "magic_find",
-      "subgroup": "Enchanted Books"
-    },
-    {
-      "id": "CROWN_OF_GREED",
-      "name": "Crown of Greed",
-      "category": "diana",
-      "rarity": "LEGENDARY",
-      "sources": [
-        "Mythological Ritual"
-      ],
-      "detect": "magic_find",
-      "subgroup": "Mythological Ritual"
-    },
-    {
-      "id": "DWARF_TURTLE_SHELMET",
-      "name": "Dwarf Turtle Shelmet",
-      "category": "diana",
-      "rarity": "RARE",
-      "sources": [
-        "Mythological Ritual"
-      ],
-      "detect": "magic_find",
-      "subgroup": "Mythological Ritual"
-    },
-    {
-      "id": "CROCHET_TIGER_PLUSHIE",
-      "name": "Crochet Tiger Plushie",
-      "category": "diana",
-      "rarity": "RARE",
-      "sources": [
-        "Mythological Ritual"
-      ],
-      "detect": "magic_find",
-      "subgroup": "Mythological Ritual"
-    },
-    {
-      "id": "ANTIQUE_REMEDIES",
-      "name": "Antique Remedies",
-      "category": "diana",
-      "rarity": "EPIC",
-      "sources": [
-        "Mythological Ritual"
-      ],
-      "detect": "magic_find",
-      "subgroup": "Mythological Ritual"
-    },
-    {
-      "id": "WASHED_UP_SOUVENIR",
-      "name": "Washed-up Souvenir",
-      "category": "diana",
-      "rarity": "RARE",
-      "sources": [
-        "Mythological Ritual"
-      ],
-      "detect": "magic_find",
-      "subgroup": "Mythological Ritual"
+      "detect": "magic_find"
     },
     {
       "id": "FATEFUL_STINGER",
       "name": "Fateful Stinger",
       "category": "diana",
-      "rarity": "EPIC",
+      "subgroup": "Mythological Creatures",
+      "rarity": "LEGENDARY",
       "sources": [
         "Mythological Ritual"
       ],
-      "detect": "magic_find",
-      "subgroup": "Mythological Ritual"
+      "detect": "magic_find"
     },
     {
       "id": "MANTI_CORE",
       "name": "Manti-core",
       "category": "diana",
-      "rarity": "EPIC",
+      "subgroup": "Mythological Creatures",
+      "rarity": "LEGENDARY",
       "sources": [
-        "Mythological Ritual"
+        "Manticore (0.75%)"
       ],
-      "chatAliases": [
-        "Manti-core"
-      ],
-      "detect": "magic_find",
-      "subgroup": "Mythological Ritual"
+      "detect": "magic_find"
     },
     {
       "id": "SHIMMERING_WOOL",
       "name": "Shimmering Wool",
       "category": "diana",
-      "rarity": "RARE",
+      "subgroup": "Mythological Creatures",
+      "rarity": "LEGENDARY",
       "sources": [
         "Mythological Ritual"
       ],
-      "detect": "magic_find",
-      "subgroup": "Mythological Ritual"
+      "detect": "magic_find"
     },
     {
-      "id": "HILT_OF_REVELATIONS",
-      "name": "Hilt of Revelations",
+      "id": "ANTIQUE_REMEDIES",
+      "name": "Antique Remedies",
       "category": "diana",
+      "subgroup": "Mythological Creatures",
       "rarity": "EPIC",
       "sources": [
-        "Mythological Ritual"
+        "Stalwart Harpy (0.75%)",
+        "Venerable Harpy (1%)"
       ],
-      "detect": "magic_find",
-      "subgroup": "Mythological Ritual"
+      "detect": "magic_find"
+    },
+    {
+      "id": "BRAIN_FOOD",
+      "name": "Brain Food",
+      "category": "diana",
+      "subgroup": "Mythological Creatures",
+      "rarity": "EPIC",
+      "sources": [
+        "Exalted Sphinx (0.5%)",
+        "Empyrean Sphinx (1%)"
+      ],
+      "detect": "magic_find"
     },
     {
       "id": "CRETAN_URN",
       "name": "Cretan Urn",
       "category": "diana",
-      "rarity": "RARE",
+      "subgroup": "Mythological Creatures",
+      "rarity": "EPIC",
       "sources": [
-        "Mythological Ritual"
+        "Blessed Cretan Bull (0.5%)",
+        "Stalwart Cretan Bull (0.75%)",
+        "Venerable Cretan Bull (1%)"
+      ],
+      "detect": "magic_find"
+    },
+    {
+      "id": "CROCHET_TIGER_PLUSHIE",
+      "name": "Crochet Tiger Plushie",
+      "category": "diana",
+      "subgroup": "Mythological Creatures",
+      "rarity": "EPIC",
+      "sources": [
+        "Siamese Lynx (0.25%)",
+        "Blessed Siamese Lynx (0.5%)",
+        "Stalwart Siamese Lynx (0.75%)",
+        "Venerable Siamese Lynx (1%)"
+      ],
+      "detect": "magic_find"
+    },
+    {
+      "id": "DWARF_TURTLE_SHELMET",
+      "name": "Dwarf Turtle Shelmet",
+      "category": "diana",
+      "subgroup": "Mythological Creatures",
+      "rarity": "EPIC",
+      "sources": [
+        "Stalwart Gaia Construct (0.75%)",
+        "Venerable Gaia Construct (1%)"
+      ],
+      "detect": "magic_find"
+    },
+    {
+      "id": "LOOTING_NEW;7",
+      "name": "Looting VII Book",
+      "category": "diana",
+      "subgroup": "Mythological Creatures",
+      "rarity": "EPIC",
+      "sources": [
+        "Exalted Sphinx (0.5%)",
+        "Empyrean Sphinx (0.5%)"
       ],
       "detect": "magic_find",
-      "subgroup": "Mythological Ritual"
+      "chatAliases": [
+        "Enchanted Book (Looting VII)"
+      ]
+    },
+    {
+      "id": "MINOS_RELIC",
+      "name": "Minos Relic",
+      "category": "diana",
+      "subgroup": "Mythological Creatures",
+      "rarity": "EPIC",
+      "sources": [
+        "Venerable Minos Champion (0.05%)",
+        "Exalted Minos Champion (0.1%)",
+        "Empyrean Minos Champion (0.15%)"
+      ],
+      "detect": "magic_find"
+    },
+    {
+      "id": "WASHED_UP_SOUVENIR",
+      "name": "Washed-up Souvenir",
+      "category": "diana",
+      "subgroup": "Mythological Creatures",
+      "rarity": "EPIC",
+      "sources": [
+        "Blessed Stranded Nymph (0.5%)",
+        "Stalwart Stranded Nymph (0.75%)",
+        "Venerable Stranded Nymph (1%)"
+      ],
+      "detect": "magic_find"
+    },
+    {
+      "id": "HILT_OF_REVELATIONS",
+      "name": "Hilt of Revelations",
+      "category": "diana",
+      "subgroup": "Mythological Creatures",
+      "rarity": "RARE",
+      "sources": [
+        "Minos Hunter (0.5%)",
+        "Blessed Minos Hunter (1%)"
+      ],
+      "detect": "magic_find"
+    },
+    {
+      "id": "ULTIMATE_CHIMERA;1",
+      "name": "Ultimate Chimera I Book",
+      "category": "diana",
+      "subgroup": "Mythological Creatures",
+      "rarity": "COMMON",
+      "sources": [
+        "Minos Inquisitor"
+      ],
+      "detect": "magic_find",
+      "chatAliases": [
+        "Chimera I",
+        "Enchanted Book (Chimera I)",
+        "Enchanted Book (Ultimate Chimera I)"
+      ]
     }
   ]
 }
