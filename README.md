@@ -8,13 +8,13 @@ Phase 1–2 foundation:
 
 - Resource index for detection + GUI patterns → [`docs/RESOURCES.md`](docs/RESOURCES.md)
 - Architecture → [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md)
-- Catalog (193 entries) → [`data/drops/`](data/drops/)
+- Catalog (451 entries, generated from NEU-REPO) → [`data/drops/`](data/drops/), see [`docs/DATA_AND_PRICES.md`](docs/DATA_AND_PRICES.md)
 - Fabric client with chat detectors and the RareTrack collection GUI
 - Sorting and filtering → [`docs/SORTING.md`](docs/SORTING.md)
 
-## Planned tabs
+## Tabs
 
-Slayers · Dungeons · Dyes · Farming · Fishing · Mining · Diana · Events
+Slayers · Dungeons (F1–F7, M1–M7, shared floor loot) · Dyes · Fishing · Mining · Farming · Diana · Bosses & Combat · Events · Other
 
 ## Build & download
 
@@ -27,12 +27,13 @@ Slayers · Dungeons · Dyes · Farming · Fishing · Mining · Diana · Events
 
 That builds `build/libs/alldrops-*.jar` and copies a stamped copy into Cursor artifacts for download.
 
-Also: every push runs GitHub Actions → **Actions → Build jar → Artifacts → `alldrops-jar`**.
+Also: every push runs GitHub Actions → **Build jar**, which publishes a rolling prerelease per branch:
+`https://github.com/BlazePack/alldrops/releases/download/dev-<branch, / → ->/alldrops-<same>.jar`.
 
 ### In-game
 
 - `/alldrops` or `/raretrack` — open the collection book
-- Hover a card for details (sources, price, odds); right-click it to mark obtained by hand
+- Click a card to open its details (lore, sources, chance, live price); click outside or `Esc` to close. Right-click a card to mark it obtained by hand
 - Keys: `Tab` / `Shift+Tab` sections · arrows, `PgUp`/`PgDn`, `Home`/`End` scroll · `S` / `Shift+S` sort · `R` reverse · `M` missing only · `Esc` back
 
 ### Tests

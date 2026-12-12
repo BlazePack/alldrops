@@ -93,5 +93,11 @@ Unresolved drops go to a debug log / “Unknown rare drops” list so the catalo
     Clicks are resolved against what was drawn, so input can't drift from visuals.
   - `layout/` holds `Rect`, `Flow` (wrapping chip rows), `Grid` (responsive card columns) and `ScrollState`.
   - `DropGrid` + `DropListModel` are the shared toolbar, card grid, tooltip and cached sorted list.
+  - The sidebar is built from `index.json` categories at runtime (`NavItem`), so it can't drift from the data.
+  - `DetailView` is the expanded item view: it animates from the clicked card's rect to ~65% of the screen
+    over a dimmed overlay, closes with the X, `Esc` or a click outside, and reverses smoothly mid-animation.
+  - `ScrollState` eases toward its target each frame; page switches slide and fade in over 180 ms.
+- Catalog, icons and price methodology: [DATA_AND_PRICES.md](DATA_AND_PRICES.md). Pure price-id mapping lives
+  in `core/PriceIds.kt` (unit tested).
 - Stores (`progress/`) write atomically, back up unreadable files as `<name>.corrupt-<time>` before starting
   empty, expose a `revision` counter for GUI caches, and report load problems on the Settings page.
