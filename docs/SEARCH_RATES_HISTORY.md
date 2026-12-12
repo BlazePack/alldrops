@@ -1,0 +1,62 @@
+# Search, drop rates and acquisition history
+
+## Global search
+
+The header search bar (`/` or `Ctrl+F` to focus) searches every item in the local catalog as
+you type. No network requests are made. Matching is done by `core/ItemSearch.kt` (unit tested):
+
+1. Exact name, then name prefix, then every typed word starting a word of the name.
+2. Substring, aliases (e.g. "Enchanted Book (Chimera I)"), item id.
+3. Group words: category, subgroup and floor codes, so `dye`, `voidgloom` and `f7` work.
+4. Typos: each word may be 1 edit off (4–6 letters) or 2 edits off (7+ letters).
+
+Use `↑`/`↓` and `Enter`, or click a result, to open its details. `Esc` clears the box, and a
+second `Esc` leaves it.
+
+## Drop Rates & Availability
+
+`data/drops/modifiers.json` lists every modifier with its source and a confidence level:
+**confirmed** (Hypixel patch notes or in-game text) or **community** (wiki only). They are
+evaluated live by `core/DropModifiers.kt` against:
+
+- **The Hypixel election API** (`/v2/resources/skyblock/election`, no key, refreshed every 20 min)
+  for the current mayor, minister and perks. If it hasn't answered, perk modifiers show
+  *status unknown*. If Jerry is mayor they also show unknown, because his rotating perks
+  aren't in the API.
+- **The SkyBlock calendar** (`core/SkyBlockCalendar.kt`) for the Fishing Festival (days 1–3),
+  the Spooky Festival (Autumn 29–31) and Jerry's Workshop (Late Winter, or real-world December).
+- **Vincent's yearly dyes** (2x / 3x), bundled per SkyBlock year from the wiki. A year that isn't
+  bundled shows *unknown*, never an earlier year's picks. Add new years to the `vincent` map.
+
+The modified chance is shown only when a modifier has a single documented multiplier.
+Modifiers that depend on your own stats, such as Magic Find, Overbloom or the RNG Meter, are
+explained without a made-up number. RNG Meter scores come from NEU's `rngscore.json`
+(`data/drops/rng_meter.json`).
+
+A modifier that only covers some of an item's sources (for example, a dye that drops from sharks
+and from other sea creatures) is shown with those sources and never marks the item event-only.
+
+Card badges: **×3** for a documented multiplier active now, **▲** for an active boost without a
+fixed multiplier, and **LIVE** for an event-only item whose window is open now.
+
+## Acquisition history by source
+
+Hypixel's API keeps no record of where past drops came from (and profile data needs a personal
+API key), so history can't be rebuilt after the fact. Tracking starts from this version.
+
+When a drop line arrives (`RARE DROP!`, `RARE REWARD!` from dungeon chests, `PET DROP!`,
+`RARE CROP!`, or a dye `WOW!` naming you), `detect/SourceTracker.kt` reads the sidebar scoreboard,
+and `core/SourceResolver` decides the source:
+
+| Situation | Recorded source |
+| --- | --- |
+| Inside the Catacombs, `(F5)` / `(M3)` / `(E)` | Floor 5 / Master Mode Floor 3 / Entrance |
+| Croesus reward screen titled `… Catacombs - Floor V` (not verified in game yet) | that floor |
+| Active slayer quest, item belongs to that boss (or lists it as a source) | e.g. Voidgloom Seraph IV |
+| Anything else with a scoreboard area | the area, e.g. Crimson Isle |
+| No scoreboard | Unknown source |
+
+Buying, trading and crafting never send these chat lines, so they are never counted.
+Right-click marks and drops from before tracking show as *Not recorded (manual or before tracking)*.
+The same item from the same source within 2 seconds is counted once. Records are saved to
+`config/alldrops/history.json` (atomic writes, up to 20,000 rows).
