@@ -3,6 +3,10 @@ package com.blazepack.alldrops.gui
 import com.blazepack.alldrops.catalog.DropCatalog
 import com.blazepack.alldrops.catalog.DropEntry
 import com.blazepack.alldrops.catalog.DropOdds
+import com.blazepack.alldrops.core.AcquisitionBreakdown
+import com.blazepack.alldrops.core.AcquisitionRecord
+import com.blazepack.alldrops.core.DropModifiers
+import com.blazepack.alldrops.core.ModifierStatus
 import com.blazepack.alldrops.core.Rarity
 import com.blazepack.alldrops.gui.layout.HitMap
 import com.blazepack.alldrops.gui.layout.Rect
@@ -13,6 +17,7 @@ import com.blazepack.alldrops.progress.DropHistoryStore
 import com.blazepack.alldrops.progress.PriceSource
 import com.blazepack.alldrops.progress.PriceStore
 import com.blazepack.alldrops.progress.ProgressStore
+import com.blazepack.alldrops.rates.DropRates
 import net.minecraft.client.gui.Font
 import net.minecraft.client.gui.GuiGraphicsExtractor
 import java.time.Instant
@@ -28,6 +33,10 @@ import java.time.format.DateTimeFormatter
  * NEU item meta (lore, wiki), live price quote, the player's own progress and history.
  */
 class DetailView {
+    /** One row of the scrolling body: plain text or a labelled share bar. */
+    private sealed interface Line
+    private data class TextLine(val text: String, val color: Int) : Line
+    private data class BarLine(val label: String, val count: Int, val percent: Double, val color: Int) : Line
     private var entry: DropEntry? = null
     private var from = Rect(0, 0, 0, 0)
     private var startNanos = 0L
@@ -137,29 +146,30 @@ class DetailView {
         val colGap = 14
         val leftW = if (wide) (body.w - colGap) * 5 / 11 else body.w
         val left = info(font, e, leftW)
-        val right = loreLines(font, meta?.lore.orEmpty(), if (wide) body.w - leftW - colGap - 8 else body.w - 8, meta?.wiki)
+        val rightW = if (wide) body.w - leftW - colGap - 8 else body.w - 8
+        val right = acquisitions(font, e, rightW) + listOf<Line>(TextLine("", 0)) + loreLines(font, meta?.lore.orEmpty(), rightW, meta?.wiki)
 
         val lineH = 10
         val content = if (wide) maxOf(left.size, right.size + 1) * lineH else (left.size + right.size + 2) * lineH
         scroll.update(content, body.h)
         g.enableScissor(body.x, body.y, body.right, body.bottom)
         var y = body.y - scroll.offset
-        for ((text, color) in left) {
-            if (y + lineH > body.y && y < body.bottom) Draw.text(g, font, text, body.x, y, color)
+        for (line in left) {
+            if (y + lineH > body.y && y < body.bottom) drawLine(g, font, line, body.x, y, leftW)
             y += lineH
         }
-        val loreX: Int
+        val rightX: Int
         if (wide) {
-            loreX = body.x + leftW + colGap
+            rightX = body.x + leftW + colGap
             val boxTop = body.y - scroll.offset
-            Draw.rfill(g, loreX - 6, boxTop - 2, body.right - loreX + 6, right.size * lineH + 8, RareTheme.withAlpha(0x000000, 60))
+            Draw.rfill(g, rightX - 6, boxTop - 2, body.right - rightX + 6, right.size * lineH + 8, RareTheme.withAlpha(0x000000, 60))
             y = boxTop + 2
         } else {
-            loreX = body.x + 4
+            rightX = body.x + 4
             y += lineH
         }
-        for ((text, color) in right) {
-            if (y + lineH > body.y && y < body.bottom) Draw.text(g, font, text, loreX, y, color)
+        for (line in right) {
+            if (y + lineH > body.y && y < body.bottom) drawLine(g, font, line, rightX, y, rightW)
             y += lineH
         }
         g.disableScissor()
@@ -179,25 +189,21 @@ class DetailView {
     }
 
     /** Left column: progress, market, drop info, sources. */
-    private fun info(font: Font, e: DropEntry, w: Int): List<Pair<String, Int>> {
-        val out = mutableListOf<Pair<String, Int>>()
+    private fun info(font: Font, e: DropEntry, w: Int): List<Line> {
+        val out = mutableListOf<Line>()
         fun section(title: String) {
-            if (out.isNotEmpty()) out += "" to 0
-            out += title to RareTheme.gold
+            if (out.isNotEmpty()) out += TextLine("", 0)
+            out += TextLine(title, RareTheme.gold)
         }
-        fun row(s: String, c: Int = RareTheme.text) = Draw.wrap(font, s, w).forEach { out += it to c }
+        fun row(s: String, c: Int = RareTheme.text) = Draw.wrap(font, s, w).forEach { out += TextLine(it, c) }
 
         section("Your collection")
         val progress = ProgressStore.get(e.safeId)
-        val logged = DropHistoryStore.all().filter { it.id == e.safeId }
         if (progress != null) {
             row("Obtained ${progress.count}x", RareTheme.green)
             if (progress.at > 0) row("First obtained ${dateFmt.format(Instant.ofEpochMilli(progress.at))}", RareTheme.textMuted)
         } else {
             row("Not obtained yet", RareTheme.orange)
-        }
-        if (logged.isNotEmpty()) {
-            row("Logged drops: ${logged.size} · last ${dateFmt.format(Instant.ofEpochMilli(logged.first().at))}", RareTheme.textMuted)
         }
 
         section("Market price")
@@ -223,35 +229,163 @@ class DetailView {
 
         section("How to get it")
         e.safeSources.forEach { row("• $it", RareTheme.text) }
-        DropOdds.get(e.safeId)?.let { row("Base chance: ${it.label} per ${it.per}", RareTheme.cyan) }
         val detect = when (e.safeDetect) {
             "magic_find" -> "Tracked automatically from RARE DROP chat messages."
             "dye_wow" -> "Tracked automatically from the WOW! dye broadcast."
             "rare_crop" -> "Tracked automatically from RARE CROP messages."
             "pet_drop" -> "Tracked automatically from PET DROP messages."
-            "chest" -> "Dungeon chest loot: not announced in chat, so mark it with the button below."
+            "chest" -> "Dungeon chest loot: tracked when Hypixel announces it with a RARE REWARD! line; otherwise mark it with the button below."
             else -> "Not announced in chat: mark it with the button below."
         }
         row(detect, RareTheme.textDim)
         e.notes?.takeIf { it.isNotBlank() }?.let { row(it, RareTheme.textDim) }
+
+        dropRates(e, ::section, ::row)
         return out
     }
 
+    /**
+     * "Drop Rates & Availability": base odds from the catalog, then every modifier that applies
+     * with its live status. Multiplied odds are only shown for a documented multiplier.
+     */
+    private fun dropRates(e: DropEntry, section: (String) -> Unit, row: (String, Int) -> Unit) {
+        section("Drop Rates & Availability")
+        val odds = DropOdds.get(e.safeId)
+        if (odds != null) {
+            val multi = if (e.safeSources.size > 1) " (best listed source)" else ""
+            row("Base drop chance: ${oneIn(odds.oneIn.toDouble())} per ${odds.per}$multi", RareTheme.cyan)
+        } else {
+            row("Base drop chance: not published for this item.", RareTheme.textMuted)
+        }
+        val applied = DropRates.applied(e).sortedBy {
+            when (it.status) { ModifierStatus.ACTIVE -> 0; ModifierStatus.UNKNOWN -> 1; ModifierStatus.INACTIVE -> 2; ModifierStatus.ALWAYS -> 3 }
+        }
+        if (applied.isEmpty()) row("No known drop-rate modifiers or event windows.", RareTheme.textMuted)
+        for (m in applied) {
+            val (mark, color, state) = when (m.status) {
+                ModifierStatus.ACTIVE -> Triple("●", RareTheme.green, "active now")
+                ModifierStatus.INACTIVE -> Triple("○", RareTheme.textMuted, "not active")
+                ModifierStatus.UNKNOWN -> Triple("?", RareTheme.orange, "status unknown")
+                ModifierStatus.ALWAYS -> Triple("◆", RareTheme.cyan, kindLabel(m.def.kind))
+            }
+            row("", 0)
+            row("$mark ${m.def.title} · $state", color)
+            m.def.effect?.let { row(it, RareTheme.textMuted) }
+            m.multiplier?.let { mult ->
+                row("Drop rate multiplier: ${trim(mult)}x", RareTheme.gold)
+                if (odds != null) {
+                    val word = if (m.status == ModifierStatus.ACTIVE) "Modified" else "When active"
+                    row("$word drop chance: ${oneIn(DropModifiers.modifiedOneIn(odds.oneIn.toDouble(), mult))}", RareTheme.gold)
+                }
+            } ?: m.def.multiplierNote?.let { row("Drop rate multiplier: $it", RareTheme.gold) }
+            m.def.requirement?.let { row("Requirement: $it", RareTheme.text) }
+            if (m.status != ModifierStatus.ALWAYS) row(m.detail, color)
+            m.partialSources?.let { row("Only these sources depend on it: ${it.joinToString(", ")}", RareTheme.textMuted) }
+            row("Type: ${kindLabel(m.def.kind)}${if (m.gates) " · only obtainable while active" else ""}", RareTheme.textDim)
+            val confidence = if (m.def.confidence == "confirmed") "confirmed" else "community wiki, not confirmed by Hypixel"
+            val src = if (m.def.id == "vincent_rotation") DropRates.vincentSource() ?: m.def.sourceName else m.def.sourceName
+            row("Source: ${src ?: "?"} ($confidence)", RareTheme.textDim)
+        }
+        val meters = DropRates.rngMeters(e.safeId)
+        if (meters.isNotEmpty()) {
+            row("", 0)
+            row("RNG Meter score to guarantee it:", RareTheme.text)
+            row(meters.joinToString(" · ") { "${meterLabel(it.meter)} ${"%,d".format(it.score)}" }, RareTheme.textMuted)
+        }
+        if (odds != null && applied.any { it.multiplier != null }) {
+            row("", 0)
+            row("A better chance is still a chance: even boosted, most players need many attempts.", RareTheme.textDim)
+        }
+    }
+
+    /** "Acquisition History": total, share per source with bars, and the latest records. */
+    private fun acquisitions(font: Font, e: DropEntry, w: Int): List<Line> {
+        val out = mutableListOf<Line>()
+        fun row(s: String, c: Int) = Draw.wrap(font, s, w).forEach { out += TextLine(it, c) }
+        out += TextLine("Acquisition History", RareTheme.gold)
+        val total = ProgressStore.get(e.safeId)?.count ?: 0
+        val rows = DropHistoryStore.forItem(e.safeId)
+        val tracked = rows.filter { it.sourceKey.isNotEmpty() }
+        row("Total obtained: $total", if (total > 0) RareTheme.green else RareTheme.textMuted)
+        val shares = AcquisitionBreakdown.of(
+            tracked.map { AcquisitionRecord(it.id, it.sourceKey, it.source.substringBefore(" · "), it.at) },
+            total = maxOf(total, tracked.size),
+        )
+        if (shares.isEmpty()) {
+            row("No drops recorded yet. Sources are recorded from now on; drops from before can't be recovered, because Hypixel's API doesn't keep drop history.", RareTheme.textMuted)
+            return out
+        }
+        out += TextLine("Source · obtained · share", RareTheme.textDim)
+        val palette = listOf(RareTheme.cyan, RareTheme.purple, RareTheme.gold, RareTheme.green, RareTheme.orange, RareTheme.red)
+        shares.forEachIndexed { i, sh ->
+            val c = if (sh.key == AcquisitionBreakdown.UNTRACKED_KEY) RareTheme.textDim else palette[i % palette.size]
+            out += BarLine(sh.label, sh.count, sh.percent, c)
+        }
+        if (tracked.isNotEmpty()) {
+            out += TextLine("", 0)
+            out += TextLine("Recent records", RareTheme.text)
+            tracked.take(8).forEach { h -> row("${dateFmt.format(Instant.ofEpochMilli(h.at))} · ${h.source}", RareTheme.textMuted) }
+            if (tracked.size > 8) row("…and ${tracked.size - 8} more", RareTheme.textDim)
+        }
+        return out
+    }
+
+    private fun drawLine(g: GuiGraphicsExtractor, font: Font, line: Line, x: Int, y: Int, w: Int) {
+        when (line) {
+            is TextLine -> if (line.text.isNotEmpty()) Draw.text(g, font, line.text, x, y, line.color)
+            is BarLine -> {
+                val right = "${line.count} · ${"%.1f".format(line.percent)}%"
+                val rightW = font.width(right)
+                val labelW = (w * 0.45f).toInt().coerceAtLeast(60)
+                Draw.textFit(g, font, line.label, x, y, labelW - 4, RareTheme.text)
+                val barX = x + labelW
+                val barW = (w - labelW - rightW - 8).coerceAtLeast(10)
+                Draw.bar(g, barX, y + 2, barW, 5, (line.percent / 100.0).toFloat(), line.color)
+                Draw.text(g, font, right, barX + barW + 6, y, RareTheme.textMuted)
+            }
+        }
+    }
+
+    private fun oneIn(n: Double): String {
+        val pct = 100.0 / n
+        val p = when {
+            pct >= 1 -> "%.1f".format(pct)
+            pct >= 0.01 -> "%.3f".format(pct)
+            else -> "%.5f".format(pct)
+        }.trimEnd('0').trimEnd('.')
+        return "1 in ${"%,d".format(Math.round(n))} ($p%)"
+    }
+
+    private fun trim(d: Double) = if (d % 1.0 == 0.0) d.toInt().toString() else "%.2f".format(d).trimEnd('0').trimEnd('.')
+
+    private fun kindLabel(kind: String?) = when (kind) {
+        "permanent" -> "permanent"
+        "temporary" -> "temporary"
+        "event" -> "event-based"
+        else -> "condition-dependent"
+    }
+
+    private fun meterLabel(m: String) = when {
+        m.length == 2 && m[0] == 'F' -> "Floor ${m[1]}"
+        m.length == 2 && m[0] == 'M' -> "Master ${m[1]}"
+        else -> m
+    }
+
     /** Right column: the in-game lore exactly as Hypixel shows it (§ codes render as colours). */
-    private fun loreLines(font: Font, lore: List<String>, w: Int, wiki: String?): List<Pair<String, Int>> {
-        val out = mutableListOf<Pair<String, Int>>()
-        out += "Item description" to RareTheme.gold
+    private fun loreLines(font: Font, lore: List<String>, w: Int, wiki: String?): List<Line> {
+        val out = mutableListOf<Line>()
+        out += TextLine("Item description", RareTheme.gold)
         if (lore.isEmpty()) {
-            out += "No item description available." to RareTheme.textMuted
+            out += TextLine("No item description available.", RareTheme.textMuted)
         } else {
             lore.forEach { line ->
                 val clean = line.replace("{LVL}", "1")
-                if (clean.isBlank()) out += "" to 0 else Draw.wrap(font, clean, w).forEach { out += it to RareTheme.textMuted }
+                if (clean.isBlank()) out += TextLine("", 0) else Draw.wrap(font, clean, w).forEach { out += TextLine(it, RareTheme.textMuted) }
             }
         }
         wiki?.let {
-            out += "" to 0
-            out += "Wiki: ${it.substringAfter("/w/").replace('_', ' ')}" to RareTheme.cyan
+            out += TextLine("", 0)
+            out += TextLine("Wiki: ${it.substringAfter("/w/").replace('_', ' ')}", RareTheme.cyan)
         }
         return out
     }

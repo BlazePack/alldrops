@@ -94,9 +94,12 @@ class HistoryPage : RarePage {
             ItemIcons.draw(g, e.id, e.category, x + 3, ry + 1, 14)
             Draw.textFit(g, font, e.name, x + 22, ry + 5, itemW - 4, RareTheme.text)
             Draw.textFit(g, font, Rarity.parse(e.rarity).label, rarityX, ry + 5, rarityW - 4, RareTheme.rarityColor(e.rarity))
-            if (showSource) Draw.textFit(g, font, e.source, sourceX, ry + 5, sourceW - 4, RareTheme.textMuted)
+            // Rows from before source tracking stored a guess from the catalog; don't present it as fact.
+            val sourceText = if (e.sourceKey.isEmpty()) "Unknown (older entry)" else e.source
+            if (showSource) Draw.textFit(g, font, sourceText, sourceX, ry + 5, sourceW - 4, if (e.sourceKey.isEmpty()) RareTheme.textDim else RareTheme.textMuted)
             Draw.text(g, font, formatDate(e.at), dateX, ry + 5, RareTheme.textDim)
             if (hovered) DropCatalog.get(e.id)?.let { ctx.tooltip = DropGrid.tooltipFor(it) }
+            DropCatalog.get(e.id)?.let { entry -> ctx.hits.add(row, listArea) { b -> if (b == 0) { ctx.openDetail(entry, row); true } else false } }
         }
         g.disableScissor()
         DropGrid.scrollbar(ctx, listArea, scroll)

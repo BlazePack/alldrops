@@ -10,9 +10,14 @@ data class HistoryEntry(
     val name: String = "",
     val category: String = "",
     val rarity: String = "",
+    /** Where it came from, as shown ("Master Mode Floor 5", "Voidgloom Seraph IV", "Unknown source"). */
     val source: String = "",
     val at: Long = 0L,
     val estimatedValue: Double = 0.0,
+    /** Stable grouping key from [com.blazepack.alldrops.core.AcquisitionSource]; empty for rows saved before source tracking. */
+    val sourceKey: String = "",
+    /** How it was detected: dungeon_chest, magic_find, dye_wow, pet_drop, rare_crop, manual. */
+    val method: String = "",
 )
 
 data class HistoryFile(val entries: MutableList<HistoryEntry?>? = null)
@@ -30,12 +35,14 @@ private fun HistoryEntry.sanitized(): HistoryEntry? {
         source = source ?: "",
         at = at.coerceAtLeast(0L),
         estimatedValue = estimatedValue.takeIf { it.isFinite() && it >= 0.0 } ?: 0.0,
+        sourceKey = sourceKey ?: "",
+        method = method ?: "",
     )
 }
 
 /**
- * Chronological rare-drop log (survives restarts).
- * Sample seed data is injected only when the file is empty — for GUI preview.
+ * Chronological rare-drop log (survives restarts), newest first. It is also the record of where
+ * each drop came from, which the details view groups into the "Acquisition History" table.
  */
 object DropHistoryStore {
     private val gson = GsonBuilder().setPrettyPrinting().create()
@@ -60,11 +67,12 @@ object DropHistoryStore {
         loadProblem = null
         when (val read = SafeFiles.read(path)) {
             // First launch only — preview rows for the GUI, if the player wants them
-            SafeFiles.ReadResult.Missing -> if (SettingsStore.settings.showSampleHistory) seedSample()
+            SafeFiles.ReadResult.Missing -> Unit
             is SafeFiles.ReadResult.Failed -> fail("could not read history.json", read.error)
             is SafeFiles.ReadResult.Ok -> try {
                 val parsed = gson.fromJson(read.text, HistoryFile::class.java)
                 parsed?.entries?.forEach { raw -> raw?.sanitized()?.let(entries::add) }
+                purgeSampleRows()
             } catch (e: Exception) {
                 fail("history.json is corrupt", e)
             }
@@ -104,13 +112,17 @@ object DropHistoryStore {
 
     fun record(entry: HistoryEntry) {
         entries.add(0, entry)
-        // Cap log size
-        while (entries.size > 2000) entries.removeAt(entries.lastIndex)
+        // Rare drops are rare: 20k rows is years of play, and keeps the source breakdown complete.
+        while (entries.size > MAX_ROWS) entries.removeAt(entries.lastIndex)
         revision++
         save()
     }
 
     fun all(): List<HistoryEntry> = entries.toList()
+
+    fun forItem(id: String): List<HistoryEntry> = entries.filter { it.id == id }
+
+    private const val MAX_ROWS = 20_000
 
     fun recent(n: Int): List<HistoryEntry> = entries.take(n)
 
@@ -122,20 +134,26 @@ object DropHistoryStore {
 
     fun totalEstimatedValue(): Double = entries.sumOf { it.estimatedValue }
 
-    private fun seedSample() {
-        val now = System.currentTimeMillis()
-        val day = 86_400_000L
-        listOf(
-            HistoryEntry("JUDGEMENT_CORE", "Judgement Core", "slayers", "LEGENDARY", "Voidgloom Seraph", now - day * 2, 185_000_000.0),
-            HistoryEntry("OVERFLUX_CAPACITOR", "Overflux Capacitor", "slayers", "EPIC", "Sven Packmaster", now - day * 5, 42_000_000.0),
-            HistoryEntry("DYE_BYZANTIUM", "Byzantium Dye", "dyes", "LEGENDARY", "Voidgloom Seraph", now - day * 8, 95_000_000.0),
-            HistoryEntry("SCYTHE_BLADE", "Scythe Blade", "slayers", "LEGENDARY", "Revenant Horror", now - day * 12, 8_500_000.0),
-            HistoryEntry("CROPIE", "Cropie", "farming", "UNCOMMON", "Rare Crop", now - day * 1, 120_000.0),
-            HistoryEntry("MINOS_RELIC", "Minos Relic", "diana", "EPIC", "Mythological Ritual", now - day * 3, 55_000_000.0),
-            HistoryEntry("RADIOACTIVE_VIAL", "Radioactive Vial", "fishing", "LEGENDARY", "Lord Jawbus", now - day * 15, 120_000_000.0),
-            HistoryEntry("DIGESTED_MOSQUITO", "Digested Mosquito", "slayers", "LEGENDARY", "Tarantula Broodfather", now - day * 20, 35_000_000.0),
-        ).forEach { entries.add(it) }
-        save()
-        AllDropsClient.LOGGER.info("Seeded sample drop history ({} entries) for GUI preview", entries.size)
+    /**
+     * Earlier versions wrote 8 made-up preview rows (with made-up prices) into an empty history.
+     * They are not real drops, so they are removed by matching their exact id/source/value.
+     */
+    private fun purgeSampleRows() {
+        val sample = setOf(
+            Triple("JUDGEMENT_CORE", "Voidgloom Seraph", 185_000_000.0),
+            Triple("OVERFLUX_CAPACITOR", "Sven Packmaster", 42_000_000.0),
+            Triple("DYE_BYZANTIUM", "Voidgloom Seraph", 95_000_000.0),
+            Triple("SCYTHE_BLADE", "Revenant Horror", 8_500_000.0),
+            Triple("CROPIE", "Rare Crop", 120_000.0),
+            Triple("MINOS_RELIC", "Mythological Ritual", 55_000_000.0),
+            Triple("RADIOACTIVE_VIAL", "Lord Jawbus", 120_000_000.0),
+            Triple("DIGESTED_MOSQUITO", "Tarantula Broodfather", 35_000_000.0),
+        )
+        val before = entries.size
+        entries.removeAll { it.sourceKey.isEmpty() && Triple(it.id, it.source, it.estimatedValue) in sample }
+        if (entries.size != before) {
+            AllDropsClient.LOGGER.info("Removed {} sample preview rows from drop history", before - entries.size)
+            save()
+        }
     }
 }

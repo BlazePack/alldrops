@@ -59,6 +59,16 @@ class ChatDropParserTest {
         assertEquals(listOf("flying fish pet", "flying fish"), DropNames.candidates("Flying Fish Pet"))
         assertEquals(emptyList(), DropNames.candidates("  "))
     }
+
+    @Test
+    fun `dungeon reward chest lines name the player and chest`() {
+        val p = ChatDropParser.parse("§6§lRARE REWARD! §r§bLeebys §r§efound a §r§6Recombobulator 3000 §r§ein their Obsidian Chest§r§e!")!!
+        assertEquals(DropSource.DUNGEON_CHEST, p.source)
+        assertEquals("Recombobulator 3000", p.itemName)
+        assertEquals("Leebys", p.player)
+        assertEquals("Obsidian", p.chest)
+        assertEquals("Necron's Handle", ChatDropParser.parse("RARE REWARD! [MVP+] Some_Player found a Necron's Handle in their Bedrock Chest!")?.itemName)
+    }
 }
 
 class PriceIdsTest {

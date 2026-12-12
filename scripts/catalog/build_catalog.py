@@ -291,3 +291,20 @@ for cid, *_ in CATS:
     if cid not in by_cat and os.path.isfile(os.path.join(DATA, f'{cid}.json')):
         os.remove(os.path.join(DATA, f'{cid}.json'))
 print('entries', sum(len(v) for v in by_cat.values()), {k: len(v) for k, v in by_cat.items()}, 'missing in NEU:', missing)
+
+# RNG meter requirements (score needed to guarantee the selected drop), per meter.
+rng_out = collections.defaultdict(list)
+for fl, drops in rng['catacombs'].items():
+    for iid, score in drops.items():
+        rng_out[iid].append(dict(meter=fl, score=score))
+for boss, drops in rng['slayer'].items():
+    for iid, score in drops.items():
+        rng_out[iid].append(dict(meter=boss, score=score))
+known = set()
+for f in os.listdir(DATA):
+    if f.endswith('.json') and f not in ('index.json', 'item_meta.json', 'odds.json', 'schema.json', 'rng_meter.json', 'modifiers.json'):
+        known.update(e['id'] for e in json.load(open(os.path.join(DATA, f)))['entries'])
+rng_out = {k: sorted(v, key=lambda m: (m['meter'][0] not in 'FM', m['meter'])) for k, v in sorted(rng_out.items()) if k in known}
+json.dump(dict(version=1, source='NEU-REPO constants/rngscore.json', meters=rng_out),
+          open(os.path.join(DATA, 'rng_meter.json'), 'w'), indent=1, ensure_ascii=False)
+print('rng_meter.json:', len(rng_out), 'items')

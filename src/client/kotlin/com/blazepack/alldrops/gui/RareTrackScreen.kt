@@ -15,11 +15,13 @@ import com.blazepack.alldrops.gui.pages.SettingsPage
 import com.blazepack.alldrops.gui.pages.StatsPage
 import com.blazepack.alldrops.gui.theme.Draw
 import com.blazepack.alldrops.gui.theme.RareTheme
+import com.blazepack.alldrops.progress.ElectionStore
 import com.blazepack.alldrops.progress.PriceStore
 import com.blazepack.alldrops.progress.ProgressStore
 import com.blazepack.alldrops.progress.SettingsStore
 import net.minecraft.client.gui.GuiGraphicsExtractor
 import net.minecraft.client.gui.screens.Screen
+import net.minecraft.client.input.CharacterEvent
 import net.minecraft.client.input.KeyEvent
 import net.minecraft.client.input.MouseButtonEvent
 import net.minecraft.network.chat.Component
@@ -45,6 +47,7 @@ class RareTrackScreen : Screen(Component.literal("RareTrack")) {
     private val navScroll = ScrollState(step = 14)
     private val hits = HitMap()
     private val detail = DetailView()
+    private val search = SearchBox { e, r -> detail.open(e, r) }
     private var switchedAt = 0L
 
     private val overview = OverviewPage()
@@ -114,6 +117,7 @@ class RareTrackScreen : Screen(Component.literal("RareTrack")) {
         graphics.nextStratum()
         hits.clear()
         PriceStore.refreshAsync() // cheap no-op unless a price source has gone stale
+        ElectionStore.refreshAsync() // mayor perks for drop-rate modifiers, same idea
 
         val l = layout()
         if (l.content.w < 160 || l.content.h < 120) {
@@ -121,9 +125,10 @@ class RareTrackScreen : Screen(Component.literal("RareTrack")) {
             Draw.centered(graphics, font, "Lower your GUI scale or enlarge the game", width / 2, height / 2 + 4, RareTheme.textMuted)
             return
         }
-        // While the details view is open the page underneath gets no hover / input.
-        val mx = if (detail.isOpen) -1000 else mouseX
-        val my = if (detail.isOpen) -1000 else mouseY
+        // While the details view is open (or the mouse is over search results) the page gets no hover.
+        val blocked = detail.isOpen || search.overDropdown(mouseX, mouseY)
+        val mx = if (blocked) -1000 else mouseX
+        val my = if (blocked) -1000 else mouseY
         val w = l.window
 
         Draw.shadow(graphics, w.x, w.y, w.w, w.h, 120)
@@ -131,12 +136,19 @@ class RareTrackScreen : Screen(Component.literal("RareTrack")) {
         Draw.vgradient(graphics, w.x + 1, w.y + 1, w.w - 2, w.h - 2, RareTheme.withAlpha(0x1A1C2C, 255), RareTheme.withAlpha(0x0E0F17, 255))
         Draw.vgradient(graphics, l.header.x + 1, l.header.y + 1, l.header.w - 2, l.header.h - 1, RareTheme.withAlpha(0x262942, 255), RareTheme.withAlpha(0x1A1C2C, 255))
         graphics.fill(l.header.x + 1, l.header.bottom, l.header.right - 1, l.header.bottom + 1, RareTheme.withAlpha(0xA875FF, 70))
-        Draw.heading(graphics, font, "RareTrack", w.centerX - font.width("RareTrack") / 2, w.y + 10, RareTheme.gold)
+        Draw.heading(graphics, font, "RareTrack", w.x + 12, w.y + 10, RareTheme.gold)
         val tracking = SettingsStore.settings.trackingEnabled
         val status = if (tracking) "● Tracking" else "○ Paused"
         val statusX = l.close.x - font.width(status) - 10
-        if (statusX > w.centerX + font.width("RareTrack") / 2 + 8) {
-            Draw.text(graphics, font, status, statusX, w.y + 10, if (tracking) RareTheme.green else RareTheme.red)
+        val titleRight = w.x + 12 + font.width("RareTrack") + 14
+        val showStatus = statusX > titleRight + 120
+        if (showStatus) Draw.text(graphics, font, status, statusX, w.y + 10, if (tracking) RareTheme.green else RareTheme.red)
+        // Global search, centred in the header between the title and the status.
+        val searchRight = (if (showStatus) statusX else l.close.x) - 12
+        val searchW = (searchRight - titleRight).coerceAtMost(240)
+        if (searchW >= 90) {
+            val sx = maxOf(titleRight, w.centerX - searchW / 2).coerceAtMost(searchRight - searchW)
+            search.renderBox(graphics, font, Rect(sx, w.y + 6, searchW, 16), mx, my, hits)
         }
         val closeHover = l.close.contains(mx.toDouble(), my.toDouble())
         if (closeHover) Draw.rfill(graphics, l.close.x, l.close.y, l.close.w, l.close.h, RareTheme.withAlpha(0xFF6B7A, 50))
@@ -159,10 +171,14 @@ class RareTrackScreen : Screen(Component.literal("RareTrack")) {
         graphics.disableScissor()
         if (t < 1f) graphics.fill(f.x + 1, f.y + 1, f.right - 1, f.bottom - 1, RareTheme.withAlpha(0x151622, ((1f - t) * 255).toInt()))
 
+        if (!detail.isOpen && search.dropdownOpen) {
+            graphics.nextStratum()
+            search.renderDropdown(graphics, font, width, height, mouseX, mouseY, hits)
+        }
         if (detail.isOpen) {
             graphics.nextStratum()
             detail.render(graphics, font, width, height, mouseX, mouseY, hits)
-        } else {
+        } else if (!search.overDropdown(mouseX, mouseY)) {
             ctx.tooltip?.let {
                 graphics.nextStratum()
                 Draw.tooltip(graphics, font, it, mouseX, mouseY, width, height)
@@ -207,12 +223,15 @@ class RareTrackScreen : Screen(Component.literal("RareTrack")) {
     }
 
     override fun mouseClicked(event: MouseButtonEvent, doubleClick: Boolean): Boolean {
+        // Clicking anywhere outside the search bar / results leaves the search box.
+        if (search.focused && !detail.isOpen && !search.contains(event.x(), event.y())) search.blur()
         if (hits.click(event.x(), event.y(), event.button())) return true
         return super.mouseClicked(event, doubleClick)
     }
 
     override fun mouseScrolled(mouseX: Double, mouseY: Double, scrollX: Double, scrollY: Double): Boolean {
         if (detail.scrolled(mouseX, mouseY, scrollY)) return true
+        if (search.overDropdown(mouseX.toInt(), mouseY.toInt())) return true
         val l = layout()
         if (l.navList.contains(mouseX, mouseY)) {
             navScroll.wheel(scrollY)
@@ -222,14 +241,34 @@ class RareTrackScreen : Screen(Component.literal("RareTrack")) {
         return super.mouseScrolled(mouseX, mouseY, scrollX, scrollY)
     }
 
+    /** Typed characters go to the search box while it is focused; "/" focuses it. */
+    override fun charTyped(event: CharacterEvent): Boolean {
+        if (detail.isOpen) return true
+        if (!search.focused) {
+            if (event.codepointAsString() == "/") {
+                search.focus()
+                return true
+            }
+            return super.charTyped(event)
+        }
+        if (event.isAllowedChatCharacter()) search.charTyped(event.codepointAsString())
+        return true
+    }
+
     /**
      * Keyboard navigation: Tab / Shift+Tab switch sections, arrows + PgUp/PgDn/Home/End scroll,
      * S / Shift+S cycle sort, R reverses, M toggles missing-only, Esc leaves a subgroup first.
      */
     override fun keyPressed(event: KeyEvent): Boolean {
         val shift = (event.modifiers() and GLFW.GLFW_MOD_SHIFT) != 0
+        val ctrl = (event.modifiers() and (GLFW.GLFW_MOD_CONTROL or GLFW.GLFW_MOD_SUPER)) != 0
         if (detail.isOpen) {
             if (event.key() == GLFW.GLFW_KEY_ESCAPE) detail.close()
+            return true
+        }
+        if (search.keyPressed(event.key(), ctrl)) return true
+        if ((ctrl && event.key() == GLFW.GLFW_KEY_F)) {
+            search.focus()
             return true
         }
         when (event.key()) {
