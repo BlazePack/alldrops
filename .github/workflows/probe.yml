@@ -1,0 +1,41 @@
+name: Probe data sources (temporary)
+on:
+  push:
+    branches: [claude/project-thread-fhpw8k]
+    paths: [.github/workflows/probe.yml]
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install pillow
+      - run: python3 scripts/catalog/fetch_icons.py | tee icons.log
+      - name: Price API shapes
+        run: |
+          mkdir probe
+          curl -sS -m 30 -o probe/lowestbin.json -w "lowestbin %{http_code}\n" https://moulberry.codes/lowestbin.json || true
+          curl -sS -m 30 -o probe/avg3.json -w "avg3 %{http_code}\n" https://moulberry.codes/auction_averages/3day.json || true
+          curl -sS -m 30 -o probe/avg_lbin1.json -w "avglbin %{http_code}\n" https://moulberry.codes/auction_averages_lbin/1day.json || true
+          curl -sS -m 30 -o probe/bazaar.json -w "bazaar %{http_code}\n" https://api.hypixel.net/v2/skyblock/bazaar || true
+          for t in JUDGEMENT_CORE PET_BABY_YETI RUNE_ZOMBIE_SLAYER NECRON_HANDLE; do
+            curl -sS -m 30 -o probe/cofl_$t.json -w "cofl $t %{http_code}\n" https://sky.coflnet.com/api/item/price/$t || true
+          done
+          python3 - <<'PY'
+          import json
+          for f in ['lowestbin','avg3','avg_lbin1']:
+              try:
+                  d=json.load(open(f'probe/{f}.json')); ks=list(d)[:3]
+                  print(f, len(d), {k:d[k] for k in ks}, {k:d.get(k) for k in ['JUDGEMENT_CORE','BABY_YETI;4','ZOMBIE_SLAYER_RUNE;1','NECRON_HANDLE','ULTIMATE_CHIMERA;1']})
+              except Exception as e: print(f, 'ERR', e)
+          b=json.load(open('probe/bazaar.json'))['products']
+          for k in ['JUDGEMENT_CORE','ENCHANTMENT_ULTIMATE_CHIMERA_1','RECOMBOBULATOR_3000','FUMING_POTATO_BOOK','NECRON_HANDLE','DYE_AQUAMARINE']:
+              print('bz',k, b.get(k,{}).get('quick_status'))
+          import glob
+          for f in glob.glob('probe/cofl_*.json'): print(f, open(f).read()[:400])
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: probe
+          path: |
+            src/client/resources/assets/alldrops/textures/icons/
+            icons.log
