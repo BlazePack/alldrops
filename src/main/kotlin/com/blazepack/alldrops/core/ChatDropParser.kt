@@ -49,6 +49,10 @@ object ChatDropParser {
         """^RARE REWARD! (?:\[[A-Z+]+] )?(?<player>[A-Za-z0-9_]+) found (?:a |an )?(?<item>.+?) in their (?<chest>[A-Za-z]+) Chest!$""",
     )
 
+    // Your own chest claim: "   RARE REWARD! Recombobulator 3000" (indented, no player name).
+    // Format confirmed by Skyblocker's DungeonsSpecialEffects pattern.
+    private val OWN_CHEST_REWARD = Regex("""^RARE REWARD! (?<item>[^:]+?)$""")
+
     fun stripFormatting(s: String): String = s.replace(FORMATTING, "")
 
     fun parse(raw: String): ParsedDrop? {
@@ -67,6 +71,9 @@ object ChatDropParser {
         }
         DUNGEON_CHEST.matchEntire(text)?.let { m ->
             return ParsedDrop(DropSource.DUNGEON_CHEST, m.groups["item"]!!.value.trim(), m.groups["player"]!!.value, m.groups["chest"]!!.value)
+        }
+        OWN_CHEST_REWARD.matchEntire(text)?.let { m ->
+            return ParsedDrop(DropSource.DUNGEON_CHEST, m.groups["item"]!!.value.trim())
         }
         PET_DROP.matchEntire(text)?.let { m ->
             return ParsedDrop(DropSource.PET, m.groups["pet"]!!.value.trim())

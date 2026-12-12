@@ -10,11 +10,18 @@ data class ObtainedEntry(val at: Long = 0L, var count: Int = 1)
 
 data class ProfileProgress(val obtained: MutableMap<String, ObtainedEntry?>? = null)
 
-data class ProgressFile(val profiles: MutableMap<String, ProfileProgress?>? = null)
+data class ProgressFile(
+    val profiles: MutableMap<String, ProfileProgress?>? = null,
+    /** Last SkyBlock profile seen, so the book opens on it even before you join SkyBlock. */
+    val activeProfile: String? = null,
+    /** Profile id -> name ("Apple"), from Hypixel's join messages. */
+    val profileNames: MutableMap<String, String?>? = null,
+)
 
 /**
- * Profile-scoped collection progress.
- * Profile id resolution (Hypixel) comes later — until then uses "default".
+ * Collection progress per SkyBlock profile. The profile comes from Hypixel's "Profile ID: …"
+ * chat line when you join SkyBlock (see [com.blazepack.alldrops.core.ProfileChat]); before the
+ * first one is seen everything lives under "default", which moves to the first real profile.
  *
  * Saves are atomic, and an unreadable progress.json is backed up before the store
  * starts empty, so a bad file can never be silently overwritten by the next drop.
@@ -23,7 +30,12 @@ object ProgressStore {
     private val gson: Gson = GsonBuilder().setPrettyPrinting().create()
     private val path = FabricLoader.getInstance().configDir.resolve("alldrops/progress.json")
     private var profiles: MutableMap<String, MutableMap<String, ObtainedEntry>> = linkedMapOf()
-    private var activeProfile = "default"
+    private var activeProfile = DEFAULT
+    private val profileNames = linkedMapOf<String, String>()
+    const val DEFAULT = "default"
+
+    val activeProfileId: String get() = activeProfile
+    val activeProfileName: String? get() = profileNames[activeProfile]
 
     /** Bumped on every change; GUI caches compare it to know when to re-sort. */
     @Volatile
@@ -42,6 +54,8 @@ object ProgressStore {
     fun load() {
         loadProblem = null
         profiles = linkedMapOf()
+        profileNames.clear()
+        activeProfile = DEFAULT
         when (val read = SafeFiles.read(path)) {
             SafeFiles.ReadResult.Missing -> Unit
             is SafeFiles.ReadResult.Failed -> fail("could not read progress.json", read.error)
@@ -56,6 +70,8 @@ object ProgressStore {
                     }
                     profiles[profileId] = map
                 }
+                parsed?.profileNames?.forEach { (k, v) -> if (!k.isNullOrBlank() && !v.isNullOrBlank()) profileNames[k] = v }
+                activeProfile = parsed?.activeProfile?.takeIf { it.isNotBlank() } ?: DEFAULT
             } catch (e: Exception) {
                 fail("progress.json is corrupt", e)
             }
@@ -76,6 +92,8 @@ object ProgressStore {
                 profiles = profiles.mapValues { (_, obtained) ->
                     ProfileProgress(obtained = obtained.toMutableMap<String, ObtainedEntry?>())
                 }.toMutableMap<String, ProfileProgress?>(),
+                activeProfile = activeProfile,
+                profileNames = profileNames.toMutableMap<String, String?>(),
             )
             SafeFiles.writeAtomic(path, gson.toJson(out))
         } catch (e: Exception) {
@@ -83,9 +101,34 @@ object ProgressStore {
         }
     }
 
-    fun setProfile(id: String) {
-        activeProfile = id.ifBlank { "default" }
+    /**
+     * Switches to the SkyBlock profile [id]. The first time a real profile is seen, progress
+     * collected under "default" (before profile detection existed) moves to it, and so do
+     * history rows without a profile.
+     */
+    fun switchProfile(id: String) {
+        val target = id.ifBlank { DEFAULT }
+        if (target == activeProfile) return
+        val legacy = profiles[DEFAULT]
+        val firstRealProfile = profiles.keys.none { it != DEFAULT && profiles[it]?.isNotEmpty() == true }
+        if (target != DEFAULT && firstRealProfile && !legacy.isNullOrEmpty() && profiles[target].isNullOrEmpty()) {
+            profiles[target] = legacy
+            profiles.remove(DEFAULT)
+            DropHistoryStore.assignLegacyRows(target)
+            AllDropsClient.LOGGER.info("Moved {} items collected before profile detection to profile {}", legacy.size, target)
+        } else if (target != DEFAULT && firstRealProfile) {
+            DropHistoryStore.assignLegacyRows(target)
+        }
+        activeProfile = target
+        AllDropsClient.LOGGER.info("SkyBlock profile: {}", profileNames[target] ?: target)
         revision++
+        save()
+    }
+
+    fun nameProfile(name: String) {
+        if (activeProfile == DEFAULT || profileNames[activeProfile] == name) return
+        profileNames[activeProfile] = name
+        save()
     }
 
     private fun obtainedMap(): MutableMap<String, ObtainedEntry> =
