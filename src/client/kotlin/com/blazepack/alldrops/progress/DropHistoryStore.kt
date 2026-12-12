@@ -87,6 +87,21 @@ object DropHistoryStore {
         }
     }
 
+    /** Rewrites history rows saved under old, wrong catalog ids. */
+    fun migrateIds(renamed: Map<String, String>) {
+        if (renamed.isEmpty()) return
+        var moved = 0
+        for (i in entries.indices) {
+            val new = renamed[entries[i].id] ?: continue
+            entries[i] = entries[i].copy(id = new)
+            moved++
+        }
+        if (moved > 0) {
+            revision++
+            save()
+        }
+    }
+
     fun record(entry: HistoryEntry) {
         entries.add(0, entry)
         // Cap log size

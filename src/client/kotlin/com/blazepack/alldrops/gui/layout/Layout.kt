@@ -59,27 +59,47 @@ data class Grid(val cols: Int, val cellW: Int, val cellH: Int, val gap: Int) {
     }
 }
 
-/** Vertical scroll offset clamped to the last known content size. */
+/**
+ * Smooth vertical scrolling. Input moves a [target]; [offset] (what render code draws with)
+ * eases toward it every frame with frame-rate independent exponential smoothing.
+ */
 class ScrollState(private val step: Int = 18) {
-    var offset = 0
-        private set
+    private var target = 0f
+    private var shown = 0f
+    private var lastNanos = 0L
+
+    /** Rendered scroll position in GUI pixels. */
+    val offset: Int get() = Math.round(shown)
     var max = 0
         private set
     var viewport = 0
         private set
 
+    /** Call once per frame from render with the current content and view heights. */
     fun update(contentH: Int, viewH: Int) {
         viewport = viewH
         max = (contentH - viewH).coerceAtLeast(0)
-        offset = offset.coerceIn(0, max)
+        target = target.coerceIn(0f, max.toFloat())
+        val now = System.nanoTime()
+        val dtMs = if (lastNanos == 0L) 1000f else ((now - lastNanos) / 1_000_000f).coerceIn(0f, 100f)
+        lastNanos = now
+        val k = 1f - Math.exp(-dtMs / 65.0).toFloat()
+        shown += (target - shown) * k
+        if (Math.abs(target - shown) < 0.3f) shown = target
+        shown = shown.coerceIn(0f, max.toFloat())
     }
 
-    fun wheel(amount: Double) = scrollBy(-(amount * step).toInt())
+    fun wheel(amount: Double) = scrollBy(-(amount * step * 2).toInt())
     fun page(dir: Int) = scrollBy(dir * (viewport - step).coerceAtLeast(step))
-    fun scrollBy(dy: Int) { offset = (offset + dy).coerceIn(0, max) }
-    fun home() { offset = 0 }
-    fun end() { offset = max }
-    fun reset() { offset = 0 }
+    fun scrollBy(dy: Int) { target = (target + dy).coerceIn(0f, max.toFloat()) }
+    fun home() { target = 0f }
+    fun end() { target = max.toFloat() }
+
+    /** Jump to the top without animating (used when the list itself changes). */
+    fun reset() {
+        target = 0f
+        shown = 0f
+    }
 }
 
 /**
