@@ -5,29 +5,14 @@ import com.blazepack.alldrops.gui.layout.Rect
 import net.minecraft.client.gui.Font
 import net.minecraft.client.gui.GuiGraphicsExtractor
 
-enum class NavSection(
-    val label: String,
-    /** When set, opens CategoryBrowsePage for this catalog category. */
-    val categoryFilter: String? = null,
-    val kind: Kind = Kind.PAGE,
-) {
-    OVERVIEW("Overview"),
-    HISTORY("History"),
-    SLAYERS("Slayers", "slayers", Kind.CATEGORY),
-    DUNGEONS("Dungeons", "dungeons", Kind.CATEGORY),
-    DYES("Dyes", "dyes", Kind.CATEGORY),
-    FARMING("Farming", "farming", Kind.CATEGORY),
-    FISHING("Fishing", "fishing", Kind.CATEGORY),
-    MINING("Mining", "mining", Kind.CATEGORY),
-    DIANA("Diana", "diana", Kind.CATEGORY),
-    MISC("Misc", "misc", Kind.CATEGORY),
-    STATS("Stats"),
-    SETTINGS("Settings"),
-    ;
-
-    enum class Kind { PAGE, CATEGORY }
+/**
+ * One sidebar entry. Category entries are built from the catalog's index.json at runtime,
+ * so the sidebar and the Overview chips always match the data (they used to be a hardcoded
+ * enum that drifted from the catalog).
+ */
+data class NavItem(val label: String, val kind: Kind, val categoryId: String? = null) {
+    enum class Kind { OVERVIEW, HISTORY, CATEGORY, STATS, SETTINGS }
 }
-
 /**
  * Everything a page needs for one frame. Pages draw, register click targets in [hits],
  * and may set [tooltip]; the screen draws the tooltip last so it sits above everything.
@@ -39,6 +24,8 @@ class PageContext(
     val mouseX: Int,
     val mouseY: Int,
     val hits: HitMap,
+    /** Opens the expanded details view, animating out of [from] (the clicked card's rect). */
+    val openDetail: (com.blazepack.alldrops.catalog.DropEntry, Rect) -> Unit = { _, _ -> },
 ) {
     var tooltip: List<Pair<String, Int>>? = null
 

@@ -27,8 +27,8 @@ class OverviewPage : RarePage {
         private const val RECENT_H = 46
     }
 
-    fun bindSection(section: NavSection) {
-        if (section == NavSection.OVERVIEW) filterCategory = null
+    fun reset() {
+        filterCategory = null
         scroll.reset()
     }
 
