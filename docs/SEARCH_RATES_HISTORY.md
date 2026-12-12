@@ -60,3 +60,40 @@ Buying, trading and crafting never send these chat lines, so they are never coun
 Right-click marks and drops from before tracking show as *Not recorded (manual or before tracking)*.
 The same item from the same source within 2 seconds is counted once. Records are saved to
 `config/alldrops/history.json` (atomic writes, up to 20,000 rows).
+
+## Dungeon reward chests
+
+Chest loot used to be counted only from the broadcast line
+`RARE REWARD! <player> found a <item> in their <Tier> Chest!`. When you claim a chest yourself
+Hypixel sends a different, indented line with no player name, `RARE REWARD! Recombobulator 3000`,
+which the parser didn't match. That is why an M6 Recombobulator wasn't added. Both lines are
+matched now (`ChatDropParser`).
+
+The chest screen is also read directly (`detect/RewardChestWatcher`, `core/RewardChests`):
+
+- A screen titled `<Tier> Chest` (in the dungeon) or `<Tier>` (Croesus), where Tier is
+  Wood/Gold/Diamond/Emerald/Obsidian/Bedrock, is a reward chest. Clicking **Open Reward Chest**
+  snapshots the catalog items inside it.
+- Nothing is recorded on the click alone. A claim counts only once it is proven: the item's
+  count in your inventory goes up, a `RARE REWARD!` line names it, or Hypixel says it went to your
+  item stash. A click that isn't confirmed within 6 seconds (not enough coins, no key, already
+  claimed) records nothing. Each item is recorded once per claim, even if both the inventory and
+  the chat line confirm it.
+- The floor comes from the scoreboard while you are in the dungeon. At Croesus it comes from the
+  run you clicked (`The Catacombs` / `Master Mode The Catacombs`, lore `Floor VI`), kept for
+  5 minutes. If neither is known the source reads "Dungeon chest (floor unknown)".
+
+Enchanted books show as "Enchanted Book" with the enchantment on the first lore line; they are
+looked up as `Enchanted Book (<first lore line>)`.
+
+## SkyBlock profiles
+
+Progress and history are kept per SkyBlock profile, from the `Profile ID: …` and
+`You are playing on profile: …` lines Hypixel sends when you join SkyBlock or switch profiles.
+The first time a real profile is seen, everything collected before profile detection existed
+moves to it. Until a profile line has been seen, the mod uses the "default" profile.
+
+## Notifications
+
+When a drop is recorded the mod prints a `[RareTrack]` chat line (item, source, price, and NEW!
+for a first unlock) and plays a sound. Both follow the Notifications and Sound settings.

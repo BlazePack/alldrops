@@ -234,7 +234,7 @@ class DetailView {
             "dye_wow" -> "Tracked automatically from the WOW! dye broadcast."
             "rare_crop" -> "Tracked automatically from RARE CROP messages."
             "pet_drop" -> "Tracked automatically from PET DROP messages."
-            "chest" -> "Dungeon chest loot: tracked when Hypixel announces it with a RARE REWARD! line; otherwise mark it with the button below."
+            "chest" -> "Dungeon chest loot: tracked when you claim it from a reward chest (in the dungeon or at Croesus) or when a RARE REWARD! line names it."
             else -> "Not announced in chat: mark it with the button below."
         }
         row(detect, RareTheme.textDim)

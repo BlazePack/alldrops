@@ -214,7 +214,11 @@ for iid, e in curated.items():
         m = re.search(r'(\d)', e['subgroup'])
         sg = f"Floor {m.group(1)} · {FLOOR_BOSS[int(m.group(1))]}" if m else 'Shared Floor Loot'
     elif e['subgroup'] in CURATED_CATEGORY: cat, sg = CURATED_CATEGORY[e['subgroup']]
-    elif cat == 'fishing': sg = 'Water Sea Creatures' if 'Winter' not in e['subgroup'] else 'Event Sea Creatures'
+    elif cat == 'fishing':
+        # Already in the generated layout (this script reads its own previous output): keep it, so
+        # re-running is idempotent. Older curated names: anything "Winter" is an event creature.
+        if e['subgroup'] in ('Water Sea Creatures', 'Lava Sea Creatures', 'Event Sea Creatures'): sg = e['subgroup']
+        else: sg = 'Water Sea Creatures' if 'Winter' not in e['subgroup'] else 'Event Sea Creatures'
     else: sg = e['subgroup']
     add(iid, cat, sg, None, e.get('detect', 'magic_find'))
     entries[iid]['sources'] = list(e.get('sources', []))
@@ -281,7 +285,7 @@ for cid, label, desc in CATS:
               open(os.path.join(DATA, f'{cid}.json'), 'w'), indent=2, ensure_ascii=False)
     new_index['categories'].append(dict(id=cid, file=f'{cid}.json', label=label))
 json.dump(new_index, open(os.path.join(DATA, 'index.json'), 'w'), indent=2, ensure_ascii=False)
-json.dump(meta, open(os.path.join(DATA, 'item_meta.json'), 'w'), ensure_ascii=False, separators=(',', ':'))
+json.dump(meta, open(os.path.join(DATA, 'item_meta.json'), 'w'), ensure_ascii=False, separators=(',', ':'), sort_keys=True)
 old_odds = json.load(open(os.path.join(DATA, 'odds.json')))
 merged = {RENAMED.get(k, k): v for k, v in old_odds.get('odds', {}).items() if RENAMED.get(k, k)}
 merged.update(odds)

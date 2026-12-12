@@ -16,8 +16,10 @@ data class HistoryEntry(
     val estimatedValue: Double = 0.0,
     /** Stable grouping key from [com.blazepack.alldrops.core.AcquisitionSource]; empty for rows saved before source tracking. */
     val sourceKey: String = "",
-    /** How it was detected: dungeon_chest, magic_find, dye_wow, pet_drop, rare_crop, manual. */
+    /** How it was detected: reward_chest, dungeon_chest, magic_find, dye_wow, pet_drop, rare_crop. */
     val method: String = "",
+    /** SkyBlock profile id; empty for rows saved before profile detection. */
+    val profile: String = "",
 )
 
 data class HistoryFile(val entries: MutableList<HistoryEntry?>? = null)
@@ -37,6 +39,7 @@ private fun HistoryEntry.sanitized(): HistoryEntry? {
         estimatedValue = estimatedValue.takeIf { it.isFinite() && it >= 0.0 } ?: 0.0,
         sourceKey = sourceKey ?: "",
         method = method ?: "",
+        profile = profile ?: "",
     )
 }
 
@@ -118,13 +121,32 @@ object DropHistoryStore {
         save()
     }
 
-    fun all(): List<HistoryEntry> = entries.toList()
+    /** Rows for the active SkyBlock profile (rows without a profile count as "default"). */
+    fun all(): List<HistoryEntry> {
+        val p = ProgressStore.activeProfileId
+        return entries.filter { it.profile == p || (it.profile.isEmpty() && p == ProgressStore.DEFAULT) }
+    }
 
-    fun forItem(id: String): List<HistoryEntry> = entries.filter { it.id == id }
+    fun forItem(id: String): List<HistoryEntry> = all().filter { it.id == id }
+
+    /** Gives rows saved before profile detection to the first detected profile. */
+    fun assignLegacyRows(profile: String) {
+        var n = 0
+        for (i in entries.indices) {
+            if (entries[i].profile.isEmpty()) {
+                entries[i] = entries[i].copy(profile = profile)
+                n++
+            }
+        }
+        if (n > 0) {
+            revision++
+            save()
+        }
+    }
 
     private const val MAX_ROWS = 20_000
 
-    fun recent(n: Int): List<HistoryEntry> = entries.take(n)
+    fun recent(n: Int): List<HistoryEntry> = all().take(n)
 
     fun clear() {
         entries.clear()
@@ -132,7 +154,7 @@ object DropHistoryStore {
         save()
     }
 
-    fun totalEstimatedValue(): Double = entries.sumOf { it.estimatedValue }
+    fun totalEstimatedValue(): Double = all().sumOf { it.estimatedValue }
 
     /**
      * Earlier versions wrote 8 made-up preview rows (with made-up prices) into an empty history.
