@@ -156,6 +156,15 @@ object ProgressStore {
      * such as dungeon chest loot. Obtained → removed; missing → obtained once.
      * @return true if the item is obtained after the toggle
      */
+    /** Takes one off the item's count (a deleted history row); removes it at zero. */
+    fun removeOne(id: String) {
+        val map = obtainedMap()
+        val e = map[id] ?: return
+        if (e.count > 1) e.count-- else map.remove(id)
+        revision++
+        save()
+    }
+
     fun toggleManual(id: String): Boolean {
         if (id.isBlank()) return false
         val map = obtainedMap()

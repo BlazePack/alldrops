@@ -97,3 +97,25 @@ moves to it. Until a profile line has been seen, the mod uses the "default" prof
 
 When a drop is recorded the mod prints a `[RareTrack]` chat line (item, source, price, and NEW!
 for a first unlock) and plays a sound. Both follow the Notifications and Sound settings.
+
+## Item detail view (Dec 2026 redesign)
+
+Two columns. Left: the item, large, spinning around its vertical axis (drawn as thin strips
+with slight perspective so it reads as 3D; items without a bundled icon spin as a scaled vanilla
+item), with name, rarity, collection status and the Mark/Remove button. Right: exactly four
+sections: Market Price (existing Bazaar/AH quote), How to Get It (catalog sources, chances
+stripped), Drop Rates (base odds, per-source chances when the catalog has them, live modifiers in
+one or two lines; the RNG meter is left out) and Acquisition History.
+
+Acquisition History is built by `core/AcquisitionGroups` from the history records:
+
+- Up to `historyGroupThreshold` records (Settings, default 10) are listed one by one, newest
+  first, with date/time, source and extra detail (chest tier, detection method).
+- Above it they are grouped: by source key (floor + mode, slayer + tier, area) for most items,
+  by play session (records under 3 h apart, labelled by day) for Diana and event items. Groups
+  expand on click and page 50 records at a time. Group counts always add up to the records.
+- Exact duplicate rows are dropped; rows without a source show as "Unknown"; a collection
+  count above the record count is shown as "+N with no time or place".
+
+History rows can be deleted from the History page (right-click twice); this also takes one off
+the item's count.
