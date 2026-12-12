@@ -144,6 +144,16 @@ object DropHistoryStore {
         }
     }
 
+    /** Deletes one row (matched exactly). @return true if a row was removed */
+    fun remove(row: HistoryEntry): Boolean {
+        val i = entries.indexOf(row)
+        if (i < 0) return false
+        entries.removeAt(i)
+        revision++
+        save()
+        return true
+    }
+
     private const val MAX_ROWS = 20_000
 
     fun recent(n: Int): List<HistoryEntry> = all().take(n)

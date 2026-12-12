@@ -32,6 +32,11 @@ class SettingsPage : RarePage {
         row = toggle(ctx, x, row, w, "Notification sounds", s.soundEnabled) {
             SettingsStore.update { soundEnabled = !soundEnabled }
         }
+        row = stepper(ctx, x, row, w, "Group an item's history above", "${s.historyGroupThreshold.coerceAtLeast(1)} records", THRESHOLDS) { dir ->
+            val cur = THRESHOLDS.indexOfFirst { it >= s.historyGroupThreshold }.let { if (it < 0) THRESHOLDS.lastIndex else it }
+            val next = THRESHOLDS[(cur + dir + THRESHOLDS.size) % THRESHOLDS.size]
+            SettingsStore.update { historyGroupThreshold = next }
+        }
 
         row += 10
         Draw.text(g, font, "Data", x, row, RareTheme.textMuted)
@@ -116,6 +121,34 @@ class SettingsPage : RarePage {
     private fun button(ctx: PageContext, r: Rect, label: String, accent: Int) =
         com.blazepack.alldrops.gui.DropGrid.button(ctx, r, label, accent, key = "settings:${r.y}")
 
+    /** A row whose value cycles: left-click for the next value, right-click for the previous one. */
+    private fun stepper(ctx: PageContext, x: Int, y: Int, w: Int, label: String, value: String, values: List<Int>, onStep: (Int) -> Unit): Int {
+        val g = ctx.g
+        val font = ctx.font
+        val r = Rect(x, y, w, 18)
+        val h = Motion.hover("stepper:$label", ctx.hovered(r))
+        val press = Motion.pressAmount(r)
+        val fill = Draw.lerpColor(Draw.lerpColor(RareTheme.bgPanel, RareTheme.bgHover, h), RareTheme.withAlpha(0x000000, 255), press * 0.25f)
+        Draw.panel(g, x, y, w, 18, fill, Draw.lerpColor(RareTheme.border, RareTheme.purpleDim, h))
+        val shown = "◀ $value ▶"
+        val vw = font.width(shown)
+        Draw.textFit(g, font, label, x + 8 + Math.round(h * 2f), y + 5, w - vw - 20, RareTheme.text)
+        Draw.text(g, font, shown, x + w - vw - 8, y + 5, Draw.lerpColor(RareTheme.textMuted, RareTheme.cyan, h))
+        if (ctx.hovered(r)) ctx.tooltip = listOf(
+            "Up to this many records are listed one by one;" to RareTheme.text,
+            "above it they are grouped by source or session." to RareTheme.text,
+            "Left-click: more · right-click: fewer" to RareTheme.textMuted,
+        )
+        ctx.hits.add(r) { b ->
+            when (b) {
+                0 -> { onStep(1); true }
+                1 -> { onStep(-1); true }
+                else -> false
+            }
+        }
+        return y + 22
+    }
+
     private fun toggle(ctx: PageContext, x: Int, y: Int, w: Int, label: String, on: Boolean, onToggle: () -> Unit): Int {
         val g = ctx.g
         val font = ctx.font
@@ -138,5 +171,9 @@ class SettingsPage : RarePage {
             true
         }
         return y + 22
+    }
+
+    companion object {
+        private val THRESHOLDS = listOf(5, 10, 20, 50, 100)
     }
 }

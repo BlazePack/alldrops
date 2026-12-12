@@ -12,6 +12,7 @@ import com.blazepack.alldrops.gui.theme.Motion
 import com.blazepack.alldrops.gui.theme.RareTheme
 import com.blazepack.alldrops.progress.DropHistoryStore
 import com.blazepack.alldrops.progress.HistoryEntry
+import com.blazepack.alldrops.progress.ProgressStore
 import java.time.Instant
 import java.time.ZoneId
 import java.time.format.DateTimeFormatter
@@ -19,6 +20,8 @@ import java.time.format.DateTimeFormatter
 class HistoryPage : RarePage {
     private var rarityFilter: Rarity? = null
     private val rowH = 18
+    private var pendingDelete: HistoryEntry? = null
+    private var pendingDeleteAt = 0L
     private val scroll = ScrollState(step = rowH)
     private var listArea = Rect(0, 0, 0, 0)
     private val dateFmt = DateTimeFormatter.ofPattern("MMM d yyyy").withZone(ZoneId.systemDefault())
@@ -100,8 +103,29 @@ class HistoryPage : RarePage {
             val sourceText = if (e.sourceKey.isEmpty()) "Unknown (older entry)" else e.source
             if (showSource) Draw.textFit(g, font, sourceText, sourceX, ry + 5, sourceW - 4, if (e.sourceKey.isEmpty()) RareTheme.textDim else RareTheme.textMuted)
             Draw.text(g, font, formatDate(e.at), dateX, ry + 5, RareTheme.textDim)
-            if (hovered) DropCatalog.get(e.id)?.let { ctx.tooltip = DropGrid.tooltipFor(it) }
-            DropCatalog.get(e.id)?.let { entry -> ctx.hits.add(row, listArea) { b -> if (b == 0) { ctx.openDetail(entry, row); true } else false } }
+            val armed = pendingDelete == e && System.currentTimeMillis() - pendingDeleteAt < 3_000
+            if (armed) {
+                Draw.panel(g, x, ry, w, rowH - 1, RareTheme.withAlpha(0xFF6B7A, 40), RareTheme.red)
+                Draw.textFit(g, font, "Right-click again to delete this record (also takes 1 off its count)", x + 22, ry + 5, w - 30, RareTheme.red)
+            }
+            if (hovered) ctx.tooltip = (DropCatalog.get(e.id)?.let { DropGrid.tooltipFor(it) } ?: emptyList()) +
+                listOf("Right-click twice to delete this record" to RareTheme.textDim)
+            ctx.hits.add(row, listArea) { b ->
+                when (b) {
+                    0 -> DropCatalog.get(e.id)?.let { entry -> ctx.openDetail(entry, row); true } ?: false
+                    1 -> {
+                        if (armed) {
+                            if (DropHistoryStore.remove(e)) ProgressStore.removeOne(e.id)
+                            pendingDelete = null
+                        } else {
+                            pendingDelete = e
+                            pendingDeleteAt = System.currentTimeMillis()
+                        }
+                        true
+                    }
+                    else -> false
+                }
+            }
         }
         g.disableScissor()
         DropGrid.scrollbar(ctx, listArea, scroll)

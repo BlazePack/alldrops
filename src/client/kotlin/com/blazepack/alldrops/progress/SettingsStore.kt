@@ -17,6 +17,8 @@ data class ModSettings(
     /** Persisted drop-grid sort (stored as enum names so old/new files stay readable). */
     var sortKey: String? = SortKey.NAME.name,
     var sortDirection: String? = null,
+    /** Acquisition History lists records one by one up to this many, then groups them. */
+    var historyGroupThreshold: Int = com.blazepack.alldrops.core.AcquisitionGroups.DEFAULT_THRESHOLD,
 ) {
     val sortSpec: SortSpec
         get() {
