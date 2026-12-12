@@ -66,13 +66,17 @@ object DropRates {
         return list
     }
 
-    /** Badge text for a card when the item has a better chance right now, else null. */
-    fun badge(e: DropEntry): String? {
+    /** A card badge: "×3" (documented multiplier), "▲" (boost without one), "LIVE" (event-only item, window open). */
+    enum class BadgeKind { MULTIPLIER, BOOST, LIVE }
+    data class Badge(val text: String, val kind: BadgeKind)
+
+    fun badge(e: DropEntry): Badge? {
         val active = applied(e).filter { it.status == ModifierStatus.ACTIVE }
         val best = active.mapNotNull { it.multiplier }.maxOrNull()
         return when {
-            best != null && best > 1.0 -> "×" + if (best % 1.0 == 0.0) best.toInt().toString() else "%.1f".format(best)
-            active.any { !it.gates && it.partialSources == null && it.def.kind != "permanent" } -> "▲"
+            best != null && best > 1.0 -> Badge("×" + if (best % 1.0 == 0.0) best.toInt().toString() else "%.1f".format(best), BadgeKind.MULTIPLIER)
+            active.any { !it.gates && it.partialSources == null && it.def.kind != "permanent" } -> Badge("▲", BadgeKind.BOOST)
+            active.any { it.gates } -> Badge("LIVE", BadgeKind.LIVE)
             else -> null
         }
     }

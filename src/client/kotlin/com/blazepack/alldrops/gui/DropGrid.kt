@@ -246,13 +246,14 @@ object DropGrid {
         }
         // Rarity strip along the bottom edge.
         g.fill(r.x + 3, y + r.h - 2, r.right - 3, y + r.h - 1, RareTheme.withAlpha(rarityColor and 0xFFFFFF, if (obtained) 220 else 110))
-        // Boost badge (top-right) while a live modifier improves this item's chance: "×3" or "▲".
+        // Badge (top-right) while a live modifier helps: "×3" / "▲" boost (gold), "LIVE" event window open (green).
         DropRates.badge(entry)?.let { badge ->
-            val bw = font.width(badge) + 6
+            val hex = if (badge.kind == DropRates.BadgeKind.LIVE) 0x5CFF9A else 0xFFD36B
+            val bw = font.width(badge.text) + 6
             val bx = r.right - bw - 3
-            Draw.rfill(g, bx, y + 3, bw, 11, RareTheme.withAlpha(0xFFD36B, 60))
-            Draw.routline(g, bx, y + 3, bw, 11, RareTheme.withAlpha(0xFFD36B, 160))
-            Draw.text(g, font, badge, bx + 3, y + 5, RareTheme.gold)
+            Draw.rfill(g, bx, y + 3, bw, 11, RareTheme.withAlpha(hex, 60))
+            Draw.routline(g, bx, y + 3, bw, 11, RareTheme.withAlpha(hex, 160))
+            Draw.text(g, font, badge.text, bx + 3, y + 5, RareTheme.rgb(hex))
         }
     }
 
@@ -266,7 +267,9 @@ object DropGrid {
         lines += (if (price > 0) "Price: ${PriceStore.format(price)}" else "Price: unknown") to RareTheme.gold
         DropOdds.get(entry.safeId)?.let { lines += "Base odds: ${it.label} per ${it.per}" to RareTheme.cyan }
         DropRates.applied(entry).filter { it.status == ModifierStatus.ACTIVE }.forEach { m ->
-            lines += ("▲ ${m.def.title}" + (m.multiplier?.let { " (${if (it % 1.0 == 0.0) it.toInt() else it}x)" } ?: "")) to RareTheme.gold
+            val text = if (m.gates) "● Obtainable now: ${m.def.title}" else "▲ ${m.def.title}" + (m.multiplier?.let { " (${if (it % 1.0 == 0.0) it.toInt() else it}x)" } ?: "") +
+                (if (m.partialSources != null) " (some sources)" else "")
+            lines += text to if (m.gates) RareTheme.green else RareTheme.gold
         }
         val progress = ProgressStore.get(entry.safeId)
         lines += if (progress != null) "Obtained ${progress.count}x" to RareTheme.green else "Not obtained yet" to RareTheme.orange

@@ -11,6 +11,7 @@ Phase 1–2 foundation:
 - Catalog (451 entries, generated from NEU-REPO) → [`data/drops/`](data/drops/), see [`docs/DATA_AND_PRICES.md`](docs/DATA_AND_PRICES.md)
 - Fabric client with chat detectors and the RareTrack collection GUI
 - Sorting and filtering → [`docs/SORTING.md`](docs/SORTING.md)
+- Search, drop rates and acquisition history → [`docs/SEARCH_RATES_HISTORY.md`](docs/SEARCH_RATES_HISTORY.md)
 
 ## Tabs
 
@@ -34,6 +35,7 @@ Also: every push runs GitHub Actions → **Build jar**, which publishes a rollin
 
 - `/alldrops` or `/raretrack` — open the collection book
 - Click a card to open its details (lore, sources, chance, live price); click outside or `Esc` to close. Right-click a card to mark it obtained by hand
+- `/` or `Ctrl+F` searches every item; click a result to open it
 - Keys: `Tab` / `Shift+Tab` sections · arrows, `PgUp`/`PgDn`, `Home`/`End` scroll · `S` / `Shift+S` sort · `R` reverse · `M` missing only · `Esc` back
 
 ### Tests
