@@ -12,6 +12,7 @@ import com.blazepack.alldrops.gui.layout.HitMap
 import com.blazepack.alldrops.gui.layout.Rect
 import com.blazepack.alldrops.gui.layout.ScrollState
 import com.blazepack.alldrops.gui.theme.Draw
+import com.blazepack.alldrops.gui.theme.Motion
 import com.blazepack.alldrops.gui.theme.RareTheme
 import com.blazepack.alldrops.progress.DropHistoryStore
 import com.blazepack.alldrops.progress.PriceSource
@@ -95,8 +96,8 @@ class DetailView {
 
         // Overlay + click-outside-to-close (registered first so the panel sits above it).
         g.fill(0, 0, screenW, screenH, RareTheme.withAlpha(0x05060B, (150 * t).toInt()))
-        hits.add(Rect(0, 0, screenW, screenH)) { _ -> close(); true }
-        hits.add(r) { _ -> true }
+        hits.add(Rect(0, 0, screenW, screenH), ripple = false) { _ -> close(); true }
+        hits.add(r, ripple = false) { _ -> true }
 
         val rarityColor = RareTheme.rarityColor(e.safeRarity)
         Draw.shadow(g, r.x, r.y, r.w, r.h, 110)
@@ -115,6 +116,14 @@ class DetailView {
 
         if (raw < 0.98f || closing) return // content appears once the panel has settled
         renderContent(g, font, e, target, mouseX, mouseY, hits)
+        // Then the content fades in over ~180 ms (the icon stays put, it has already arrived).
+        val fade = ((elapsedMs() - OPEN_MS) / 180f).coerceIn(0f, 1f)
+        if (fade < 1f) {
+            val a = ((1f - Draw.easeOutCubic(fade)) * 255).toInt()
+            val cover = RareTheme.withAlpha(RareTheme.bgPanel and 0xFFFFFF, a)
+            g.fill(target.x + 74, target.y + 2, target.right - 2, target.y + 74, cover)
+            g.fill(target.x + 2, target.y + 74, target.right - 2, target.bottom - 2, cover)
+        }
     }
 
     private fun renderContent(g: GuiGraphicsExtractor, font: Font, e: DropEntry, r: Rect, mx: Int, my: Int, hits: HitMap) {
@@ -126,9 +135,9 @@ class DetailView {
 
         // Close button
         val closeBtn = Rect(r.right - 22, r.y + 8, 14, 14)
-        val closeHover = closeBtn.contains(mx.toDouble(), my.toDouble())
-        if (closeHover) Draw.rfill(g, closeBtn.x - 1, closeBtn.y - 1, closeBtn.w + 2, closeBtn.h + 2, RareTheme.withAlpha(0xFF6B7A, 50))
-        Draw.text(g, font, "✕", closeBtn.x + 4, closeBtn.y + 3, if (closeHover) RareTheme.red else RareTheme.textMuted)
+        val closeH = Motion.hover("detail:close", closeBtn.contains(mx.toDouble(), my.toDouble()))
+        if (closeH > 0f) Draw.rfill(g, closeBtn.x - 1, closeBtn.y - 1, closeBtn.w + 2, closeBtn.h + 2, RareTheme.withAlpha(0xFF6B7A, (50 * closeH).toInt()))
+        Draw.text(g, font, "✕", closeBtn.x + 4, closeBtn.y + 3, Draw.lerpColor(RareTheme.textMuted, RareTheme.red, closeH))
         hits.add(closeBtn) { _ -> close(); true }
 
         // Header
@@ -181,9 +190,10 @@ class DetailView {
         val obtained = ProgressStore.isObtained(e.safeId)
         val label = if (obtained) "Remove from collection" else "Mark as obtained"
         val btn = Rect(r.x + 12, r.bottom - 22, font.width(label) + 16, 16)
-        val hov = btn.contains(mx.toDouble(), my.toDouble())
-        Draw.panel(g, btn.x, btn.y, btn.w, btn.h, if (hov) RareTheme.bgHover else RareTheme.bgRaised, if (obtained) RareTheme.orange else RareTheme.green)
-        Draw.centered(g, font, label, btn.centerX, btn.y + 4, RareTheme.text)
+        com.blazepack.alldrops.gui.DropGrid.button(
+            com.blazepack.alldrops.gui.pages.PageContext(g, font, btn, mx, my, hits), btn, label,
+            if (obtained) RareTheme.orange else RareTheme.green, key = "detail:toggle",
+        )
         hits.add(btn) { b -> if (b == 0) { ProgressStore.toggleManual(e.safeId); true } else false }
         Draw.textFit(g, font, "Esc or click outside to close", btn.right + 10, btn.y + 4, r.right - btn.right - 22, RareTheme.textDim)
     }

@@ -8,6 +8,7 @@ import com.blazepack.alldrops.gui.layout.Flow
 import com.blazepack.alldrops.gui.layout.Rect
 import com.blazepack.alldrops.gui.layout.ScrollState
 import com.blazepack.alldrops.gui.theme.Draw
+import com.blazepack.alldrops.gui.theme.Motion
 import com.blazepack.alldrops.gui.theme.RareTheme
 import com.blazepack.alldrops.progress.DropHistoryStore
 import com.blazepack.alldrops.progress.HistoryEntry
@@ -85,14 +86,15 @@ class HistoryPage : RarePage {
             val ry = listArea.y + i * rowH - scroll.offset
             val row = Rect(x, ry, w, rowH - 1)
             val hovered = ctx.hovered(row, listArea)
-            val bg = when {
-                hovered -> RareTheme.bgHover
-                i % 2 == 0 -> RareTheme.bgPanel
-                else -> RareTheme.bgRaised
-            }
-            Draw.panel(g, x, ry, w, rowH - 1, bg, RareTheme.border)
-            ItemIcons.draw(g, e.id, e.category, x + 3, ry + 1, 14)
-            Draw.textFit(g, font, e.name, x + 22, ry + 5, itemW - 4, RareTheme.text)
+            val hv = Motion.hover("history:${e.at}:${e.id}", hovered)
+            val base = if (i % 2 == 0) RareTheme.bgPanel else RareTheme.bgRaised
+            val rarityColor = RareTheme.rarityColor(e.rarity)
+            Draw.panel(g, x, ry, w, rowH - 1, Draw.lerpColor(base, RareTheme.bgHover, hv), Draw.lerpColor(RareTheme.border, rarityColor, hv * 0.7f))
+            // Rarity bar grows in from the left edge, and the row's content nudges right, on hover.
+            if (hv > 0f) g.fill(x + 1, ry + 2, x + 1 + Math.round(hv * 2f), ry + rowH - 3, rarityColor)
+            val nudge = Math.round(hv * 2f)
+            ItemIcons.draw(g, e.id, e.category, x + 3 + nudge, ry + 1, 14)
+            Draw.textFit(g, font, e.name, x + 22 + nudge, ry + 5, itemW - 4, RareTheme.text)
             Draw.textFit(g, font, Rarity.parse(e.rarity).label, rarityX, ry + 5, rarityW - 4, RareTheme.rarityColor(e.rarity))
             // Rows from before source tracking stored a guess from the catalog; don't present it as fact.
             val sourceText = if (e.sourceKey.isEmpty()) "Unknown (older entry)" else e.source

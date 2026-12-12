@@ -3,6 +3,7 @@ package com.blazepack.alldrops.gui.pages
 import com.blazepack.alldrops.catalog.DropCatalog
 import com.blazepack.alldrops.gui.layout.Rect
 import com.blazepack.alldrops.gui.theme.Draw
+import com.blazepack.alldrops.gui.theme.Motion
 import com.blazepack.alldrops.gui.theme.RareTheme
 import com.blazepack.alldrops.progress.DropHistoryStore
 import com.blazepack.alldrops.progress.PriceStatus
@@ -112,22 +113,25 @@ class SettingsPage : RarePage {
         )
     }
 
-    private fun button(ctx: PageContext, r: Rect, label: String, accent: Int) {
-        val hovered = ctx.hovered(r)
-        Draw.panel(ctx.g, r.x, r.y, r.w, r.h, if (hovered) RareTheme.bgHover else RareTheme.bgPanel, accent)
-        Draw.centeredFit(ctx.g, ctx.font, label, r.centerX, r.y + 5, r.w - 8, RareTheme.text)
-    }
+    private fun button(ctx: PageContext, r: Rect, label: String, accent: Int) =
+        com.blazepack.alldrops.gui.DropGrid.button(ctx, r, label, accent, key = "settings:${r.y}")
 
     private fun toggle(ctx: PageContext, x: Int, y: Int, w: Int, label: String, on: Boolean, onToggle: () -> Unit): Int {
         val g = ctx.g
         val font = ctx.font
         val r = Rect(x, y, w, 18)
-        val hovered = ctx.hovered(r)
-        Draw.panel(g, x, y, w, 18, if (hovered) RareTheme.bgHover else RareTheme.bgPanel, RareTheme.border)
-        Draw.textFit(g, font, label, x + 8, y + 5, w - 52, RareTheme.text)
+        val h = Motion.hover("toggle:$label", ctx.hovered(r))
+        val press = Motion.pressAmount(r)
+        val fill = Draw.lerpColor(Draw.lerpColor(RareTheme.bgPanel, RareTheme.bgHover, h), RareTheme.withAlpha(0x000000, 255), press * 0.25f)
+        Draw.panel(g, x, y, w, 18, fill, Draw.lerpColor(RareTheme.border, RareTheme.purpleDim, h))
+        Draw.textFit(g, font, label, x + 8 + Math.round(h * 2f), y + 5, w - 54, RareTheme.text)
+        // Switch: the knob slides and the track colour fades between off and on.
         val bx = x + w - 36
-        Draw.panel(g, bx, y + 3, 28, 12, if (on) RareTheme.withAlpha(0x5CFF9A, 80) else RareTheme.bgRaised, if (on) RareTheme.green else RareTheme.border)
-        Draw.centered(g, font, if (on) "ON" else "OFF", bx + 14, y + 5, if (on) RareTheme.green else RareTheme.textDim)
+        val onAmount = Motion.hover("toggle-on:$label", on, 150f)
+        val track = Draw.lerpColor(RareTheme.bgRaised, RareTheme.withAlpha(0x5CFF9A, 80), onAmount)
+        Draw.panel(g, bx, y + 3, 28, 12, track, Draw.lerpColor(RareTheme.border, RareTheme.green, onAmount))
+        val knobX = bx + 2 + Math.round(onAmount * 14f)
+        Draw.rfill(g, knobX, y + 5, 12, 8, Draw.lerpColor(RareTheme.textDim, RareTheme.green, onAmount))
         ctx.hits.add(r) { b ->
             if (b != 0) return@add false
             onToggle()
