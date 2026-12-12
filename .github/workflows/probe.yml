@@ -1,0 +1,27 @@
+name: Probe MC API (temporary)
+on:
+  push:
+    branches: [claude/project-thread-fhpw8k]
+    paths: [.github/workflows/probe.yml]
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: "25" }
+      - run: ./gradlew compileClientKotlin --no-daemon -q || true
+      - name: javap
+        run: |
+          CP=$(find $HOME/.gradle .gradle -name "*.jar" 2>/dev/null | grep -i -E "minecraft-(client|common|merged|clientOnly)" | grep -v sources | tr '\n' ':')
+          for c in net.minecraft.client.gui.screens.inventory.AbstractContainerScreen net.minecraft.client.gui.screens.inventory.ContainerScreen \
+                   net.minecraft.world.inventory.ChestMenu net.minecraft.world.inventory.AbstractContainerMenu net.minecraft.world.inventory.Slot \
+                   net.minecraft.world.entity.player.Inventory net.minecraft.client.player.LocalPlayer net.minecraft.world.entity.player.Player \
+                   net.minecraft.client.resources.sounds.SimpleSoundInstance net.minecraft.client.sounds.SoundManager \
+                   net.minecraft.client.gui.components.toasts.SystemToast net.minecraft.client.gui.components.toasts.ToastManager \
+                   net.minecraft.client.gui.components.ChatComponent net.minecraft.client.gui.Gui net.minecraft.client.Minecraft; do
+            echo "=== $c"; javap -cp "$CP" -p "$c" 2>&1 | grep -v "^Compiled" | grep -i -E "class |hovered|slot|leftPos|topPos|imageWidth|imageHeight|getRowCount|getItem|getContainerSize|getInventory|displayClientMessage|sendSystemMessage|forUI|play\(|add\(|addMessage|getChat|getToastManager|getSoundManager| gui;|SystemToastId|multiline|PERIODIC|NARRATOR|getHoverName|getCount|public static .*SoundEvent" | head -60
+          done
+          echo "=== SoundEvents"; javap -cp "$CP" -public net.minecraft.sounds.SoundEvents | grep -E "PLAYER_LEVELUP|EXPERIENCE_ORB|NOTE_BLOCK_PLING|UI_TOAST" | head
+          echo "=== ItemStack"; javap -cp "$CP" -public net.minecraft.world.item.ItemStack | grep -E "getHoverName|getCount|get\(|isEmpty|getCustomName|getItemName"
+          echo "=== SystemToast\$SystemToastId"; javap -cp "$CP" -public 'net.minecraft.client.gui.components.toasts.SystemToast$SystemToastId' | head -20
