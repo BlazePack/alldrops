@@ -108,22 +108,35 @@ class ScrollState(private val step: Int = 18) {
  * layout a second time in each click handler).
  */
 class HitMap {
-    private class Region(val rect: Rect, val handler: (button: Int) -> Boolean)
+    private class Region(val rect: Rect, val ripple: Boolean, val handler: (button: Int) -> Boolean)
 
     private val regions = ArrayList<Region>()
 
     fun clear() = regions.clear()
 
-    /** Registers [rect] clipped to [clip]; invisible (fully clipped) targets are skipped. */
-    fun add(rect: Rect, clip: Rect? = null, handler: (button: Int) -> Boolean) {
+    /**
+     * Registers [rect] clipped to [clip]; invisible (fully clipped) targets are skipped.
+     * A handled click starts a press ripple unless [ripple] is false (backdrops, panels).
+     */
+    fun add(rect: Rect, clip: Rect? = null, ripple: Boolean = true, handler: (button: Int) -> Boolean) {
         val visible = if (clip == null) rect else rect.intersect(clip) ?: return
-        regions += Region(visible, handler)
+        regions += Region(visible, ripple, handler)
+    }
+
+    val size: Int get() = regions.size
+
+    /** Drops targets added after [size] was [mark] (content drawn only as a transition backdrop). */
+    fun truncate(mark: Int) {
+        while (regions.size > mark) regions.removeAt(regions.lastIndex)
     }
 
     fun click(mx: Double, my: Double, button: Int): Boolean {
         for (i in regions.indices.reversed()) {
             val r = regions[i]
-            if (r.rect.contains(mx, my) && r.handler(button)) return true
+            if (r.rect.contains(mx, my) && r.handler(button)) {
+                if (r.ripple) com.blazepack.alldrops.gui.theme.Motion.press(r.rect, mx.toInt(), my.toInt())
+                return true
+            }
         }
         return false
     }

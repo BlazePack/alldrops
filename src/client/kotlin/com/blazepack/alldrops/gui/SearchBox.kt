@@ -6,6 +6,7 @@ import com.blazepack.alldrops.core.ItemSearch
 import com.blazepack.alldrops.gui.layout.HitMap
 import com.blazepack.alldrops.gui.layout.Rect
 import com.blazepack.alldrops.gui.theme.Draw
+import com.blazepack.alldrops.gui.theme.Motion
 import com.blazepack.alldrops.gui.theme.RareTheme
 import com.blazepack.alldrops.progress.ProgressStore
 import net.minecraft.client.gui.Font
@@ -59,11 +60,10 @@ class SearchBox(private val onOpen: (DropEntry, Rect) -> Unit) {
     fun renderBox(g: GuiGraphicsExtractor, font: Font, box: Rect, mx: Int, my: Int, hits: HitMap) {
         lastBox = box
         val hover = box.contains(mx.toDouble(), my.toDouble())
-        val border = when {
-            focused -> RareTheme.purple
-            hover -> RareTheme.withAlpha(0xA875FF, 140)
-            else -> RareTheme.border
-        }
+        val hv = Motion.hover("search:box", hover || focused)
+        val focusAmount = Motion.hover("search:focus", focused, 140f)
+        val border = Draw.lerpColor(Draw.lerpColor(RareTheme.border, RareTheme.withAlpha(0xA875FF, 140), hv), RareTheme.purple, focusAmount)
+        if (focusAmount > 0f) Draw.rfill(g, box.x - 2, box.y - 2, box.w + 4, box.h + 4, RareTheme.withAlpha(0xA875FF, (30 * focusAmount).toInt()))
         Draw.rfill(g, box.x, box.y, box.w, box.h, RareTheme.withAlpha(0x0B0C12, 230))
         Draw.routline(g, box.x, box.y, box.w, box.h, border)
         Draw.text(g, font, "⌕", box.x + 5, box.y + 4, if (focused) RareTheme.purple else RareTheme.textDim)
@@ -86,7 +86,7 @@ class SearchBox(private val onOpen: (DropEntry, Rect) -> Unit) {
             Draw.text(g, font, "✕", clear.x + 2, box.y + 4, if (ch) RareTheme.red else RareTheme.textMuted)
             hits.add(clear) { b -> if (b == 0) { clear(); focus(); true } else false }
         }
-        hits.add(box) { b -> if (b == 0) { focus(); true } else false }
+        hits.add(box, ripple = false) { b -> if (b == 0) { focus(); true } else false }
         if (focused && query.isEmpty()) {
             lastPanel = null
         }
@@ -111,7 +111,7 @@ class SearchBox(private val onOpen: (DropEntry, Rect) -> Unit) {
 
         Draw.shadow(g, panel.x, panel.y, panel.w, panel.h, 110)
         Draw.panel(g, panel.x, panel.y, panel.w, panel.h, RareTheme.bgPanel, RareTheme.withAlpha(0xA875FF, 150))
-        hits.add(panel) { _ -> true } // swallow clicks on the panel background
+        hits.add(panel, ripple = false) { _ -> true } // swallow clicks on the panel background
         g.enableScissor(panel.x + 1, panel.y + 1, panel.right - 1, panel.bottom - 1)
         var y = panel.y + 3
         results.take(shownRows).forEachIndexed { i, e ->

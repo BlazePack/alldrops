@@ -14,6 +14,7 @@ import com.blazepack.alldrops.gui.pages.RarePage
 import com.blazepack.alldrops.gui.pages.SettingsPage
 import com.blazepack.alldrops.gui.pages.StatsPage
 import com.blazepack.alldrops.gui.theme.Draw
+import com.blazepack.alldrops.gui.theme.Motion
 import com.blazepack.alldrops.gui.theme.RareTheme
 import com.blazepack.alldrops.progress.ElectionStore
 import com.blazepack.alldrops.progress.PriceStore
@@ -49,6 +50,14 @@ class RareTrackScreen : Screen(Component.literal("RareTrack")) {
     private val detail = DetailView()
     private val search = SearchBox { e, r -> detail.open(e, r) }
     private var switchedAt = 0L
+    /** +1 when the new section is below the old one in the sidebar (content slides up), -1 above. */
+    private var switchDir = 1
+    /** Opening the book: the window rises and fades in. */
+    private val openedAt = System.nanoTime()
+    private var navSnapped = false
+    private var prevAccent = RareTheme.purple
+
+    private fun accentOf(nav: NavItem) = nav.categoryId?.let(RareTheme::categoryAccent) ?: RareTheme.purple
 
     private val overview = OverviewPage()
     private val history = HistoryPage()
@@ -70,6 +79,8 @@ class RareTrackScreen : Screen(Component.literal("RareTrack")) {
             page().back()
             return
         }
+        switchDir = if (navItems.indexOf(nav) >= navItems.indexOf(section)) 1 else -1
+        prevAccent = accentOf(section)
         section = nav
         switchedAt = System.nanoTime()
         if (nav.kind == NavItem.Kind.CATEGORY && nav.categoryId != null) browse.bind(nav.categoryId, nav.label)
@@ -88,10 +99,10 @@ class RareTrackScreen : Screen(Component.literal("RareTrack")) {
     )
 
     /** Margins and sidebar width shrink on small windows (high GUI scale) instead of overflowing. */
-    private fun layout(): ScreenLayout {
+    private fun layout(rise: Int = 0): ScreenLayout {
         val margin = if (width < 420) 4 else if (width < 640) 10 else 16
         val marginY = if (height < 260) 4 else 12
-        val window = Rect(margin, marginY, width - margin * 2, height - marginY * 2)
+        val window = Rect(margin, marginY + rise, width - margin * 2, height - marginY * 2)
         val header = Rect(window.x + 1, window.y + 1, window.w - 2, RareTheme.headerH)
         val close = Rect(window.right - 20, window.y + 6, 16, 16)
         val sideW = if (window.w < 380) 84 else RareTheme.sidebarW
@@ -116,10 +127,12 @@ class RareTrackScreen : Screen(Component.literal("RareTrack")) {
         extractBackground(graphics, mouseX, mouseY, delta)
         graphics.nextStratum()
         hits.clear()
+        Motion.frame()
         PriceStore.refreshAsync() // cheap no-op unless a price source has gone stale
         ElectionStore.refreshAsync() // mayor perks for drop-rate modifiers, same idea
 
-        val l = layout()
+        val openT = Draw.easeOutCubic(((System.nanoTime() - openedAt) / 1_000_000f) / 260f)
+        val l = layout(((1f - openT) * 14).toInt())
         if (l.content.w < 160 || l.content.h < 120) {
             Draw.centered(graphics, font, "RareTrack needs a bigger window", width / 2, height / 2 - 10, RareTheme.gold)
             Draw.centered(graphics, font, "Lower your GUI scale or enlarge the game", width / 2, height / 2 + 4, RareTheme.textMuted)
@@ -150,9 +163,12 @@ class RareTrackScreen : Screen(Component.literal("RareTrack")) {
             val sx = maxOf(titleRight, w.centerX - searchW / 2).coerceAtMost(searchRight - searchW)
             search.renderBox(graphics, font, Rect(sx, w.y + 6, searchW, 16), mx, my, hits)
         }
-        val closeHover = l.close.contains(mx.toDouble(), my.toDouble())
-        if (closeHover) Draw.rfill(graphics, l.close.x, l.close.y, l.close.w, l.close.h, RareTheme.withAlpha(0xFF6B7A, 50))
-        Draw.text(graphics, font, "✕", l.close.x + 5, l.close.y + 4, if (closeHover) RareTheme.red else RareTheme.textMuted)
+        val closeH = Motion.hover("close", l.close.contains(mx.toDouble(), my.toDouble()))
+        if (closeH > 0f) {
+            Draw.rfill(graphics, l.close.x - 1, l.close.y - 1, l.close.w + 2, l.close.h + 2, RareTheme.withAlpha(0xFF6B7A, (24 * closeH).toInt()))
+            Draw.rfill(graphics, l.close.x, l.close.y, l.close.w, l.close.h, RareTheme.withAlpha(0xFF6B7A, (50 * closeH).toInt()))
+        }
+        Draw.text(graphics, font, "✕", l.close.x + 5, l.close.y + 4, Draw.lerpColor(RareTheme.textMuted, RareTheme.red, closeH))
         hits.add(l.close) { b -> if (b == 0) { onClose(); true } else false }
 
         renderSidebar(graphics, l, mx, my)
@@ -161,15 +177,17 @@ class RareTrackScreen : Screen(Component.literal("RareTrack")) {
         val f = l.contentFrame
         Draw.panel(graphics, f.x, f.y, f.w, f.h, RareTheme.withAlpha(0x151622, 255), RareTheme.border)
 
-        // Page switch: content slides in 10px and fades from the panel colour.
-        val t = Draw.easeOutCubic(((System.nanoTime() - switchedAt) / 1_000_000f) / 180f)
-        val shift = ((1f - t) * 10).toInt()
-        val bounds = Rect(l.content.x + shift, l.content.y, l.content.w, l.content.h)
+        // Page switch: content slides in from the direction of the new section and fades from the panel colour.
+        val t = Draw.easeOutCubic(((System.nanoTime() - switchedAt) / 1_000_000f) / 220f)
+        val shift = ((1f - t) * 16).toInt() * switchDir
+        val bounds = Rect(l.content.x, l.content.y + shift, l.content.w, l.content.h)
         val ctx = PageContext(graphics, font, bounds, mx, my, hits) { e, r -> detail.open(e, r) }
         graphics.enableScissor(f.x + 1, f.y + 1, f.right - 1, f.bottom - 1)
         page().render(ctx)
         graphics.disableScissor()
         if (t < 1f) graphics.fill(f.x + 1, f.y + 1, f.right - 1, f.bottom - 1, RareTheme.withAlpha(0x151622, ((1f - t) * 255).toInt()))
+        Motion.drawPresses(graphics, 0)
+        if (openT < 1f) graphics.fill(w.x, w.y, w.right, w.bottom, RareTheme.withAlpha(0x0E0F17, ((1f - openT) * 255).toInt()))
 
         if (!detail.isOpen && search.dropdownOpen) {
             graphics.nextStratum()
@@ -178,6 +196,7 @@ class RareTrackScreen : Screen(Component.literal("RareTrack")) {
         if (detail.isOpen) {
             graphics.nextStratum()
             detail.render(graphics, font, width, height, mouseX, mouseY, hits)
+            Motion.drawPresses(graphics, 1)
         } else if (!search.overDropdown(mouseX, mouseY)) {
             ctx.tooltip?.let {
                 graphics.nextStratum()
@@ -195,19 +214,30 @@ class RareTrackScreen : Screen(Component.literal("RareTrack")) {
         val step = navH + 2
         navScroll.update(navItems.size * step, l.navList.h)
         graphics.enableScissor(l.navList.x, l.navList.y, l.navList.right, l.navList.bottom)
+        // The active highlight glides between entries instead of jumping.
+        val activeIndex = navItems.indexOf(section).coerceAtLeast(0)
+        val targetY = (l.navList.y + activeIndex * step - navScroll.offset).toFloat()
+        if (!navSnapped) {
+            Motion.snap("nav:indicator", targetY)
+            navSnapped = true
+        }
+        val indicatorY = Motion.smooth("nav:indicator", targetY, 45f).toInt()
+        val switchT = Draw.easeOutCubic(((System.nanoTime() - switchedAt) / 1_000_000f) / 220f)
+        val shownAccent = Draw.lerpColor(prevAccent, accentOf(section), switchT)
+        Draw.rfill(graphics, s.x + 5, indicatorY, s.w - 10, navH, RareTheme.withAlpha(shownAccent and 0xFFFFFF, 55))
+        Draw.rfill(graphics, s.x + 5, indicatorY + 3, 2, navH - 6, shownAccent)
         navItems.forEachIndexed { i, nav ->
             val r = Rect(s.x + 5, l.navList.y + i * step - navScroll.offset, s.w - 10, navH)
             val active = section == nav
             val hovered = r.contains(mouseX.toDouble(), mouseY.toDouble()) && l.navList.contains(mouseX.toDouble(), mouseY.toDouble())
-            val accent = nav.categoryId?.let(RareTheme::categoryAccent) ?: RareTheme.purple
-            when {
-                active -> {
-                    Draw.rfill(graphics, r.x, r.y, r.w, r.h, RareTheme.withAlpha(accent and 0xFFFFFF, 55))
-                    Draw.rfill(graphics, r.x, r.y + 3, 2, r.h - 6, accent)
-                }
-                hovered -> Draw.rfill(graphics, r.x, r.y, r.w, r.h, RareTheme.bgHover)
-            }
-            Draw.textFit(graphics, font, nav.label, r.x + 8, r.y + 4, r.w - 10, if (active) RareTheme.text else if (hovered) RareTheme.text else RareTheme.textMuted)
+            val h = Motion.hover("nav:${nav.label}", hovered && !active)
+            val a = Motion.hover("nav-active:${nav.label}", active, 180f)
+            val press = Motion.pressAmount(r.intersect(l.navList) ?: r)
+            if (h > 0f) Draw.rfill(graphics, r.x, r.y, r.w, r.h, RareTheme.withAlpha(RareTheme.bgHover and 0xFFFFFF, (255 * h).toInt()))
+            // Labels slide right as they become hovered or active.
+            val dx = Math.round(maxOf(h * 2f, a * 3f)) + Math.round(press)
+            val color = Draw.lerpColor(RareTheme.textMuted, RareTheme.text, maxOf(h, a))
+            Draw.textFit(graphics, font, nav.label, r.x + 8 + dx, r.y + 4, r.w - 10 - dx, color)
             hits.add(r, l.navList) { b -> if (b == 0) { select(nav); true } else false }
         }
         graphics.disableScissor()
@@ -223,6 +253,7 @@ class RareTrackScreen : Screen(Component.literal("RareTrack")) {
     }
 
     override fun mouseClicked(event: MouseButtonEvent, doubleClick: Boolean): Boolean {
+        Motion.pressLayer = if (detail.isOpen) 1 else 0
         // Clicking anywhere outside the search bar / results leaves the search box.
         if (search.focused && !detail.isOpen && !search.contains(event.x(), event.y())) search.blur()
         if (hits.click(event.x(), event.y(), event.button())) return true

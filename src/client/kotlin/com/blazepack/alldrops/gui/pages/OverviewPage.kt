@@ -8,6 +8,7 @@ import com.blazepack.alldrops.gui.layout.Flow
 import com.blazepack.alldrops.gui.layout.Rect
 import com.blazepack.alldrops.gui.layout.ScrollState
 import com.blazepack.alldrops.gui.theme.Draw
+import com.blazepack.alldrops.gui.theme.Motion
 import com.blazepack.alldrops.gui.theme.RareTheme
 import com.blazepack.alldrops.progress.DropHistoryStore
 import com.blazepack.alldrops.progress.PriceStore
@@ -21,6 +22,7 @@ class OverviewPage : RarePage {
         if (cat == null) DropCatalog.all().toList() else DropCatalog.entriesIn(cat)
     }
     private var gridArea = Rect(0, 0, 0, 0)
+    private var appearAt = System.currentTimeMillis()
 
     companion object {
         private const val TOP_H = 86
@@ -28,6 +30,7 @@ class OverviewPage : RarePage {
     }
 
     fun reset() {
+        appearAt = System.currentTimeMillis()
         filterCategory = null
         scroll.reset()
     }
@@ -92,6 +95,7 @@ class OverviewPage : RarePage {
             val r = chipRects[i]
             DropGrid.chip(ctx, r, label, filterCategory == id, id?.let(RareTheme::categoryAccent) ?: RareTheme.purple)
             ctx.hits.add(r) { _ ->
+                if (filterCategory != id) appearAt = System.currentTimeMillis()
                 filterCategory = id
                 scroll.reset()
                 true
@@ -104,7 +108,7 @@ class OverviewPage : RarePage {
         val gridTop = toolbarY + toolbarH + 6
         val gridBottom = y + h - if (showRecent) RECENT_H + 4 else 0
         gridArea = Rect(x, gridTop, w, (gridBottom - gridTop).coerceAtLeast(0))
-        DropGrid.grid(ctx, gridArea, model.items(filterCategory), scroll)
+        DropGrid.grid(ctx, gridArea, model.items(filterCategory), scroll, appearAt)
 
         if (showRecent) renderRecent(ctx, Rect(x, y + h - RECENT_H, w, RECENT_H))
     }
@@ -128,8 +132,11 @@ class OverviewPage : RarePage {
         }
         recent.forEachIndexed { i, hist ->
             val tx = r.x + 6 + i * (tileW + 6)
-            val ty = r.y + 14
-            Draw.panel(g, tx, ty, tileW, 28, RareTheme.bgRaised, RareTheme.categoryAccent(hist.category))
+            val tileH = Motion.hover("recent:$i:${hist.id}", ctx.hovered(Rect(tx, r.y + 14, tileW, 28)))
+            val ty = r.y + 14 - Math.round(tileH * 2f)
+            val accent = RareTheme.categoryAccent(hist.category)
+            if (tileH > 0f) Draw.rfill(g, tx - 2, ty - 2, tileW + 4, 32, RareTheme.withAlpha(accent and 0xFFFFFF, (30 * tileH).toInt()))
+            Draw.panel(g, tx, ty, tileW, 28, Draw.lerpColor(RareTheme.bgRaised, RareTheme.bgHover, tileH), accent)
             ItemIcons.draw(g, hist.id, hist.category, tx + 4, ty + 6, 14)
             Draw.textFit(g, font, hist.name, tx + 22, ty + 4, tileW - 26, RareTheme.text)
             val live = PriceStore.get(hist.id)
@@ -139,10 +146,11 @@ class OverviewPage : RarePage {
                 tx + 22, ty + 15, tileW - 26,
                 if (live > 0) RareTheme.gold else RareTheme.rarityColor(hist.rarity),
             )
-            val tile = Rect(tx, ty, tileW, 28)
+            val tile = Rect(tx, r.y + 14, tileW, 28)
             if (ctx.hovered(tile)) {
                 DropCatalog.get(hist.id)?.let { ctx.tooltip = DropGrid.tooltipFor(it) }
             }
+            DropCatalog.get(hist.id)?.let { entry -> ctx.hits.add(tile) { b -> if (b == 0) { ctx.openDetail(entry, tile); true } else false } }
         }
     }
 

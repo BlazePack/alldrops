@@ -15,6 +15,7 @@ import com.blazepack.alldrops.gui.layout.ScrollState
 import com.blazepack.alldrops.gui.pages.PageContext
 import com.blazepack.alldrops.gui.pages.PageKey
 import com.blazepack.alldrops.gui.theme.Draw
+import com.blazepack.alldrops.gui.theme.Motion
 import com.blazepack.alldrops.gui.theme.RareTheme
 import com.blazepack.alldrops.progress.PriceStore
 import com.blazepack.alldrops.progress.ProgressStore
@@ -137,18 +138,36 @@ object DropGrid {
     }
 
     fun chip(ctx: PageContext, r: Rect, label: String, active: Boolean, accent: Int = RareTheme.purple) {
-        val hovered = ctx.hovered(r)
-        val fill = when {
-            active -> RareTheme.withAlpha(accent and 0xFFFFFF, 60)
-            hovered -> RareTheme.bgHover
-            else -> RareTheme.bgRaised
-        }
-        Draw.panel(ctx.g, r.x, r.y, r.w, r.h, fill, if (active || hovered) accent else RareTheme.border)
-        Draw.textFit(ctx.g, ctx.font, label, r.x + 5, r.y + 3, r.w - 8, if (active) RareTheme.text else RareTheme.textMuted)
+        val h = Motion.hover("chip:${r.x}:${r.y}:$label", ctx.hovered(r))
+        val a = Motion.hover("chip-active:$label:${accent}", active, 160f)
+        val press = Motion.pressAmount(r)
+        val idle = Draw.lerpColor(RareTheme.bgRaised, RareTheme.bgHover, h)
+        val fill = Draw.lerpColor(idle, RareTheme.withAlpha(accent and 0xFFFFFF, 60), a)
+        val border = Draw.lerpColor(RareTheme.border, accent, maxOf(h, a))
+        if (h > 0f) Draw.rfill(ctx.g, r.x - 1, r.y - 1, r.w + 2, r.h + 2, RareTheme.withAlpha(accent and 0xFFFFFF, (28 * h).toInt()))
+        Draw.panel(ctx.g, r.x, r.y, r.w, r.h, Draw.lerpColor(fill, RareTheme.withAlpha(0x000000, 255), press * 0.25f), border)
+        // Accent underline grows out from the centre on hover.
+        val lineW = ((r.w - 6) * maxOf(h, a)).toInt()
+        if (lineW > 0) ctx.g.fill(r.centerX - lineW / 2, r.bottom - 2, r.centerX - lineW / 2 + lineW, r.bottom - 1, RareTheme.withAlpha(accent and 0xFFFFFF, 200))
+        Draw.textFit(ctx.g, ctx.font, label, r.x + 5, r.y + 3 + if (press > 0.5f) 1 else 0, r.w - 8, Draw.lerpColor(RareTheme.textMuted, RareTheme.text, maxOf(h, a)))
     }
 
-    /** Scrollable card grid in [area]. Right-click a card to toggle it obtained manually. */
-    fun grid(ctx: PageContext, area: Rect, items: List<DropEntry>, scroll: ScrollState) {
+    /** Animated push button: hover glow + fill fade, press darkens and nudges the label down a pixel. */
+    fun button(ctx: PageContext, r: Rect, label: String, accent: Int, key: String = label) {
+        val h = Motion.hover("btn:$key", ctx.hovered(r))
+        val press = Motion.pressAmount(r)
+        val g = ctx.g
+        if (h > 0f) Draw.rfill(g, r.x - 2, r.y - 2, r.w + 4, r.h + 4, RareTheme.withAlpha(accent and 0xFFFFFF, (34 * h).toInt()))
+        val fill = Draw.lerpColor(Draw.lerpColor(RareTheme.bgPanel, RareTheme.bgHover, h), RareTheme.withAlpha(0x000000, 255), press * 0.3f)
+        Draw.panel(g, r.x, r.y, r.w, r.h, fill, Draw.lerpColor(RareTheme.withAlpha(accent and 0xFFFFFF, 170), accent, h))
+        Draw.centeredFit(g, ctx.font, label, r.centerX, r.y + (r.h - 8) / 2 + if (press > 0.5f) 1 else 0, r.w - 8, RareTheme.text)
+    }
+
+    /**
+     * Scrollable card grid in [area]. Right-click a card to toggle it obtained manually.
+     * Cards rise and fade in one after another when [appearSince] (epoch ms) is recent.
+     */
+    fun grid(ctx: PageContext, area: Rect, items: List<DropEntry>, scroll: ScrollState, appearSince: Long = 0L) {
         val g = ctx.g
         val grid = Grid.fit(area.w, MIN_CARD_W, CARD_H, GAP)
         scroll.update(grid.contentHeight(items.size), area.h)
@@ -170,7 +189,14 @@ object DropGrid {
                 val entry = items[i]
                 val cell = grid.cell(i, area.x, area.y - scroll.offset)
                 val hovered = ctx.hovered(cell, area)
-                card(ctx, entry, cell, hovered)
+                val appear = Motion.appear(appearSince, (row - firstRow) * grid.cols + col)
+                if (appear < 1f) {
+                    val shifted = Rect(cell.x, cell.y + ((1f - appear) * 10).toInt(), cell.w, cell.h)
+                    card(ctx, entry, shifted, false)
+                    g.fill(shifted.x - 2, shifted.y - 2, shifted.right + 2, shifted.bottom + 4, RareTheme.withAlpha(0x151622, ((1f - appear) * 255).toInt()))
+                } else {
+                    card(ctx, entry, cell, hovered)
+                }
                 ctx.hits.add(cell, area) { button ->
                     when (button) {
                         0 -> { ctx.openDetail(entry, cell); true }
@@ -194,29 +220,21 @@ object DropGrid {
         ctx.g.fill(area.right - 2, thumbY, area.right, thumbY + thumbH, RareTheme.purple)
     }
 
-    private val hover = HashMap<String, Float>()
-    private var hoverNanos = 0L
-
-    /** Eased 0..1 hover amount per card, so highlight and lift fade instead of snapping. */
-    private fun hoverAmount(id: String, hovered: Boolean): Float {
-        val now = System.nanoTime()
-        val dt = if (hoverNanos == 0L) 16f else ((now - hoverNanos) / 1_000_000f).coerceIn(0f, 50f)
-        hoverNanos = now
-        val cur = hover[id] ?: 0f
-        val next = (cur + (if (hovered) 1f else -1f) * dt / 120f).coerceIn(0f, 1f)
-        if (next == 0f) hover.remove(id) else hover[id] = next
-        return next
-    }
-
     private fun card(ctx: PageContext, entry: DropEntry, r: Rect, hovered: Boolean) {
         val g = ctx.g
         val font = ctx.font
         val obtained = ProgressStore.isObtained(entry.safeId)
         val accent = RareTheme.categoryAccent(entry.safeCategory)
         val rarityColor = RareTheme.rarityColor(entry.safeRarity)
-        val h = Draw.easeOutCubic(hoverAmount(entry.safeId, hovered))
-        val lift = if (h > 0.5f) 1 else 0
+        val h = Motion.hover("card:${entry.safeId}", hovered)
+        val press = Motion.pressAmount(r)
+        val lift = Math.round(h * 2f - press * 2f)
         val y = r.y - lift
+        // Soft accent glow behind the card while hovered.
+        if (h > 0f) {
+            Draw.rfill(g, r.x - 3, y - 3, r.w + 6, r.h + 6, RareTheme.withAlpha(accent and 0xFFFFFF, (16 * h).toInt()))
+            Draw.rfill(g, r.x - 2, y - 2, r.w + 4, r.h + 4, RareTheme.withAlpha(accent and 0xFFFFFF, (26 * h).toInt()))
+        }
 
         val base = if (obtained) RareTheme.bgCard else RareTheme.bgCardDim
         val border = Draw.lerpColor(if (obtained) RareTheme.withAlpha(accent and 0xFFFFFF, 200) else RareTheme.border, accent, h)
@@ -225,7 +243,8 @@ object DropGrid {
         val slot = 26
         Draw.rfill(g, r.centerX - slot / 2, y + 5, slot, slot, RareTheme.withAlpha(0x000000, 70))
         Draw.routline(g, r.centerX - slot / 2, y + 5, slot, slot, RareTheme.withAlpha(rarityColor and 0xFFFFFF, if (obtained) 140 else 60))
-        ItemIcons.draw(g, entry.safeId, entry.safeCategory, r.centerX - 8, y + 10, 16)
+        // The icon bobs up a pixel more than the card on hover.
+        ItemIcons.draw(g, entry.safeId, entry.safeCategory, r.centerX - 8, y + 10 - Math.round(h), 16)
 
         Draw.centeredFit(g, font, entry.safeName, r.centerX, y + 35, r.w - 8, if (obtained) RareTheme.text else RareTheme.textMuted)
         val price = PriceStore.get(entry.safeId)
