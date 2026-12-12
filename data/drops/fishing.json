@@ -1,108 +1,528 @@
 {
   "category": "fishing",
   "label": "Fishing",
-  "description": "Rare sea creature and trophy fishing drops.",
+  "description": "Rare sea creature drops (water, lava and event creatures).",
   "entries": [
     {
       "id": "RADIOACTIVE_VIAL",
       "name": "Radioactive Vial",
       "category": "fishing",
-      "rarity": "LEGENDARY",
+      "subgroup": "Water Sea Creatures",
+      "rarity": "MYTHIC",
       "sources": [
         "Lord Jawbus"
       ],
-      "detect": "magic_find",
-      "subgroup": "Lord Jawbus"
+      "detect": "magic_find"
     },
     {
-      "id": "TIKI_MASK",
-      "name": "Tiki Mask",
+      "id": "DISTANT_ECHO",
+      "name": "Distant Echo",
       "category": "fishing",
+      "subgroup": "Water Sea Creatures",
       "rarity": "LEGENDARY",
       "sources": [
-        "Sea creatures"
+        "Silkbreeze (1%)"
       ],
-      "detect": "magic_find",
-      "subgroup": "Water Hydra / Tropics"
-    },
-    {
-      "id": "TITANOBOA_SHED",
-      "name": "Titanoboa Shed",
-      "category": "fishing",
-      "rarity": "LEGENDARY",
-      "sources": [
-        "Sea creatures"
-      ],
-      "detect": "magic_find",
-      "subgroup": "Titanoboa"
-    },
-    {
-      "id": "POCKET_SIZED_IGLOO",
-      "name": "Pocket-sized Igloo",
-      "category": "fishing",
-      "rarity": "EPIC",
-      "sources": [
-        "Frozen sea creatures"
-      ],
-      "chatAliases": [
-        "Pocket-sized Igloo"
-      ],
-      "detect": "magic_find",
-      "subgroup": "Winter Island"
-    },
-    {
-      "id": "PRINCES_CROWN_JEWEL",
-      "name": "Prince's Crown Jewel",
-      "category": "fishing",
-      "rarity": "LEGENDARY",
-      "sources": [
-        "Sea creatures"
-      ],
-      "chatAliases": [
-        "Prince's Crown Jewel"
-      ],
-      "detect": "magic_find",
-      "subgroup": "Sea Creatures"
+      "detect": "magic_find"
     },
     {
       "id": "MAGMA_LORD_FRAGMENT",
       "name": "Magma Lord Fragment",
       "category": "fishing",
+      "subgroup": "Water Sea Creatures",
       "rarity": "LEGENDARY",
       "sources": [
         "Magma Lord"
       ],
-      "detect": "magic_find",
-      "subgroup": "Magma Lord"
+      "detect": "magic_find"
     },
     {
-      "id": "BABY_YETI;4",
-      "name": "Baby Yeti Pet",
+      "id": "OCTOPUS_TENDRIL",
+      "name": "Octopus Tendril",
       "category": "fishing",
+      "subgroup": "Water Sea Creatures",
+      "rarity": "LEGENDARY",
+      "sources": [
+        "Blue Ringed Octopus (1%)"
+      ],
+      "detect": "magic_find"
+    },
+    {
+      "id": "PRINCE_CROWN_JEWEL",
+      "name": "Prince's Crown Jewel",
+      "category": "fishing",
+      "subgroup": "Water Sea Creatures",
+      "rarity": "LEGENDARY",
+      "sources": [
+        "Frog Prince (1%)"
+      ],
+      "detect": "magic_find"
+    },
+    {
+      "id": "REINFORCED_NETTING",
+      "name": "Reinforced Netting",
+      "category": "fishing",
+      "subgroup": "Water Sea Creatures",
+      "rarity": "LEGENDARY",
+      "sources": [
+        "Giant Isopod (1%)"
+      ],
+      "detect": "magic_find"
+    },
+    {
+      "id": "TIKI_MASK",
+      "name": "Tiki Mask",
+      "category": "fishing",
+      "subgroup": "Water Sea Creatures",
+      "rarity": "LEGENDARY",
+      "sources": [
+        "Wiki Tiki (0.66%)"
+      ],
+      "detect": "magic_find"
+    },
+    {
+      "id": "TITANOBOA_SHED",
+      "name": "Titanoboa Shed",
+      "category": "fishing",
+      "subgroup": "Water Sea Creatures",
+      "rarity": "LEGENDARY",
+      "sources": [
+        "Titanoboa (0.5%)"
+      ],
+      "detect": "magic_find"
+    },
+    {
+      "id": "VIBRANT_CORAL",
+      "name": "Vibrant Coral",
+      "category": "fishing",
+      "subgroup": "Water Sea Creatures",
+      "rarity": "LEGENDARY",
+      "sources": [
+        "Nessie (1%)"
+      ],
+      "detect": "magic_find"
+    },
+    {
+      "id": "PET_ITEM_FISHING_SKILL_BOOST_EPIC",
+      "name": "Epic Fishing Growth Boost",
+      "category": "fishing",
+      "subgroup": "Water Sea Creatures",
       "rarity": "EPIC",
       "sources": [
-        "Winter fishing / yeti"
+        "Manta Ray (0.1%)"
       ],
-      "detect": "pet_drop",
-      "notes": "Rarity tier varies; id may need multi-tier entries",
-      "subgroup": "Winter Island",
-      "chatAliases": [
-        "Baby Yeti"
-      ]
+      "detect": "magic_find"
     },
     {
       "id": "FLYING_FISH;3",
       "name": "Flying Fish Pet",
       "category": "fishing",
-      "rarity": "RARE",
+      "subgroup": "Water Sea Creatures",
+      "rarity": "EPIC",
       "sources": [
         "Fishing"
       ],
       "detect": "pet_drop",
-      "subgroup": "Fishing Pets",
       "chatAliases": [
         "Flying Fish"
       ]
+    },
+    {
+      "id": "PET_ITEM_LUCKY_CLOVER_DROP",
+      "name": "Lucky Clover Core",
+      "category": "fishing",
+      "subgroup": "Water Sea Creatures",
+      "rarity": "EPIC",
+      "sources": [
+        "Carrot King (1%)"
+      ],
+      "detect": "magic_find"
+    },
+    {
+      "id": "BLESSING;6",
+      "name": "Blessing VI Book",
+      "category": "fishing",
+      "subgroup": "Water Sea Creatures",
+      "rarity": "RARE",
+      "sources": [
+        "Bayou Sludge (1%)",
+        "Bayou Sludgling (1%)"
+      ],
+      "detect": "magic_find",
+      "chatAliases": [
+        "Enchanted Book (Blessing VI)"
+      ]
+    },
+    {
+      "id": "FAIRY_HELMET",
+      "name": "Fairy's Fedora",
+      "category": "fishing",
+      "subgroup": "Water Sea Creatures",
+      "rarity": "RARE",
+      "sources": [
+        "Sea Witch (1%)"
+      ],
+      "detect": "magic_find"
+    },
+    {
+      "id": "FAIRY_BOOTS",
+      "name": "Fairy's Galoshes",
+      "category": "fishing",
+      "subgroup": "Water Sea Creatures",
+      "rarity": "RARE",
+      "sources": [
+        "Sea Witch (1%)"
+      ],
+      "detect": "magic_find"
+    },
+    {
+      "id": "FAIRY_CHESTPLATE",
+      "name": "Fairy's Polo",
+      "category": "fishing",
+      "subgroup": "Water Sea Creatures",
+      "rarity": "RARE",
+      "sources": [
+        "Sea Witch (1%)"
+      ],
+      "detect": "magic_find"
+    },
+    {
+      "id": "FAIRY_LEGGINGS",
+      "name": "Fairy's Trousers",
+      "category": "fishing",
+      "subgroup": "Water Sea Creatures",
+      "rarity": "RARE",
+      "sources": [
+        "Sea Witch (1%)"
+      ],
+      "detect": "magic_find"
+    },
+    {
+      "id": "FRAIL;6",
+      "name": "Frail VI Book",
+      "category": "fishing",
+      "subgroup": "Water Sea Creatures",
+      "rarity": "RARE",
+      "sources": [
+        "Catfish (0.5%)"
+      ],
+      "detect": "magic_find",
+      "chatAliases": [
+        "Enchanted Book (Frail VI)"
+      ]
+    },
+    {
+      "id": "MAGMARIZER;6",
+      "name": "Magmarizer VI Book",
+      "category": "fishing",
+      "subgroup": "Water Sea Creatures",
+      "rarity": "RARE",
+      "sources": [
+        "Magma Pillar (0.5%)"
+      ],
+      "detect": "magic_find",
+      "chatAliases": [
+        "Enchanted Book (Magmarizer VI)"
+      ]
+    },
+    {
+      "id": "MAGNET;6",
+      "name": "Magnet VI Book",
+      "category": "fishing",
+      "subgroup": "Water Sea Creatures",
+      "rarity": "RARE",
+      "sources": [
+        "Rider of the Deep (0.5%)"
+      ],
+      "detect": "magic_find",
+      "chatAliases": [
+        "Enchanted Book (Magnet VI)"
+      ]
+    },
+    {
+      "id": "MANGCORE",
+      "name": "Mangcore",
+      "category": "fishing",
+      "subgroup": "Water Sea Creatures",
+      "rarity": "RARE",
+      "sources": [
+        "Ent (0.5%)"
+      ],
+      "detect": "magic_find"
+    },
+    {
+      "id": "PET_ITEM_FISHING_SKILL_BOOST_RARE",
+      "name": "Rare Fishing Growth Boost",
+      "category": "fishing",
+      "subgroup": "Water Sea Creatures",
+      "rarity": "RARE",
+      "sources": [
+        "Snapping Turtle (0.1%)"
+      ],
+      "detect": "magic_find"
+    },
+    {
+      "id": "OVERFLOWING_TRASH_CAN",
+      "name": "Overflowing Trash Can",
+      "category": "fishing",
+      "subgroup": "Water Sea Creatures",
+      "rarity": "UNCOMMON",
+      "sources": [
+        "Dumpster Diver (1%)"
+      ],
+      "detect": "magic_find"
+    },
+    {
+      "id": "SQUID_BOOTS",
+      "name": "Squid Boots",
+      "category": "fishing",
+      "subgroup": "Water Sea Creatures",
+      "rarity": "UNCOMMON",
+      "sources": [
+        "Inkling (0.5%)"
+      ],
+      "detect": "magic_find"
+    },
+    {
+      "id": "PET_ITEM_FISHING_SKILL_BOOST_UNCOMMON",
+      "name": "Uncommon Fishing Growth Boost",
+      "category": "fishing",
+      "subgroup": "Water Sea Creatures",
+      "rarity": "UNCOMMON",
+      "sources": [
+        "Inkling (0.1%)"
+      ],
+      "detect": "magic_find"
+    },
+    {
+      "id": "PET_ITEM_FORAGING_SKILL_BOOST_UNCOMMON",
+      "name": "Uncommon Foraging Growth Boost",
+      "category": "fishing",
+      "subgroup": "Water Sea Creatures",
+      "rarity": "UNCOMMON",
+      "sources": [
+        "Ent (0.1%)"
+      ],
+      "detect": "magic_find"
+    },
+    {
+      "id": "SQUID;0",
+      "name": "Squid Pet",
+      "category": "fishing",
+      "subgroup": "Water Sea Creatures",
+      "rarity": "COMMON",
+      "sources": [
+        "Inkling (0.5%)"
+      ],
+      "detect": "pet_drop",
+      "chatAliases": [
+        "Squid"
+      ]
+    },
+    {
+      "id": "REVERSE_REFORGE_STONE_CORE",
+      "name": "eroC enotS egrofeR",
+      "category": "fishing",
+      "subgroup": "Water Sea Creatures",
+      "rarity": "UNKNOWN",
+      "sources": [
+        "Gorf (1%)"
+      ],
+      "detect": "magic_find"
+    },
+    {
+      "id": "SCUTTLER_SHELL",
+      "name": "Scuttler Shell",
+      "category": "fishing",
+      "subgroup": "Lava Sea Creatures",
+      "rarity": "MYTHIC",
+      "sources": [
+        "Fiery Scuttler (0.33%)"
+      ],
+      "detect": "magic_find"
+    },
+    {
+      "id": "BURNT_TEXTS",
+      "name": "Burnt Texts",
+      "category": "fishing",
+      "subgroup": "Lava Sea Creatures",
+      "rarity": "LEGENDARY",
+      "sources": [
+        "Ragnarok (1%)"
+      ],
+      "detect": "magic_find"
+    },
+    {
+      "id": "SEVERED_PINCER",
+      "name": "Severed Pincer",
+      "category": "fishing",
+      "subgroup": "Lava Sea Creatures",
+      "rarity": "LEGENDARY",
+      "sources": [
+        "Fiery Scuttler (0.5%)"
+      ],
+      "detect": "magic_find"
+    },
+    {
+      "id": "PET_ITEM_COMBAT_SKILL_BOOST_EPIC",
+      "name": "Epic Combat Growth Boost",
+      "category": "fishing",
+      "subgroup": "Lava Sea Creatures",
+      "rarity": "EPIC",
+      "sources": [
+        "Pyroclastic Worm (0.1%)"
+      ],
+      "detect": "magic_find"
+    },
+    {
+      "id": "BLAZEN_SPHERE",
+      "name": "Blazen Sphere",
+      "category": "fishing",
+      "subgroup": "Lava Sea Creatures",
+      "rarity": "RARE",
+      "sources": [
+        "Lava Blaze (1%)"
+      ],
+      "detect": "magic_find"
+    },
+    {
+      "id": "FIRE_PROTECTION;6",
+      "name": "Fire Protection VI Book",
+      "category": "fishing",
+      "subgroup": "Lava Sea Creatures",
+      "rarity": "RARE",
+      "sources": [
+        "Fireproof Witch (0.05%)"
+      ],
+      "detect": "magic_find",
+      "chatAliases": [
+        "Enchanted Book (Fire Protection VI)"
+      ]
+    },
+    {
+      "id": "MAGMA_CORE",
+      "name": "Magma Core",
+      "category": "fishing",
+      "subgroup": "Lava Sea Creatures",
+      "rarity": "RARE",
+      "sources": [
+        "Lava Blaze (0.5%)",
+        "Lava Pigman (0.5%)"
+      ],
+      "detect": "magic_find"
+    },
+    {
+      "id": "PITCHIN_KOI",
+      "name": "Pitchin' Koi",
+      "category": "fishing",
+      "subgroup": "Lava Sea Creatures",
+      "rarity": "RARE",
+      "sources": [
+        "Lava Leech (0.5%)"
+      ],
+      "detect": "magic_find"
+    },
+    {
+      "id": "ETERNAL_FLAME_RING",
+      "name": "Eternal Flame Ring",
+      "category": "fishing",
+      "subgroup": "Lava Sea Creatures",
+      "rarity": "UNCOMMON",
+      "sources": [
+        "Flaming Worm (1%)",
+        "Lava Blaze (1%)",
+        "Lava Pigman (1%)"
+      ],
+      "detect": "magic_find"
+    },
+    {
+      "id": "POCKET_SIZED_IGLOO",
+      "name": "Pocket-sized Igloo",
+      "category": "fishing",
+      "subgroup": "Event Sea Creatures",
+      "rarity": "MYTHIC",
+      "sources": [
+        "Frozen sea creatures"
+      ],
+      "detect": "magic_find"
+    },
+    {
+      "id": "BABY_YETI;4",
+      "name": "Baby Yeti Pet",
+      "category": "fishing",
+      "subgroup": "Event Sea Creatures",
+      "rarity": "LEGENDARY",
+      "sources": [
+        "Winter fishing / yeti"
+      ],
+      "detect": "pet_drop",
+      "chatAliases": [
+        "Baby Yeti"
+      ],
+      "notes": "Rarity tier varies; id may need multi-tier entries"
+    },
+    {
+      "id": "MEGALODON;4",
+      "name": "Megalodon Pet",
+      "category": "fishing",
+      "subgroup": "Event Sea Creatures",
+      "rarity": "LEGENDARY",
+      "sources": [
+        "Great White Shark (1%)"
+      ],
+      "detect": "pet_drop",
+      "chatAliases": [
+        "Megalodon"
+      ]
+    },
+    {
+      "id": "DEEP_SEA_ORB",
+      "name": "Deep Sea Orb",
+      "category": "fishing",
+      "subgroup": "Event Sea Creatures",
+      "rarity": "EPIC",
+      "sources": [
+        "Phantom Fisher (0.1%)",
+        "Werewolf (0.2%)"
+      ],
+      "detect": "magic_find"
+    },
+    {
+      "id": "MEGALODON;3",
+      "name": "Megalodon Pet",
+      "category": "fishing",
+      "subgroup": "Event Sea Creatures",
+      "rarity": "EPIC",
+      "sources": [
+        "Tiger Shark (1%)"
+      ],
+      "detect": "pet_drop",
+      "chatAliases": [
+        "Megalodon"
+      ]
+    },
+    {
+      "id": "BOBBIN_SCRIPTURES",
+      "name": "Bobbin' Scriptures",
+      "category": "fishing",
+      "subgroup": "Event Sea Creatures",
+      "rarity": "RARE",
+      "sources": [
+        "Grim Reaper (1%)",
+        "Reindrake (1%)"
+      ],
+      "detect": "magic_find"
+    },
+    {
+      "id": "LUCKY_HOOF",
+      "name": "Lucky Hoof",
+      "category": "fishing",
+      "subgroup": "Event Sea Creatures",
+      "rarity": "UNCOMMON",
+      "sources": [
+        "Nightmare (1%)"
+      ],
+      "detect": "magic_find"
     }
   ]
 }

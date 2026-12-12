@@ -2,59 +2,1069 @@
   "version": 1,
   "notes": "Approximate SkyBlock wiki base odds (1-in-N). Used for luck analysis until live kill counters exist.",
   "odds": {
-    "SCYTHE_BLADE": { "oneIn": 250, "per": "Revenant T4 kill" },
-    "SHARD_OF_THE_SHREDDED": { "oneIn": 1000, "per": "Revenant T4 kill" },
-    "WARDEN_HEART": { "oneIn": 1000, "per": "Revenant T5 kill" },
-    "BEHEADED_HORROR": { "oneIn": 400, "per": "Revenant T4 kill" },
-    "REVENANT_CATALYST": { "oneIn": 100, "per": "Revenant T4 kill" },
-    "UNDEAD_CATALYST": { "oneIn": 50, "per": "Revenant T4 kill" },
-    "FOUL_FLESH": { "oneIn": 20, "per": "Revenant kill" },
-    "DIGESTED_MOSQUITO": { "oneIn": 500, "per": "Tarantula T4 kill" },
-    "TARANTULA_TALISMAN": { "oneIn": 250, "per": "Tarantula T4 kill" },
-    "FLY_SWATTER": { "oneIn": 200, "per": "Tarantula T4 kill" },
-    "OVERFLUX_CAPACITOR": { "oneIn": 2000, "per": "Sven T4 kill" },
-    "RED_CLAW_EGG": { "oneIn": 250, "per": "Sven T4 kill" },
-    "GRIZZLY_BAIT": { "oneIn": 150, "per": "Sven T4 kill" },
-    "JUDGEMENT_CORE": { "oneIn": 1100, "per": "Voidgloom T4 kill" },
-    "ETHERWARP_MERGER": { "oneIn": 200, "per": "Voidgloom T4 kill" },
-    "SINSEEKER_SCYTHE": { "oneIn": 250, "per": "Voidgloom T4 kill" },
-    "HANDY_BLOOD_CHALICE": { "oneIn": 500, "per": "Voidgloom T4 kill" },
-    "WILSON_ENGINEERING_PLANS": { "oneIn": 1000, "per": "Inferno Demonlord T4" },
-    "SUBZERO_INVERTER": { "oneIn": 500, "per": "Inferno Demonlord T4" },
-    "GABAGOOL_DISTILLATE": { "oneIn": 100, "per": "Inferno Demonlord" },
-    "ARCHFIEND_DICE": { "oneIn": 250, "per": "Inferno Demonlord" },
-    "HIGH_CLASS_ARCHFIEND_DICE": { "oneIn": 1000, "per": "Inferno Demonlord T4" },
-    "MINOS_RELIC": { "oneIn": 1000, "per": "Mythos mob" },
-    "DAEDALUS_STICK": { "oneIn": 250, "per": "Minotaur" },
-    "CROWN_OF_GREED": { "oneIn": 500, "per": "Mythos mob" },
-    "DWARF_TURTLE_SHELMET": { "oneIn": 200, "per": "Gaia Construct" },
-    "CROCHET_TIGER_PLUSHIE": { "oneIn": 200, "per": "Mythos mob" },
-    "ANTIQUE_REMEDIES": { "oneIn": 200, "per": "Mythos mob" },
-    "RADIOACTIVE_VIAL": { "oneIn": 250, "per": "Lord Jawbus" },
-    "MAGMA_LORD_FRAGMENT": { "oneIn": 100, "per": "Lord Jawbus" },
-    "TITANOBOA_SHED": { "oneIn": 250, "per": "Titanoboa" },
-    "TIKI_MASK": { "oneIn": 500, "per": "Water Hydra" },
-    "NECRON_HANDLE": { "oneIn": 200, "per": "Master Mode Floor 7" },
-    "SHADOW_FURY": { "oneIn": 100, "per": "Floor 5+ chest" },
-    "LIVID_DAGGER": { "oneIn": 100, "per": "Floor 5 chest" },
-    "GIANTS_SWORD": { "oneIn": 150, "per": "Floor 6 chest" },
-    "PRECURSOR_EYE": { "oneIn": 200, "per": "Floor 6 chest" },
-    "SPIRIT_WING": { "oneIn": 150, "per": "Floor 4 chest" },
-    "SPIRIT_BONE": { "oneIn": 100, "per": "Floor 4 chest" },
-    "DARK_ORB": { "oneIn": 200, "per": "Floor 5 chest" },
-    "FLOWER_OF_TRUTH": { "oneIn": 150, "per": "Floor 6 chest" },
-    "DIVAN_FRAGMENT": { "oneIn": 500, "per": "Crystal Hollows rare" },
-    "AUTOMATON_PARTS": { "oneIn": 300, "per": "Automaton" },
-    "SORROW": { "oneIn": 100, "per": "Ghost" },
-    "VOLTA": { "oneIn": 50, "per": "Ghost" },
-    "PLASMA": { "oneIn": 100, "per": "Ghost" },
-    "CROPIE": { "oneIn": 1000, "per": "crop break" },
-    "SQUASH": { "oneIn": 5000, "per": "crop break" },
-    "FERMENTO": { "oneIn": 25000, "per": "crop break" },
-    "DYE_BYZANTIUM": { "oneIn": 1000000, "per": "Voidgloom kill" },
-    "DYE_AQUAMARINE": { "oneIn": 1000000, "per": "fishing" },
-    "DYE_NYANZA": { "oneIn": 1000000, "per": "garden" },
-    "DYE_ICEBERG": { "oneIn": 1000000, "per": "fishing" },
-    "DYE_FLAME": { "oneIn": 1000000, "per": "kuudra" }
+    "ADAPTIVE_CHESTPLATE": {
+      "oneIn": 145,
+      "per": "run"
+    },
+    "ADAPTIVE_LEGGINGS": {
+      "oneIn": 145,
+      "per": "run"
+    },
+    "ANTIQUE_REMEDIES": {
+      "oneIn": 100,
+      "per": "kill"
+    },
+    "AOTE_STONE": {
+      "oneIn": 163,
+      "per": "run"
+    },
+    "ARCANE;6": {
+      "oneIn": 100,
+      "per": "kill"
+    },
+    "ARCHFIEND_DICE": {
+      "oneIn": 100,
+      "per": "kill"
+    },
+    "ATMOSPHERIC_FILTER": {
+      "oneIn": 200,
+      "per": "kill"
+    },
+    "ATTRIBUTE_SHARD_CHOP;1": {
+      "oneIn": 400,
+      "per": "kill"
+    },
+    "ATTRIBUTE_SHARD_COCOON_CHANCE;1": {
+      "oneIn": 100,
+      "per": "kill"
+    },
+    "ATTRIBUTE_SHARD_FRAGMENT_EXTRACT;1": {
+      "oneIn": 100,
+      "per": "kill"
+    },
+    "ATTRIBUTE_SHARD_REPTILOID;1": {
+      "oneIn": 1250,
+      "per": "kill"
+    },
+    "ATTRIBUTE_SHARD_SLAYER_DISCOUNT;1": {
+      "oneIn": 500,
+      "per": "kill"
+    },
+    "ATTRIBUTE_SHARD_TOUGH_CLAWS;1": {
+      "oneIn": 100,
+      "per": "kill"
+    },
+    "ATTRIBUTE_SHARD_UNDEAD_ESSENCE;1": {
+      "oneIn": 100,
+      "per": "kill"
+    },
+    "AUTO_RECOMBOBULATOR": {
+      "oneIn": 112,
+      "per": "run"
+    },
+    "AXE_FADING_BLUE_RUNE;1": {
+      "oneIn": 5000,
+      "per": "kill"
+    },
+    "AXE_FADING_GREEN_RUNE;1": {
+      "oneIn": 5000,
+      "per": "kill"
+    },
+    "BAL;0": {
+      "oneIn": 6667,
+      "per": "kill"
+    },
+    "BANE_OF_ARTHROPODS;6": {
+      "oneIn": 400,
+      "per": "kill"
+    },
+    "BEHEADED_HORROR": {
+      "oneIn": 1000,
+      "per": "kill"
+    },
+    "BEHEMOTH_POT_OF_HONEYCOMB": {
+      "oneIn": 100,
+      "per": "kill"
+    },
+    "BITE_RUNE;1": {
+      "oneIn": 400,
+      "per": "kill"
+    },
+    "BLAZEN_SPHERE": {
+      "oneIn": 100,
+      "per": "kill"
+    },
+    "BLESSING;6": {
+      "oneIn": 100,
+      "per": "kill"
+    },
+    "BOBBIN_SCRIPTURES": {
+      "oneIn": 100,
+      "per": "kill"
+    },
+    "BONZO_STAFF": {
+      "oneIn": 106,
+      "per": "run"
+    },
+    "BRAIN_FOOD": {
+      "oneIn": 100,
+      "per": "kill"
+    },
+    "BURNT_TEXTS": {
+      "oneIn": 100,
+      "per": "kill"
+    },
+    "BUTCHER;6": {
+      "oneIn": 400,
+      "per": "kill"
+    },
+    "CAGED_WISP": {
+      "oneIn": 333,
+      "per": "kill"
+    },
+    "CHIRPING_STEREO": {
+      "oneIn": 100,
+      "per": "kill"
+    },
+    "COUNTER_STRIKE;5": {
+      "oneIn": 200,
+      "per": "kill"
+    },
+    "COUTURE_RUNE;1": {
+      "oneIn": 667,
+      "per": "kill"
+    },
+    "CRETAN_URN": {
+      "oneIn": 100,
+      "per": "kill"
+    },
+    "CRITICAL;6": {
+      "oneIn": 400,
+      "per": "kill"
+    },
+    "CROCHET_TIGER_PLUSHIE": {
+      "oneIn": 100,
+      "per": "kill"
+    },
+    "CROPIE": {
+      "oneIn": 1000,
+      "per": "crop break"
+    },
+    "CROWN_OF_GREED": {
+      "oneIn": 500,
+      "per": "Mythos mob"
+    },
+    "CRUDE_GABAGOOL_DISTILLATE": {
+      "oneIn": 100,
+      "per": "Inferno Demonlord"
+    },
+    "CRYOPOWDER_SHARD": {
+      "oneIn": 4000,
+      "per": "kill"
+    },
+    "DAEDALUS_STICK": {
+      "oneIn": 250,
+      "per": "kill"
+    },
+    "DARKNESS_WITHIN_RUNE;1": {
+      "oneIn": 400,
+      "per": "kill"
+    },
+    "DARK_CLAYMORE": {
+      "oneIn": 1250,
+      "per": "run"
+    },
+    "DARK_ORB": {
+      "oneIn": 200,
+      "per": "Floor 5 chest"
+    },
+    "DEEP_SEA_ORB": {
+      "oneIn": 500,
+      "per": "kill"
+    },
+    "DIAMOND_ATOM": {
+      "oneIn": 1000,
+      "per": "kill"
+    },
+    "DIGESTED_MOSQUITO": {
+      "oneIn": 1000,
+      "per": "kill"
+    },
+    "DISTANT_ECHO": {
+      "oneIn": 100,
+      "per": "kill"
+    },
+    "DIVAN_FRAGMENT": {
+      "oneIn": 500,
+      "per": "Crystal Hollows rare"
+    },
+    "DRAGON_RUNE;1": {
+      "oneIn": 200,
+      "per": "kill"
+    },
+    "DWARF_TURTLE_SHELMET": {
+      "oneIn": 100,
+      "per": "kill"
+    },
+    "DWARVEN_OS_METALLIC_MINIS": {
+      "oneIn": 333,
+      "per": "kill"
+    },
+    "DYE_AQUAMARINE": {
+      "oneIn": 25000,
+      "per": "kill"
+    },
+    "DYE_BONE": {
+      "oneIn": 3030303,
+      "per": "kill"
+    },
+    "DYE_BRICK_RED": {
+      "oneIn": 100000,
+      "per": "kill"
+    },
+    "DYE_BYZANTIUM": {
+      "oneIn": 250000,
+      "per": "kill"
+    },
+    "DYE_CARMINE": {
+      "oneIn": 25000,
+      "per": "kill"
+    },
+    "DYE_CELADON": {
+      "oneIn": 10000,
+      "per": "kill"
+    },
+    "DYE_CELESTE": {
+      "oneIn": 100000,
+      "per": "kill"
+    },
+    "DYE_CYCLAMEN": {
+      "oneIn": 125000,
+      "per": "kill"
+    },
+    "DYE_DUNG": {
+      "oneIn": 50000,
+      "per": "kill"
+    },
+    "DYE_FLAME": {
+      "oneIn": 250000,
+      "per": "kill"
+    },
+    "DYE_HOLLY": {
+      "oneIn": 8000,
+      "per": "kill"
+    },
+    "DYE_ICEBERG": {
+      "oneIn": 10000,
+      "per": "kill"
+    },
+    "DYE_MANGO": {
+      "oneIn": 100000,
+      "per": "kill"
+    },
+    "DYE_MATCHA": {
+      "oneIn": 100000,
+      "per": "kill"
+    },
+    "DYE_MIDNIGHT": {
+      "oneIn": 10000,
+      "per": "kill"
+    },
+    "DYE_MYTHOLOGICAL": {
+      "oneIn": 10000,
+      "per": "kill"
+    },
+    "DYE_NECRON": {
+      "oneIn": 2500,
+      "per": "kill"
+    },
+    "DYE_NYANZA": {
+      "oneIn": 1000000,
+      "per": "garden"
+    },
+    "DYE_PEARLESCENT": {
+      "oneIn": 16667,
+      "per": "kill"
+    },
+    "DYE_SANGRIA": {
+      "oneIn": 5000,
+      "per": "kill"
+    },
+    "ENCHANT_RUNE;1": {
+      "oneIn": 1333,
+      "per": "kill"
+    },
+    "ENDERMAN;0": {
+      "oneIn": 1000,
+      "per": "kill"
+    },
+    "ENDERMAN_CORTEX_REWRITER": {
+      "oneIn": 1000,
+      "per": "kill"
+    },
+    "ENDERSNAKE_RUNE;1": {
+      "oneIn": 400,
+      "per": "kill"
+    },
+    "ENDER_DRAGON;3": {
+      "oneIn": 800,
+      "per": "kill"
+    },
+    "ENDER_DRAGON;4": {
+      "oneIn": 4000,
+      "per": "kill"
+    },
+    "ENDER_MONOCLE": {
+      "oneIn": 100,
+      "per": "kill"
+    },
+    "ENDSTONE_IDOL": {
+      "oneIn": 1333,
+      "per": "kill"
+    },
+    "END_STONE_BOW": {
+      "oneIn": 200,
+      "per": "kill"
+    },
+    "ENSNARED_SNAIL": {
+      "oneIn": 1333,
+      "per": "kill"
+    },
+    "ETERNAL_FLAME_RING": {
+      "oneIn": 100,
+      "per": "kill"
+    },
+    "ETHERWARP_MERGER": {
+      "oneIn": 200,
+      "per": "kill"
+    },
+    "EVER_REGENERATING_HEART": {
+      "oneIn": 667,
+      "per": "kill"
+    },
+    "EXCEEDINGLY_RARE_ENDER_ARTIFACT_UPGRADER": {
+      "oneIn": 2000,
+      "per": "kill"
+    },
+    "FAIRY_BOOTS": {
+      "oneIn": 100,
+      "per": "kill"
+    },
+    "FAIRY_CHESTPLATE": {
+      "oneIn": 100,
+      "per": "kill"
+    },
+    "FAIRY_HELMET": {
+      "oneIn": 100,
+      "per": "kill"
+    },
+    "FAIRY_LEGGINGS": {
+      "oneIn": 100,
+      "per": "kill"
+    },
+    "FEL_SKULL": {
+      "oneIn": 178,
+      "per": "run"
+    },
+    "FERMENTO": {
+      "oneIn": 25000,
+      "per": "crop break"
+    },
+    "FESTERING_MAGGOT": {
+      "oneIn": 1000,
+      "per": "kill"
+    },
+    "FIERY_BURST_RUNE;1": {
+      "oneIn": 400,
+      "per": "kill"
+    },
+    "FIFTH_MASTER_STAR": {
+      "oneIn": 303,
+      "per": "run"
+    },
+    "FIRE_ASPECT;3": {
+      "oneIn": 1000,
+      "per": "kill"
+    },
+    "FIRE_FREEZE_STAFF": {
+      "oneIn": 200,
+      "per": "kill"
+    },
+    "FIRE_FURY_STAFF": {
+      "oneIn": 200,
+      "per": "kill"
+    },
+    "FIRE_PROTECTION;6": {
+      "oneIn": 2000,
+      "per": "kill"
+    },
+    "FIRE_VEIL_WAND": {
+      "oneIn": 200,
+      "per": "kill"
+    },
+    "FLAMING_FIST": {
+      "oneIn": 200,
+      "per": "kill"
+    },
+    "FLOWER_OF_TRUTH": {
+      "oneIn": 150,
+      "per": "Floor 6 chest"
+    },
+    "FLY_SWATTER": {
+      "oneIn": 400,
+      "per": "kill"
+    },
+    "FORESTS_FAVOR": {
+      "oneIn": 5000,
+      "per": "kill"
+    },
+    "FOUL_FLESH": {
+      "oneIn": 20,
+      "per": "Revenant kill"
+    },
+    "FOURTH_MASTER_STAR": {
+      "oneIn": 279,
+      "per": "run"
+    },
+    "FRAIL;6": {
+      "oneIn": 200,
+      "per": "kill"
+    },
+    "FROZEN_SCUTE": {
+      "oneIn": 333,
+      "per": "kill"
+    },
+    "FURBALL": {
+      "oneIn": 100,
+      "per": "kill"
+    },
+    "GHOST_BOOTS": {
+      "oneIn": 5000,
+      "per": "kill"
+    },
+    "GHOUL;0": {
+      "oneIn": 1000,
+      "per": "kill"
+    },
+    "GIANTS_SWORD": {
+      "oneIn": 450,
+      "per": "run"
+    },
+    "GIFT_THE_FISH": {
+      "oneIn": 1000,
+      "per": "kill"
+    },
+    "GLACITE_BOOTS": {
+      "oneIn": 100,
+      "per": "kill"
+    },
+    "GLACITE_CHESTPLATE": {
+      "oneIn": 100,
+      "per": "kill"
+    },
+    "GLACITE_HELMET": {
+      "oneIn": 100,
+      "per": "kill"
+    },
+    "GLACITE_JEWEL": {
+      "oneIn": 100,
+      "per": "kill"
+    },
+    "GLACITE_LEGGINGS": {
+      "oneIn": 100,
+      "per": "kill"
+    },
+    "GOBLIN_BOOTS": {
+      "oneIn": 100,
+      "per": "kill"
+    },
+    "GOBLIN_CHESTPLATE": {
+      "oneIn": 100,
+      "per": "kill"
+    },
+    "GOBLIN_EGG": {
+      "oneIn": 100,
+      "per": "kill"
+    },
+    "GOBLIN_EGG_BLUE": {
+      "oneIn": 1000,
+      "per": "kill"
+    },
+    "GOBLIN_HELMET": {
+      "oneIn": 100,
+      "per": "kill"
+    },
+    "GOBLIN_LEGGINGS": {
+      "oneIn": 100,
+      "per": "kill"
+    },
+    "GOLDOR_THE_FISH": {
+      "oneIn": 312,
+      "per": "run"
+    },
+    "GOLD_GIFT": {
+      "oneIn": 800,
+      "per": "kill"
+    },
+    "GRIZZLY_BAIT": {
+      "oneIn": 1000,
+      "per": "kill"
+    },
+    "HANDY_BLOOD_CHALICE": {
+      "oneIn": 500,
+      "per": "Voidgloom T4 kill"
+    },
+    "HARVESTING;6": {
+      "oneIn": 104,
+      "per": "kill"
+    },
+    "HAZMAT_ENDERMAN": {
+      "oneIn": 100,
+      "per": "kill"
+    },
+    "HIGH_CLASS_ARCHFIEND_DICE": {
+      "oneIn": 400,
+      "per": "kill"
+    },
+    "HILT_OF_REVELATIONS": {
+      "oneIn": 100,
+      "per": "kill"
+    },
+    "HOUND;0": {
+      "oneIn": 1000,
+      "per": "kill"
+    },
+    "ICE_SPRAY_WAND": {
+      "oneIn": 200,
+      "per": "kill"
+    },
+    "IMPLOSION_SCROLL": {
+      "oneIn": 556,
+      "per": "run"
+    },
+    "JUDGEMENT_CORE": {
+      "oneIn": 1333,
+      "per": "kill"
+    },
+    "KARMA;1": {
+      "oneIn": 500,
+      "per": "kill"
+    },
+    "KRAMPUS_HELMET": {
+      "oneIn": 1000,
+      "per": "kill"
+    },
+    "LAPIS_LEGACY_DISC": {
+      "oneIn": 1000,
+      "per": "kill"
+    },
+    "LAST_BREATH": {
+      "oneIn": 325,
+      "per": "run"
+    },
+    "LITTLEFOOT_FLUFF": {
+      "oneIn": 133,
+      "per": "kill"
+    },
+    "LIVID_DAGGER": {
+      "oneIn": 100,
+      "per": "Floor 5 chest"
+    },
+    "LOOTING_NEW;7": {
+      "oneIn": 200,
+      "per": "kill"
+    },
+    "LUCKY_HOOF": {
+      "oneIn": 100,
+      "per": "kill"
+    },
+    "MAGMARIZER;6": {
+      "oneIn": 200,
+      "per": "kill"
+    },
+    "MAGMA_CORE": {
+      "oneIn": 200,
+      "per": "kill"
+    },
+    "MAGMA_LORD_FRAGMENT": {
+      "oneIn": 100,
+      "per": "Lord Jawbus"
+    },
+    "MAGNET;6": {
+      "oneIn": 200,
+      "per": "kill"
+    },
+    "MANGCORE": {
+      "oneIn": 200,
+      "per": "kill"
+    },
+    "MANTI_CORE": {
+      "oneIn": 133,
+      "per": "kill"
+    },
+    "MASTER_SKULL_TIER_4": {
+      "oneIn": 271,
+      "per": "run"
+    },
+    "MASTER_SKULL_TIER_5": {
+      "oneIn": 312,
+      "per": "run"
+    },
+    "MAXOR_THE_FISH": {
+      "oneIn": 312,
+      "per": "run"
+    },
+    "MEGALODON;3": {
+      "oneIn": 100,
+      "per": "kill"
+    },
+    "MEGALODON;4": {
+      "oneIn": 100,
+      "per": "kill"
+    },
+    "MIDAS_JEWEL": {
+      "oneIn": 100,
+      "per": "kill"
+    },
+    "MINOS_RELIC": {
+      "oneIn": 667,
+      "per": "kill"
+    },
+    "MOLTEN_CUBE": {
+      "oneIn": 200,
+      "per": "kill"
+    },
+    "NATURE_SPIRIT": {
+      "oneIn": 1333,
+      "per": "kill"
+    },
+    "NECROMANCER_LORD_CHESTPLATE": {
+      "oneIn": 333,
+      "per": "run"
+    },
+    "NECROMANCER_SWORD": {
+      "oneIn": 133,
+      "per": "run"
+    },
+    "NECRON_HANDLE": {
+      "oneIn": 769,
+      "per": "run"
+    },
+    "OBSIDIAN_CHESTPLATE": {
+      "oneIn": 200,
+      "per": "kill"
+    },
+    "OCTOPUS_TENDRIL": {
+      "oneIn": 100,
+      "per": "kill"
+    },
+    "OVERFLOWING_TRASH_CAN": {
+      "oneIn": 100,
+      "per": "kill"
+    },
+    "OVERFLUX_CAPACITOR": {
+      "oneIn": 1000,
+      "per": "kill"
+    },
+    "PARK_CAVE_TRAVEL_SCROLL": {
+      "oneIn": 4000,
+      "per": "kill"
+    },
+    "PARK_SOUL_CAVE_TRAVEL_SCROLL": {
+      "oneIn": 4000,
+      "per": "kill"
+    },
+    "PARK_SPIRIT_CAVE_TRAVEL_SCROLL": {
+      "oneIn": 4000,
+      "per": "kill"
+    },
+    "PARTY_HAT": {
+      "oneIn": 336,
+      "per": "kill"
+    },
+    "PARTY_THE_FISH": {
+      "oneIn": 559,
+      "per": "kill"
+    },
+    "PET_ITEM_COMBAT_SKILL_BOOST_EPIC": {
+      "oneIn": 1000,
+      "per": "kill"
+    },
+    "PET_ITEM_COMBAT_SKILL_BOOST_RARE": {
+      "oneIn": 1000,
+      "per": "kill"
+    },
+    "PET_ITEM_EXP_SHARE_DROP": {
+      "oneIn": 5000,
+      "per": "kill"
+    },
+    "PET_ITEM_FISHING_SKILL_BOOST_EPIC": {
+      "oneIn": 1000,
+      "per": "kill"
+    },
+    "PET_ITEM_FISHING_SKILL_BOOST_RARE": {
+      "oneIn": 1000,
+      "per": "kill"
+    },
+    "PET_ITEM_FISHING_SKILL_BOOST_UNCOMMON": {
+      "oneIn": 1000,
+      "per": "kill"
+    },
+    "PET_ITEM_FLYING_PIG": {
+      "oneIn": 693,
+      "per": "kill"
+    },
+    "PET_ITEM_FORAGING_SKILL_BOOST_EPIC": {
+      "oneIn": 4000,
+      "per": "kill"
+    },
+    "PET_ITEM_FORAGING_SKILL_BOOST_RARE": {
+      "oneIn": 333,
+      "per": "kill"
+    },
+    "PET_ITEM_FORAGING_SKILL_BOOST_UNCOMMON": {
+      "oneIn": 1000,
+      "per": "kill"
+    },
+    "PET_ITEM_LUCKY_CLOVER_DROP": {
+      "oneIn": 100,
+      "per": "kill"
+    },
+    "PET_ITEM_TIER_BOOST_DROP": {
+      "oneIn": 500,
+      "per": "kill"
+    },
+    "PET_SKIN_ENDERMAN_SLAYER": {
+      "oneIn": 400,
+      "per": "kill"
+    },
+    "PITCHIN_KOI": {
+      "oneIn": 200,
+      "per": "kill"
+    },
+    "PLASMA": {
+      "oneIn": 250,
+      "per": "kill"
+    },
+    "PLASMA_NUCLEUS": {
+      "oneIn": 5000,
+      "per": "kill"
+    },
+    "POINTY_EYE": {
+      "oneIn": 1333,
+      "per": "kill"
+    },
+    "POWER;7": {
+      "oneIn": 100,
+      "per": "kill"
+    },
+    "PRECURSOR_EYE": {
+      "oneIn": 893,
+      "per": "run"
+    },
+    "PRIMORDIAL_EYE": {
+      "oneIn": 5000,
+      "per": "kill"
+    },
+    "PRINCE_CROWN_JEWEL": {
+      "oneIn": 100,
+      "per": "kill"
+    },
+    "PROTECTION;7": {
+      "oneIn": 500,
+      "per": "kill"
+    },
+    "RADIOACTIVE_VIAL": {
+      "oneIn": 250,
+      "per": "Lord Jawbus"
+    },
+    "RAGNAROCK_AXE": {
+      "oneIn": 200,
+      "per": "kill"
+    },
+    "RAMPART_CHESTPLATE": {
+      "oneIn": 100,
+      "per": "kill"
+    },
+    "RAT;4": {
+      "oneIn": 250,
+      "per": "kill"
+    },
+    "RED_CLAW_EGG": {
+      "oneIn": 500,
+      "per": "kill"
+    },
+    "REINFORCED_NETTING": {
+      "oneIn": 100,
+      "per": "kill"
+    },
+    "RESTLESS_CAVE_TRAVEL_SCROLL": {
+      "oneIn": 2000,
+      "per": "kill"
+    },
+    "REVENANT_CATALYST": {
+      "oneIn": 200,
+      "per": "kill"
+    },
+    "REVERSE_REFORGE_STONE_CORE": {
+      "oneIn": 100,
+      "per": "kill"
+    },
+    "SCATHA;0": {
+      "oneIn": 133,
+      "per": "kill"
+    },
+    "SCAVENGER;4": {
+      "oneIn": 221,
+      "per": "kill"
+    },
+    "SCORCHED_BOOKS": {
+      "oneIn": 100,
+      "per": "kill"
+    },
+    "SCUTTLER_SHELL": {
+      "oneIn": 303,
+      "per": "kill"
+    },
+    "SCYTHE_BLADE": {
+      "oneIn": 500,
+      "per": "kill"
+    },
+    "SEVERED_HAND": {
+      "oneIn": 1333,
+      "per": "kill"
+    },
+    "SEVERED_PINCER": {
+      "oneIn": 200,
+      "per": "kill"
+    },
+    "SHADOW_ASSASSIN_CHESTPLATE": {
+      "oneIn": 163,
+      "per": "run"
+    },
+    "SHADOW_FURY": {
+      "oneIn": 325,
+      "per": "run"
+    },
+    "SHADOW_WARP_SCROLL": {
+      "oneIn": 556,
+      "per": "run"
+    },
+    "SHARD_OF_THE_SHREDDED": {
+      "oneIn": 1000,
+      "per": "kill"
+    },
+    "SHATTERED_PENDANT": {
+      "oneIn": 667,
+      "per": "kill"
+    },
+    "SHRIVELED_WASP": {
+      "oneIn": 500,
+      "per": "kill"
+    },
+    "SINFUL_DICE": {
+      "oneIn": 400,
+      "per": "kill"
+    },
+    "SINSEEKER_SCYTHE": {
+      "oneIn": 250,
+      "per": "Voidgloom T4 kill"
+    },
+    "SKELETON_KEY": {
+      "oneIn": 333,
+      "per": "kill"
+    },
+    "SLAYENT_RING": {
+      "oneIn": 667,
+      "per": "kill"
+    },
+    "SMITE;6": {
+      "oneIn": 400,
+      "per": "kill"
+    },
+    "SMOLDERING;6": {
+      "oneIn": 400,
+      "per": "kill"
+    },
+    "SNAKE_RUNE;1": {
+      "oneIn": 667,
+      "per": "kill"
+    },
+    "SNOWMAN;4": {
+      "oneIn": 4000,
+      "per": "kill"
+    },
+    "SORROW": {
+      "oneIn": 250,
+      "per": "kill"
+    },
+    "SOUL_OF_THE_OMEGA": {
+      "oneIn": 3333,
+      "per": "kill"
+    },
+    "SPIDER_CATALYST": {
+      "oneIn": 100,
+      "per": "kill"
+    },
+    "SPIRIT_BONE": {
+      "oneIn": 100,
+      "per": "Floor 4 chest"
+    },
+    "SPIRIT_MASK": {
+      "oneIn": 293,
+      "per": "run"
+    },
+    "SPIRIT_RUNE;1": {
+      "oneIn": 400,
+      "per": "kill"
+    },
+    "SPIRIT_WING": {
+      "oneIn": 150,
+      "per": "Floor 4 chest"
+    },
+    "SQUASH": {
+      "oneIn": 5000,
+      "per": "crop break"
+    },
+    "SQUEAKY_MOUSEMAT": {
+      "oneIn": 100,
+      "per": "kill"
+    },
+    "SQUID;0": {
+      "oneIn": 200,
+      "per": "kill"
+    },
+    "SQUID_BOOTS": {
+      "oneIn": 200,
+      "per": "kill"
+    },
+    "STEALTH;1": {
+      "oneIn": 1000,
+      "per": "kill"
+    },
+    "STORM_THE_FISH": {
+      "oneIn": 312,
+      "per": "run"
+    },
+    "STRONG_WOLF_CATALYST": {
+      "oneIn": 200,
+      "per": "kill"
+    },
+    "SUBZERO_INVERTER": {
+      "oneIn": 1000,
+      "per": "kill"
+    },
+    "SUMMONING_EYE": {
+      "oneIn": 100,
+      "per": "kill"
+    },
+    "SUMMONING_RING": {
+      "oneIn": 267,
+      "per": "run"
+    },
+    "TARANTULA_CATALYST": {
+      "oneIn": 200,
+      "per": "kill"
+    },
+    "TARANTULA_TALISMAN": {
+      "oneIn": 400,
+      "per": "kill"
+    },
+    "THIRD_MASTER_STAR": {
+      "oneIn": 163,
+      "per": "run"
+    },
+    "THUNDERLORD;7": {
+      "oneIn": 333,
+      "per": "run"
+    },
+    "TIKI_MASK": {
+      "oneIn": 152,
+      "per": "kill"
+    },
+    "TITANOBOA_SHED": {
+      "oneIn": 200,
+      "per": "kill"
+    },
+    "TREE_THE_FISH": {
+      "oneIn": 2000,
+      "per": "kill"
+    },
+    "ULTIMATE_FIRST_IMPRESSION;1": {
+      "oneIn": 250,
+      "per": "kill"
+    },
+    "ULTIMATE_MISSILE;1": {
+      "oneIn": 500,
+      "per": "kill"
+    },
+    "ULTIMATE_ONE_FOR_ALL;1": {
+      "oneIn": 100,
+      "per": "run"
+    },
+    "UMBER_KEY": {
+      "oneIn": 667,
+      "per": "kill"
+    },
+    "UNDEAD_CATALYST": {
+      "oneIn": 100,
+      "per": "kill"
+    },
+    "UNFANGED_VAMPIRE_PART": {
+      "oneIn": 100,
+      "per": "kill"
+    },
+    "VIAL_OF_VENOM": {
+      "oneIn": 1000,
+      "per": "kill"
+    },
+    "VIBRANT_CORAL": {
+      "oneIn": 100,
+      "per": "kill"
+    },
+    "VICIOUS;3": {
+      "oneIn": 200,
+      "per": "kill"
+    },
+    "VOLTA": {
+      "oneIn": 100,
+      "per": "kill"
+    },
+    "WAND_OF_STRENGTH": {
+      "oneIn": 200,
+      "per": "kill"
+    },
+    "WARDEN_HEART": {
+      "oneIn": 5000,
+      "per": "kill"
+    },
+    "WASHED_UP_SOUVENIR": {
+      "oneIn": 100,
+      "per": "kill"
+    },
+    "WEAK_WOLF_CATALYST": {
+      "oneIn": 200,
+      "per": "kill"
+    },
+    "WILSON_ENGINEERING_PLANS": {
+      "oneIn": 1000,
+      "per": "kill"
+    },
+    "WITHER_CHESTPLATE": {
+      "oneIn": 105,
+      "per": "run"
+    },
+    "WITHER_SHIELD_SCROLL": {
+      "oneIn": 556,
+      "per": "run"
+    },
+    "WOLF_TALISMAN": {
+      "oneIn": 200,
+      "per": "kill"
+    },
+    "ZOMBIE_SLAYER_RUNE;1": {
+      "oneIn": 400,
+      "per": "kill"
+    }
   }
 }

@@ -1,60 +1,65 @@
 {
-  "version": 1,
+  "version": 2,
   "name": "AllDrops Catalog",
+  "generatedFrom": "NotEnoughUpdates-REPO (rngscore + drop tables) + curated entries",
+  "renamedIds": {
+    "PESTILENCE_RUNE;1": "ZOMBIE_SLAYER_RUNE;1",
+    "END_STONE_IDOL": "ENDSTONE_IDOL",
+    "GABAGOOL_DISTILLATE": "CRUDE_GABAGOOL_DISTILLATE",
+    "RAREFINDER_CHIP": "RAREFINDER_GARDEN_CHIP",
+    "PRINCES_CROWN_JEWEL": "PRINCE_CROWN_JEWEL",
+    "GHOSTLY_BOOTS": "GHOST_BOOTS"
+  },
   "categories": [
-    {
-      "id": "dyes",
-      "file": "dyes.json",
-      "label": "Dyes",
-      "icon": "pink_dye"
-    },
     {
       "id": "slayers",
       "file": "slayers.json",
-      "label": "Slayers",
-      "icon": "iron_sword"
+      "label": "Slayers"
     },
     {
       "id": "dungeons",
       "file": "dungeons.json",
-      "label": "Dungeons",
-      "icon": "wither_skeleton_skull"
+      "label": "Dungeons"
     },
     {
-      "id": "farming",
-      "file": "farming.json",
-      "label": "Farming",
-      "icon": "wheat"
+      "id": "dyes",
+      "file": "dyes.json",
+      "label": "Dyes"
     },
     {
       "id": "fishing",
       "file": "fishing.json",
-      "label": "Fishing",
-      "icon": "fishing_rod"
+      "label": "Fishing"
     },
     {
       "id": "mining",
       "file": "mining.json",
-      "label": "Mining",
-      "icon": "diamond_pickaxe"
+      "label": "Mining"
+    },
+    {
+      "id": "farming",
+      "file": "farming.json",
+      "label": "Farming"
     },
     {
       "id": "diana",
       "file": "diana.json",
-      "label": "Diana",
-      "icon": "gold_ingot"
+      "label": "Diana"
+    },
+    {
+      "id": "combat",
+      "file": "combat.json",
+      "label": "Bosses & Combat"
+    },
+    {
+      "id": "events",
+      "file": "events.json",
+      "label": "Events"
     },
     {
       "id": "misc",
       "file": "misc.json",
-      "label": "Misc",
-      "icon": "nether_star"
+      "label": "Other"
     }
-  ],
-  "notes": [
-    "Dyes may appear in both the Dyes tab and their source tab; progress is keyed by id once.",
-    "Dungeon chest detection is planned; many dungeon entries use detect=chest.",
-    "Expand pets as a dedicated tab once pet-drop parsing is wired.",
-    "Validate all internal ids against NEU-REPO before release."
   ]
 }

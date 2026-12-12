@@ -1,78 +1,398 @@
 {
   "category": "mining",
   "label": "Mining",
-  "description": "Crystal Hollows ghosts, Glacite Mineshafts, nucleus, and mining dyes.",
+  "description": "Dwarven Mines, Crystal Hollows and Glacite Mineshaft rare drops.",
   "entries": [
     {
-      "id": "SORROW",
-      "name": "Sorrow",
+      "id": "PET_ITEM_EXP_SHARE_DROP",
+      "name": "Exp Share Core",
       "category": "mining",
-      "rarity": "LEGENDARY",
+      "subgroup": "Dwarven Mines & Deep Caverns",
+      "rarity": "EPIC",
       "sources": [
-        "Ghosts (Crystal Hollows)"
+        "Emerald Slime (0.01%)",
+        "Lapis Zombie (0.01%)",
+        "Miner Skeleton (0.01%)",
+        "Miner Zombie (0.01%)",
+        "Redstone Piglin (0.01%)",
+        "Sneaky Creeper (0.02%)"
+      ],
+      "detect": "magic_find"
+    },
+    {
+      "id": "GHOST_BOOTS",
+      "name": "Ghostly Boots",
+      "category": "mining",
+      "subgroup": "Dwarven Mines & Deep Caverns",
+      "rarity": "EPIC",
+      "sources": [
+        "Ghost (0.02%)"
       ],
       "detect": "magic_find",
-      "subgroup": "Crystal Hollows Ghosts"
+      "chatAliases": [
+        "Ghost Boots"
+      ],
+      "notes": "Confirm internal id (GHOST_BOOTS vs GHOSTLY_BOOTS)"
+    },
+    {
+      "id": "GLACITE_BOOTS",
+      "name": "Glacite Boots",
+      "category": "mining",
+      "subgroup": "Dwarven Mines & Deep Caverns",
+      "rarity": "EPIC",
+      "sources": [
+        "Glacite Walker (1%)"
+      ],
+      "detect": "magic_find"
+    },
+    {
+      "id": "GLACITE_CHESTPLATE",
+      "name": "Glacite Chestplate",
+      "category": "mining",
+      "subgroup": "Dwarven Mines & Deep Caverns",
+      "rarity": "EPIC",
+      "sources": [
+        "Glacite Walker (1%)"
+      ],
+      "detect": "magic_find"
+    },
+    {
+      "id": "GLACITE_HELMET",
+      "name": "Glacite Helmet",
+      "category": "mining",
+      "subgroup": "Dwarven Mines & Deep Caverns",
+      "rarity": "EPIC",
+      "sources": [
+        "Glacite Walker (1%)"
+      ],
+      "detect": "magic_find"
+    },
+    {
+      "id": "GLACITE_LEGGINGS",
+      "name": "Glacite Leggings",
+      "category": "mining",
+      "subgroup": "Dwarven Mines & Deep Caverns",
+      "rarity": "EPIC",
+      "sources": [
+        "Glacite Walker (1%)"
+      ],
+      "detect": "magic_find"
+    },
+    {
+      "id": "GOBLIN_EGG_BLUE",
+      "name": "Blue Goblin Egg",
+      "category": "mining",
+      "subgroup": "Dwarven Mines & Deep Caverns",
+      "rarity": "RARE",
+      "sources": [
+        "Creeperlobber (0.1%)",
+        "Goblin Flamethrower (0.1%)",
+        "Murderlover (0.1%)"
+      ],
+      "detect": "magic_find"
+    },
+    {
+      "id": "GLACITE_JEWEL",
+      "name": "Glacite Jewel",
+      "category": "mining",
+      "subgroup": "Dwarven Mines & Deep Caverns",
+      "rarity": "RARE",
+      "sources": [
+        "Glacite Walker (1%)"
+      ],
+      "detect": "magic_find"
+    },
+    {
+      "id": "GOBLIN_BOOTS",
+      "name": "Goblin Boots",
+      "category": "mining",
+      "subgroup": "Dwarven Mines & Deep Caverns",
+      "rarity": "RARE",
+      "sources": [
+        "Knifethrower (1%)",
+        "Goblin (1%)"
+      ],
+      "detect": "magic_find"
+    },
+    {
+      "id": "GOBLIN_CHESTPLATE",
+      "name": "Goblin Chestplate",
+      "category": "mining",
+      "subgroup": "Dwarven Mines & Deep Caverns",
+      "rarity": "RARE",
+      "sources": [
+        "Knifethrower (1%)",
+        "Goblin (1%)"
+      ],
+      "detect": "magic_find"
+    },
+    {
+      "id": "GOBLIN_EGG",
+      "name": "Goblin Egg",
+      "category": "mining",
+      "subgroup": "Dwarven Mines & Deep Caverns",
+      "rarity": "RARE",
+      "sources": [
+        "Goblin (1%)"
+      ],
+      "detect": "magic_find"
+    },
+    {
+      "id": "GOBLIN_HELMET",
+      "name": "Goblin Helmet",
+      "category": "mining",
+      "subgroup": "Dwarven Mines & Deep Caverns",
+      "rarity": "RARE",
+      "sources": [
+        "Knifethrower (1%)",
+        "Goblin (1%)"
+      ],
+      "detect": "magic_find"
+    },
+    {
+      "id": "GOBLIN_LEGGINGS",
+      "name": "Goblin Leggings",
+      "category": "mining",
+      "subgroup": "Dwarven Mines & Deep Caverns",
+      "rarity": "RARE",
+      "sources": [
+        "Knifethrower (1%)",
+        "Goblin (1%)"
+      ],
+      "detect": "magic_find"
+    },
+    {
+      "id": "LAPIS_LEGACY_DISC",
+      "name": "Gunpowder Mines Legacy Disc",
+      "category": "mining",
+      "subgroup": "Dwarven Mines & Deep Caverns",
+      "rarity": "RARE",
+      "sources": [
+        "Sneaky Creeper (0.1%)"
+      ],
+      "detect": "magic_find"
     },
     {
       "id": "PLASMA",
       "name": "Plasma",
       "category": "mining",
+      "subgroup": "Dwarven Mines & Deep Caverns",
       "rarity": "RARE",
       "sources": [
-        "Ghosts"
+        "Ghost (0.4%)"
       ],
-      "detect": "magic_find",
-      "subgroup": "Crystal Hollows Ghosts"
+      "detect": "magic_find"
+    },
+    {
+      "id": "SORROW",
+      "name": "Sorrow",
+      "category": "mining",
+      "subgroup": "Dwarven Mines & Deep Caverns",
+      "rarity": "RARE",
+      "sources": [
+        "Ghost (0.4%)"
+      ],
+      "detect": "magic_find"
     },
     {
       "id": "VOLTA",
       "name": "Volta",
       "category": "mining",
+      "subgroup": "Dwarven Mines & Deep Caverns",
       "rarity": "RARE",
       "sources": [
-        "Ghosts"
+        "Ghost (1%)"
       ],
-      "detect": "magic_find",
-      "subgroup": "Crystal Hollows Ghosts"
+      "detect": "magic_find"
     },
     {
-      "id": "GHOSTLY_BOOTS",
-      "name": "Ghostly Boots",
+      "id": "DIVAN_ALLOY",
+      "name": "Divan's Alloy",
       "category": "mining",
+      "subgroup": "Crystal Hollows",
+      "rarity": "LEGENDARY",
+      "sources": [
+        "Crystal Hollows"
+      ],
+      "detect": "magic_find"
+    },
+    {
+      "id": "JUNGLE_HEART",
+      "name": "Jungle Heart",
+      "category": "mining",
+      "subgroup": "Crystal Hollows",
+      "rarity": "LEGENDARY",
+      "sources": [
+        "Jungle Temple"
+      ],
+      "detect": "magic_find"
+    },
+    {
+      "id": "CORLEONITE",
+      "name": "Corleonite",
+      "category": "mining",
+      "subgroup": "Crystal Hollows",
       "rarity": "EPIC",
       "sources": [
-        "Ghosts"
+        "Mineshafts"
       ],
-      "chatAliases": [
-        "Ghost Boots"
-      ],
-      "detect": "magic_find",
-      "notes": "Confirm internal id (GHOST_BOOTS vs GHOSTLY_BOOTS)",
-      "subgroup": "Crystal Hollows Ghosts"
+      "detect": "magic_find"
     },
     {
       "id": "DIVAN_FRAGMENT",
-      "name": "Divan's Fragment",
+      "name": "Divan Fragment",
       "category": "mining",
+      "subgroup": "Crystal Hollows",
       "rarity": "EPIC",
       "sources": [
         "Crystal Hollows"
       ],
-      "detect": "magic_find",
-      "subgroup": "Crystal Hollows"
+      "detect": "magic_find"
     },
     {
-      "id": "AUTOMATON_PARTS",
-      "name": "Automaton Parts",
+      "id": "GEMSTONE_MIXTURE",
+      "name": "Gemstone Mixture",
       "category": "mining",
+      "subgroup": "Crystal Hollows",
       "rarity": "RARE",
       "sources": [
-        "Crystal Hollows automatons"
+        "Crystal Hollows"
       ],
-      "detect": "magic_find",
-      "notes": "Placeholder \u2014 expand into specific part ids",
-      "subgroup": "Automatons"
+      "detect": "magic_find"
+    },
+    {
+      "id": "SLUDGE_JUICE",
+      "name": "Sludge Juice",
+      "category": "mining",
+      "subgroup": "Crystal Hollows",
+      "rarity": "UNCOMMON",
+      "sources": [
+        "Crystal Hollows"
+      ],
+      "detect": "magic_find"
+    },
+    {
+      "id": "BAL;0",
+      "name": "Bal Pet",
+      "category": "mining",
+      "subgroup": "Crystal Hollows",
+      "rarity": "COMMON",
+      "sources": [
+        "Bal (0.015% per Hit)"
+      ],
+      "detect": "pet_drop",
+      "chatAliases": [
+        "Bal"
+      ]
+    },
+    {
+      "id": "SCATHA;0",
+      "name": "Scatha Pet",
+      "category": "mining",
+      "subgroup": "Crystal Hollows",
+      "rarity": "COMMON",
+      "sources": [
+        "Scatha (0.75%)"
+      ],
+      "detect": "pet_drop",
+      "chatAliases": [
+        "Scatha"
+      ]
+    },
+    {
+      "id": "FROZEN_SCUTE",
+      "name": "Frozen Scute",
+      "category": "mining",
+      "subgroup": "Glacite Mineshafts",
+      "rarity": "MYTHIC",
+      "sources": [
+        "Tungsten Corpse (0.06%)",
+        "Umber Corpse (0.06%)",
+        "Vanguard Corpse (0.30%)"
+      ],
+      "detect": "magic_find"
+    },
+    {
+      "id": "CAGED_WISP",
+      "name": "Caged Wisp",
+      "category": "mining",
+      "subgroup": "Glacite Mineshafts",
+      "rarity": "LEGENDARY",
+      "sources": [
+        "Tungsten Corpse (0.03%)",
+        "Umber Corpse (0.03%)",
+        "Vanguard Corpse (0.30%)"
+      ],
+      "detect": "magic_find"
+    },
+    {
+      "id": "DWARVEN_OS_METALLIC_MINIS",
+      "name": "Dwarven O's Metallic Minis",
+      "category": "mining",
+      "subgroup": "Glacite Mineshafts",
+      "rarity": "LEGENDARY",
+      "sources": [
+        "Tungsten Corpse (0.30%)",
+        "Umber Corpse (0.30%)"
+      ],
+      "detect": "magic_find"
+    },
+    {
+      "id": "LITTLEFOOT_FLUFF",
+      "name": "Littlefoot Fluff",
+      "category": "mining",
+      "subgroup": "Glacite Mineshafts",
+      "rarity": "LEGENDARY",
+      "sources": [
+        "Littlefoot (0.75%)"
+      ],
+      "detect": "magic_find"
+    },
+    {
+      "id": "SHATTERED_PENDANT",
+      "name": "Shattered Locket",
+      "category": "mining",
+      "subgroup": "Glacite Mineshafts",
+      "rarity": "LEGENDARY",
+      "sources": [
+        "Vanguard Corpse (0.15%)"
+      ],
+      "detect": "magic_find"
+    },
+    {
+      "id": "SKELETON_KEY",
+      "name": "Skeleton Key",
+      "category": "mining",
+      "subgroup": "Glacite Mineshafts",
+      "rarity": "LEGENDARY",
+      "sources": [
+        "Vanguard Corpse (0.30%)"
+      ],
+      "detect": "magic_find"
+    },
+    {
+      "id": "TUNGSTEN_KEY",
+      "name": "Tungsten Key",
+      "category": "mining",
+      "subgroup": "Glacite Mineshafts",
+      "rarity": "EPIC",
+      "sources": [
+        "Glacite Tunnels"
+      ],
+      "detect": "magic_find"
+    },
+    {
+      "id": "UMBER_KEY",
+      "name": "Umber Key",
+      "category": "mining",
+      "subgroup": "Glacite Mineshafts",
+      "rarity": "EPIC",
+      "sources": [
+        "Lapis Corpse (0.14%)",
+        "Tungsten Corpse (0.15%)",
+        "Umber Corpse (0.15%)"
+      ],
+      "detect": "magic_find"
     }
   ]
 }

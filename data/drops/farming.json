@@ -1,249 +1,285 @@
 {
   "category": "farming",
   "label": "Farming",
-  "description": "Rare crops from armor set bonuses, pests, and Harvest Feast.",
+  "description": "Garden pests and rare crops.",
   "entries": [
     {
-      "id": "CROPIE",
-      "name": "Cropie",
+      "id": "CHIRPING_STEREO",
+      "name": "Chirping Stereo",
       "category": "farming",
-      "rarity": "UNCOMMON",
-      "sources": [
-        "Melon armor set bonus"
-      ],
-      "detect": "rare_crop",
-      "subgroup": "Armor Set Crops"
-    },
-    {
-      "id": "SQUASH",
-      "name": "Squash",
-      "category": "farming",
-      "rarity": "RARE",
-      "sources": [
-        "Cropie armor set bonus"
-      ],
-      "detect": "rare_crop",
-      "subgroup": "Armor Set Crops"
-    },
-    {
-      "id": "FERMENTO",
-      "name": "Fermento",
-      "category": "farming",
-      "rarity": "EPIC",
-      "sources": [
-        "Squash armor set bonus"
-      ],
-      "detect": "rare_crop",
-      "subgroup": "Armor Set Crops"
-    },
-    {
-      "id": "HELIANTHUS",
-      "name": "Helianthus",
-      "category": "farming",
+      "subgroup": "Pests",
       "rarity": "LEGENDARY",
       "sources": [
-        "Fermento armor set bonus"
+        "Cricket (1%)"
       ],
-      "detect": "rare_crop",
-      "subgroup": "Armor Set Crops"
+      "detect": "magic_find"
     },
     {
-      "id": "SEASONING",
-      "name": "Seasoning",
+      "id": "RAT;4",
+      "name": "Rat Pet",
       "category": "farming",
-      "rarity": "UNCOMMON",
+      "subgroup": "Pests",
+      "rarity": "LEGENDARY",
       "sources": [
-        "Farming armor / feast"
+        "Rat (0.4%)"
       ],
-      "detect": "rare_crop",
-      "subgroup": "Armor Set Crops"
+      "detect": "pet_drop",
+      "chatAliases": [
+        "Rat"
+      ]
     },
     {
-      "id": "CORNUCOPIA",
-      "name": "Cornucopia",
+      "id": "SQUEAKY_MOUSEMAT",
+      "name": "Squeaky Mousemat",
       "category": "farming",
-      "rarity": "UNCOMMON",
+      "subgroup": "Pests",
+      "rarity": "LEGENDARY",
       "sources": [
-        "Fly pest"
+        "Field Mouse (1%)"
       ],
-      "detect": "rare_crop",
-      "subgroup": "Pests"
+      "detect": "magic_find"
     },
     {
-      "id": "CARROT_ZEST",
-      "name": "Carrot Zest",
+      "id": "ATMOSPHERIC_FILTER",
+      "name": "Atmospheric Filter",
       "category": "farming",
-      "rarity": "UNCOMMON",
+      "subgroup": "Pests",
+      "rarity": "RARE",
       "sources": [
-        "Cricket pest"
+        "Mite (0.5%)"
       ],
-      "detect": "rare_crop",
-      "subgroup": "Pests"
-    },
-    {
-      "id": "DEEPFRIES",
-      "name": "Deepfries",
-      "category": "farming",
-      "rarity": "UNCOMMON",
-      "sources": [
-        "Locust pest"
-      ],
-      "detect": "rare_crop",
-      "subgroup": "Pests"
+      "detect": "magic_find"
     },
     {
       "id": "AGGOURDIAN",
       "name": "Aggourdian",
       "category": "farming",
+      "subgroup": "Pests",
       "rarity": "UNCOMMON",
       "sources": [
         "Rat pest"
       ],
-      "detect": "rare_crop",
-      "subgroup": "Pests"
-    },
-    {
-      "id": "CANE_KNOT",
-      "name": "Cane Knot",
-      "category": "farming",
-      "rarity": "UNCOMMON",
-      "sources": [
-        "Mosquito pest"
-      ],
-      "detect": "rare_crop",
-      "subgroup": "Pests"
-    },
-    {
-      "id": "MELON_JUICE",
-      "name": "Melon Juice",
-      "category": "farming",
-      "rarity": "UNCOMMON",
-      "sources": [
-        "Earthworm pest"
-      ],
-      "detect": "rare_crop",
-      "subgroup": "Pests"
-    },
-    {
-      "id": "CACTUS_FLOWER",
-      "name": "Cactus Flower",
-      "category": "farming",
-      "rarity": "UNCOMMON",
-      "sources": [
-        "Mite pest"
-      ],
-      "detect": "rare_crop",
-      "subgroup": "Pests"
-    },
-    {
-      "id": "DESIGNER_COFFEE_BEANS",
-      "name": "Designer Coffee Beans",
-      "category": "farming",
-      "rarity": "UNCOMMON",
-      "sources": [
-        "Moth pest"
-      ],
-      "detect": "rare_crop",
-      "subgroup": "Pests"
-    },
-    {
-      "id": "FEASTFUNGUS",
-      "name": "Feastfungus",
-      "category": "farming",
-      "rarity": "UNCOMMON",
-      "sources": [
-        "Slug pest"
-      ],
-      "detect": "rare_crop",
-      "subgroup": "Pests"
+      "detect": "rare_crop"
     },
     {
       "id": "BOTROOT",
       "name": "Botroot",
       "category": "farming",
+      "subgroup": "Pests",
       "rarity": "UNCOMMON",
       "sources": [
         "Beetle pest"
       ],
-      "detect": "rare_crop",
-      "subgroup": "Pests"
+      "detect": "rare_crop"
     },
     {
-      "id": "SALTED_SUNFLOWER_SEEDS",
-      "name": "Salted Sunflower Seeds",
+      "id": "CACTUS_FLOWER",
+      "name": "Cactus Flower",
       "category": "farming",
+      "subgroup": "Pests",
       "rarity": "UNCOMMON",
       "sources": [
-        "Dragonfly pest"
+        "Mite pest"
       ],
-      "detect": "rare_crop",
-      "subgroup": "Pests"
+      "detect": "rare_crop"
+    },
+    {
+      "id": "CANE_KNOT",
+      "name": "Cane Knot",
+      "category": "farming",
+      "subgroup": "Pests",
+      "rarity": "UNCOMMON",
+      "sources": [
+        "Mosquito pest"
+      ],
+      "detect": "rare_crop"
+    },
+    {
+      "id": "CARROT_ZEST",
+      "name": "Carrot Zest",
+      "category": "farming",
+      "subgroup": "Pests",
+      "rarity": "UNCOMMON",
+      "sources": [
+        "Cricket pest"
+      ],
+      "detect": "rare_crop"
+    },
+    {
+      "id": "CORNUCOPIA",
+      "name": "Cornucopia",
+      "category": "farming",
+      "subgroup": "Pests",
+      "rarity": "UNCOMMON",
+      "sources": [
+        "Fly pest"
+      ],
+      "detect": "rare_crop"
     },
     {
       "id": "CRYSTALIZED_MOONLIGHT",
       "name": "Crystalized Moonlight",
       "category": "farming",
+      "subgroup": "Pests",
       "rarity": "UNCOMMON",
       "sources": [
         "Firefly pest"
       ],
-      "detect": "rare_crop",
-      "subgroup": "Pests"
+      "detect": "rare_crop"
+    },
+    {
+      "id": "DEEPFRIES",
+      "name": "Deepfries",
+      "category": "farming",
+      "subgroup": "Pests",
+      "rarity": "UNCOMMON",
+      "sources": [
+        "Locust pest"
+      ],
+      "detect": "rare_crop"
+    },
+    {
+      "id": "DESIGNER_COFFEE_BEANS",
+      "name": "Designer Coffee Beans",
+      "category": "farming",
+      "subgroup": "Pests",
+      "rarity": "UNCOMMON",
+      "sources": [
+        "Moth pest"
+      ],
+      "detect": "rare_crop"
+    },
+    {
+      "id": "FEASTFUNGUS",
+      "name": "Feastfungus",
+      "category": "farming",
+      "subgroup": "Pests",
+      "rarity": "UNCOMMON",
+      "sources": [
+        "Slug pest"
+      ],
+      "detect": "rare_crop"
     },
     {
       "id": "FLORAL_GELATIN",
       "name": "Floral Gelatin",
       "category": "farming",
+      "subgroup": "Pests",
       "rarity": "UNCOMMON",
       "sources": [
         "Praying Mantis pest"
       ],
-      "detect": "rare_crop",
-      "subgroup": "Pests"
+      "detect": "rare_crop"
     },
     {
-      "id": "RAREFINDER_CHIP",
-      "name": "Rarefinder Chip",
+      "id": "MELON_JUICE",
+      "name": "Melon Juice",
       "category": "farming",
-      "rarity": "RARE",
+      "subgroup": "Pests",
+      "rarity": "UNCOMMON",
       "sources": [
-        "Rare crop"
+        "Earthworm pest"
       ],
-      "detect": "rare_crop",
-      "subgroup": "Garden Misc"
+      "detect": "rare_crop"
     },
     {
-      "id": "BURROWING_SPORES",
-      "name": "Burrowing Spores",
+      "id": "SALTED_SUNFLOWER_SEEDS",
+      "name": "Salted Sunflower Seeds",
       "category": "farming",
-      "rarity": "RARE",
+      "subgroup": "Pests",
+      "rarity": "UNCOMMON",
       "sources": [
-        "Very rare crop"
+        "Dragonfly pest"
       ],
-      "detect": "rare_crop",
-      "subgroup": "Garden Misc"
+      "detect": "rare_crop"
     },
     {
-      "id": "WARTY",
-      "name": "Warty",
+      "id": "HELIANTHUS",
+      "name": "Helianthus",
       "category": "farming",
-      "rarity": "EPIC",
+      "subgroup": "Rare Crops & Garden",
+      "rarity": "LEGENDARY",
       "sources": [
-        "Rare crop"
+        "Fermento armor set bonus"
       ],
-      "detect": "rare_crop",
-      "subgroup": "Garden Misc"
+      "detect": "rare_crop"
     },
     {
       "id": "RAY_OF_HELIOS",
       "name": "Ray of Helios",
       "category": "farming",
+      "subgroup": "Rare Crops & Garden",
       "rarity": "LEGENDARY",
       "sources": [
         "Farming rare drop"
       ],
-      "detect": "magic_find",
-      "subgroup": "Garden Misc"
+      "detect": "magic_find"
+    },
+    {
+      "id": "BURROWING_SPORES",
+      "name": "Burrowing Spores",
+      "category": "farming",
+      "subgroup": "Rare Crops & Garden",
+      "rarity": "EPIC",
+      "sources": [
+        "Very rare crop"
+      ],
+      "detect": "rare_crop"
+    },
+    {
+      "id": "FERMENTO",
+      "name": "Fermento",
+      "category": "farming",
+      "subgroup": "Rare Crops & Garden",
+      "rarity": "EPIC",
+      "sources": [
+        "Squash armor set bonus"
+      ],
+      "detect": "rare_crop"
+    },
+    {
+      "id": "WARTY",
+      "name": "Warty",
+      "category": "farming",
+      "subgroup": "Rare Crops & Garden",
+      "rarity": "EPIC",
+      "sources": [
+        "Rare crop"
+      ],
+      "detect": "rare_crop"
+    },
+    {
+      "id": "RAREFINDER_GARDEN_CHIP",
+      "name": "Rarefinder Chip",
+      "category": "farming",
+      "subgroup": "Rare Crops & Garden",
+      "rarity": "RARE",
+      "sources": [
+        "Rare crop"
+      ],
+      "detect": "rare_crop"
+    },
+    {
+      "id": "SQUASH",
+      "name": "Squash",
+      "category": "farming",
+      "subgroup": "Rare Crops & Garden",
+      "rarity": "RARE",
+      "sources": [
+        "Cropie armor set bonus"
+      ],
+      "detect": "rare_crop"
+    },
+    {
+      "id": "CROPIE",
+      "name": "Cropie",
+      "category": "farming",
+      "subgroup": "Rare Crops & Garden",
+      "rarity": "UNCOMMON",
+      "sources": [
+        "Melon armor set bonus"
+      ],
+      "detect": "rare_crop"
     }
   ]
 }

@@ -17,8 +17,10 @@ jobs:
           curl -sS -m 30 -o probe/avg3.json -w "avg3 %{http_code}\n" https://moulberry.codes/auction_averages/3day.json || true
           curl -sS -m 30 -o probe/avg_lbin1.json -w "avglbin %{http_code}\n" https://moulberry.codes/auction_averages_lbin/1day.json || true
           curl -sS -m 30 -o probe/bazaar.json -w "bazaar %{http_code}\n" https://api.hypixel.net/v2/skyblock/bazaar || true
-          for t in JUDGEMENT_CORE PET_BABY_YETI RUNE_ZOMBIE_SLAYER NECRON_HANDLE; do
-            curl -sS -m 30 -o probe/cofl_$t.json -w "cofl $t %{http_code}\n" https://sky.coflnet.com/api/item/price/$t || true
+          curl -sS -m 60 -o probe/cofl_neu.json -w "cofl neu %{http_code}\n" https://sky.coflnet.com/api/prices/neu || true
+          python3 -c "import json;d=json.load(open('probe/cofl_neu.json'));print('neu',len(d),{k:d.get(k) for k in ['JUDGEMENT_CORE','BABY_YETI;4','BABY_YETI;3','ZOMBIE_SLAYER_RUNE;1','ULTIMATE_CHIMERA;1','ATTRIBUTE_SHARD_SLAYER_DISCOUNT;1','DYE_AQUAMARINE','NECRON_HANDLE']})" || true
+          for t in "PET_BABY_YETI?Rarity=LEGENDARY" "RUNE_ZOMBIE_SLAYER?RuneLevel=1" "ATTRIBUTE_SHARD_SLAYER_DISCOUNT" "DYE_AQUAMARINE" JUDGEMENT_CORE; do
+            curl -sS -m 30 -o probe/cofl_$(echo $t|tr "?=" "__").json -w "cofl $t %{http_code}\n" https://sky.coflnet.com/api/item/price/$t || true
           done
           python3 - <<'PY'
           import json
