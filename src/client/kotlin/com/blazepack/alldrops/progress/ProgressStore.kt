@@ -127,6 +127,31 @@ object ProgressStore {
         return nowObtained
     }
 
+    /**
+     * Moves progress saved under old, wrong catalog ids (e.g. GHOSTLY_BOOTS) to the real id
+     * (GHOST_BOOTS), merging counts. Runs at startup; saves only if something moved.
+     */
+    fun migrateIds(renamed: Map<String, String>) {
+        if (renamed.isEmpty()) return
+        var moved = 0
+        for (map in profiles.values) {
+            for ((old, new) in renamed) {
+                val entry = map.remove(old) ?: continue
+                val existing = map[new]
+                map[new] = if (existing == null) entry else ObtainedEntry(
+                    at = minOf(existing.at, entry.at).takeIf { it > 0 } ?: maxOf(existing.at, entry.at),
+                    count = existing.count + entry.count,
+                )
+                moved++
+            }
+        }
+        if (moved > 0) {
+            AllDropsClient.LOGGER.info("Migrated {} progress entries to corrected item ids", moved)
+            revision++
+            save()
+        }
+    }
+
     fun isObtained(id: String): Boolean = obtainedMap().containsKey(id)
 
     fun obtainedCount(): Int = obtainedMap().size

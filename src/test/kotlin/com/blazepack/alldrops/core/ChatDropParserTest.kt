@@ -60,3 +60,19 @@ class ChatDropParserTest {
         assertEquals(emptyList(), DropNames.candidates("  "))
     }
 }
+
+class PriceIdsTest {
+    @Test
+    fun `bazaar candidates map books to ENCHANTMENT ids`() {
+        assertEquals(listOf("ENCHANTMENT_ULTIMATE_CHIMERA_1", "ULTIMATE_CHIMERA;1", "ULTIMATE_CHIMERA"), PriceIds.bazaarCandidates("ULTIMATE_CHIMERA;1", isBook = true))
+        assertEquals(listOf("RECOMBOBULATOR_3000"), PriceIds.bazaarCandidates("RECOMBOBULATOR_3000", isBook = false))
+    }
+
+    @Test
+    fun `coflnet sales query handles pets and refuses other levelled ids`() {
+        assertEquals("PET_BABY_YETI?Rarity=LEGENDARY", PriceIds.coflnetSalesQuery("BABY_YETI;4", isPet = true))
+        assertEquals("JUDGEMENT_CORE", PriceIds.coflnetSalesQuery("JUDGEMENT_CORE", isPet = false))
+        assertNull(PriceIds.coflnetSalesQuery("ZOMBIE_SLAYER_RUNE;1", isPet = false))
+        assertNull(PriceIds.coflnetSalesQuery("ODD;9", isPet = true))
+    }
+}

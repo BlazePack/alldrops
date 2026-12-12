@@ -6,6 +6,7 @@ import com.blazepack.alldrops.detect.DropDetector
 import com.blazepack.alldrops.gui.RareTrackScreen
 import com.blazepack.alldrops.progress.DropHistoryStore
 import com.blazepack.alldrops.progress.PriceStore
+import com.blazepack.alldrops.progress.ProgressStore
 import com.blazepack.alldrops.progress.SettingsStore
 import net.fabricmc.api.ClientModInitializer
 import net.fabricmc.fabric.api.client.command.v2.ClientCommandRegistrationCallback
@@ -21,6 +22,8 @@ object AllDropsClient : ClientModInitializer {
         DropCatalog.load()
         DropOdds.load()
         DropHistoryStore.load()
+        ProgressStore.migrateIds(DropCatalog.renamedIds)
+        DropHistoryStore.migrateIds(DropCatalog.renamedIds)
         PriceStore.load()
         DropDetector.register()
         registerCommands()

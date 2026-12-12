@@ -56,7 +56,19 @@ data class CategoryFile(
     val entries: List<DropEntry>? = null,
 )
 
-data class CategoryInfo(val id: String, val label: String)
+data class CategoryInfo(val id: String, val label: String, val description: String? = null)
+
+/**
+ * Per-item facts from the NEU item repository (data/drops/item_meta.json, built by
+ * scripts/catalog/build_catalog.py): in-game lore lines (with § colour codes), the vanilla
+ * material used as an icon fallback, and the wiki page.
+ */
+data class ItemMeta(
+    val lore: List<String>? = null,
+    val material: String? = null,
+    val damage: Int? = null,
+    val wiki: String? = null,
+)
 
 object DropCatalog {
     private val gson = Gson()
@@ -66,6 +78,12 @@ object DropCatalog {
     private val catalogIndex = HashMap<String, Int>()
     private val nameIndex = HashMap<String, String>() // DropNames.key(display / alias) -> id
     private val errors = mutableListOf<String>()
+    private val categoryDescriptions = HashMap<String, String>()
+    private var meta: Map<String, ItemMeta> = emptyMap()
+
+    /** Old (wrong) catalog ids -> real SkyBlock ids, from index.json `renamedIds`. Used to migrate saves. */
+    var renamedIds: Map<String, String> = emptyMap()
+        private set
 
     /** Human-readable problems from the last load (missing files, bad entries). Shown in the GUI. */
     val loadErrors: List<String> get() = errors.toList()
@@ -77,6 +95,9 @@ object DropCatalog {
         catalogIndex.clear()
         nameIndex.clear()
         errors.clear()
+        categoryDescriptions.clear()
+        meta = emptyMap()
+        renamedIds = emptyMap()
 
         val indexStream = openResource("data/alldrops/drops/index.json")
             ?: openDevFallback("index.json")
@@ -93,6 +114,9 @@ object DropCatalog {
                     error("index.json has no categories array")
                     return
                 }
+                index.getAsJsonObject("renamedIds")?.let { obj ->
+                    renamedIds = obj.entrySet().mapNotNull { (k, v) -> v.takeIf { it.isJsonPrimitive }?.asString?.let { k to it } }.toMap()
+                }
                 for (el in categories) {
                     val obj = el.takeIf { it.isJsonObject }?.asJsonObject ?: continue
                     val file = obj.get("file")?.takeIf { it.isJsonPrimitive }?.asString ?: continue
@@ -106,8 +130,31 @@ object DropCatalog {
             return
         }
 
+        loadMeta()
         AllDropsClient.LOGGER.info("Loaded {} drop entries ({} problems)", byId.size, errors.size)
     }
+
+    private fun loadMeta() {
+        val stream = openResource("data/alldrops/drops/item_meta.json") ?: openDevFallback("item_meta.json") ?: run {
+            error("item_meta.json not found — details view will have no lore")
+            return
+        }
+        try {
+            stream.use {
+                val root = gson.fromJson(InputStreamReader(it, StandardCharsets.UTF_8), JsonObject::class.java) ?: return
+                val out = HashMap<String, ItemMeta>(root.size() * 2)
+                for ((id, el) in root.entrySet()) {
+                    runCatching { gson.fromJson(el, ItemMeta::class.java) }.getOrNull()?.let { m -> out[id] = m }
+                }
+                meta = out
+            }
+        } catch (e: Exception) {
+            error("item_meta.json could not be read: ${e.message}")
+        }
+    }
+
+    fun meta(id: String): ItemMeta? = meta[id]
+    fun description(category: String): String? = categoryDescriptions[category]
 
     private fun error(msg: String) {
         errors += msg
@@ -139,6 +186,7 @@ object DropCatalog {
                     indexLabel ?: root.get("label")?.takeIf { e -> e.isJsonPrimitive }?.asString
                         ?: categoryKey.replaceFirstChar { c -> c.titlecase() },
                 )
+                root.get("description")?.takeIf { e -> e.isJsonPrimitive }?.asString?.let { d -> categoryDescriptions[categoryKey] = d }
                 val list = byCategory.getOrPut(categoryKey) { mutableListOf() }
                 val entries = root.getAsJsonArray("entries") ?: return
                 for ((i, el) in entries.withIndex()) {
@@ -211,7 +259,7 @@ object DropCatalog {
 
     /** Category ids in index.json order (matches the sidebar), not alphabetical. */
     fun categories(): Set<String> = byCategory.keys
-    fun categoryInfos(): List<CategoryInfo> = byCategory.keys.map { CategoryInfo(it, label(it)) }
+    fun categoryInfos(): List<CategoryInfo> = byCategory.keys.map { CategoryInfo(it, label(it), categoryDescriptions[it]) }
     fun label(category: String): String = categoryLabels[category] ?: category.replaceFirstChar { it.titlecase() }
     fun entriesIn(category: String): List<DropEntry> = byCategory[category].orEmpty()
     fun all(): Collection<DropEntry> = byId.values

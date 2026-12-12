@@ -2,6 +2,7 @@ package com.blazepack.alldrops.progress
 
 import com.blazepack.alldrops.AllDropsClient
 import com.blazepack.alldrops.catalog.DropCatalog
+import com.blazepack.alldrops.core.PriceIds
 import com.blazepack.alldrops.core.SafeFiles
 import com.google.gson.Gson
 import com.google.gson.JsonObject
@@ -23,16 +24,43 @@ sealed interface PriceStatus {
     data class Failed(val at: Long, val reason: String) : PriceStatus
 }
 
+enum class PriceSource(val label: String) {
+    BAZAAR("Bazaar"),
+    AUCTION_SALES("Auction House · median of recent sales"),
+    LOWEST_BIN("Auction House · lowest BIN"),
+}
+
 /**
- * Live SkyBlock prices (Hypixel Bazaar + Coflnet AH fallback), cached locally.
+ * One item's market data. [value] is the single number the GUI sorts and totals by:
+ * - Bazaar: the insta-sell price (top buy order) — what the item is worth if you sell it now.
+ * - Auction House: the median of recent sales (robust to bait and overpriced listings); the
+ *   lowest BIN is only used until sales data has been fetched, and is labelled as such.
+ */
+data class PriceQuote(
+    val value: Double,
+    val source: PriceSource,
+    val updatedAt: Long,
+    val instaBuy: Double? = null,
+    val instaSell: Double? = null,
+    val lowestBin: Double? = null,
+    val salesMin: Double? = null,
+    val salesMax: Double? = null,
+    val salesVolume: Double? = null,
+)
+
+/**
+ * Live SkyBlock prices from real market data only:
+ * - Hypixel Bazaar API (`/v2/skyblock/bazaar`), refreshed every 5 minutes.
+ * - Coflnet lowest BIN for every auction item (`/api/prices/neu`, one request), every 15 minutes.
+ * - Coflnet recent-sales median per auction item (`/api/item/price/<tag>`), each refreshed hourly,
+ *   fetched gradually in the background (rate-friendly).
  *
- * Each source fails independently: a Bazaar outage no longer skips the Coflnet pass, HTTP
- * errors and non-JSON bodies are reported instead of thrown away, and one bad cache value
- * cannot discard the whole cache. The last result is exposed as [status].
+ * There are no hardcoded prices any more: an item without market data shows as unknown.
+ * Quotes are cached on disk with their timestamps, so the GUI can say how old they are.
  */
 object PriceStore {
     private val gson = Gson()
-    private val prices = ConcurrentHashMap<String, Double>()
+    private val quotes = ConcurrentHashMap<String, PriceQuote>()
     private val cachePath = FabricLoader.getInstance().configDir.resolve("alldrops/prices.json")
     private val refreshing = AtomicBoolean(false)
     private val executor = Executors.newSingleThreadExecutor { r ->
@@ -43,30 +71,19 @@ object PriceStore {
         .followRedirects(HttpClient.Redirect.NORMAL)
         .build()
 
-    /** Static fallbacks when APIs are unreachable (approx bazaar/AH). */
-    private val fallback = mapOf(
-        "RECOMBOBULATOR_3000" to 9_800_000.0,
-        "HOT_POTATO_BOOK" to 80_000.0,
-        "FUMING_POTATO_BOOK" to 1_200_000.0,
-        "JUDGEMENT_CORE" to 185_000_000.0,
-        "OVERFLUX_CAPACITOR" to 42_000_000.0,
-        "DYE_BYZANTIUM" to 95_000_000.0,
-        "SCYTHE_BLADE" to 8_500_000.0,
-        "MINOS_RELIC" to 55_000_000.0,
-        "RADIOACTIVE_VIAL" to 120_000_000.0,
-        "NECRON_HANDLE" to 150_000_000.0,
-        "DIVAN_ALLOY" to 180_000_000.0,
-        "IMPLOSION_SCROLL" to 200_000_000.0,
-        "WITHER_SHIELD_SCROLL" to 180_000_000.0,
-        "SHADOW_WARP_SCROLL" to 160_000_000.0,
-        "CROPIE" to 120_000.0,
-        "SQUASH" to 400_000.0,
-        "FERMENTO" to 1_500_000.0,
-    )
+    private const val BAZAAR_TTL = 5 * 60_000L
+    private const val LBIN_TTL = 15 * 60_000L
+    private const val SALES_TTL = 60 * 60_000L
+    private const val SALES_PER_PASS = 40
 
     @Volatile
-    var lastUpdatedMs: Long = 0L
+    var bazaarUpdatedMs: Long = 0L
         private set
+    @Volatile
+    var auctionUpdatedMs: Long = 0L
+        private set
+    /** Kept for callers that show one "last updated" time: the newest of the sources. */
+    val lastUpdatedMs: Long get() = maxOf(bazaarUpdatedMs, auctionUpdatedMs)
 
     @Volatile
     var status: PriceStatus = PriceStatus.Idle
@@ -77,8 +94,8 @@ object PriceStore {
     var revision: Long = 0L
         private set
 
-    /** Items Coflnet has no price for (404 / empty); not re-asked until the game restarts. */
-    private val coflnetMisses = ConcurrentHashMap.newKeySet<String>()
+    private val salesFetchedAt = ConcurrentHashMap<String, Long>()
+    private val salesMisses = ConcurrentHashMap.newKeySet<String>()
 
     private class HttpStatusException(val code: Int, url: String) : Exception("HTTP $code from $url")
 
@@ -88,12 +105,16 @@ object PriceStore {
             is SafeFiles.ReadResult.Failed -> AllDropsClient.LOGGER.warn("Failed to read price cache", read.error)
             is SafeFiles.ReadResult.Ok -> try {
                 val obj = gson.fromJson(read.text, JsonObject::class.java)
-                if (obj != null) {
-                    lastUpdatedMs = obj.get("updated")?.takeIf { it.isJsonPrimitive }?.asLong ?: 0L
-                    obj.getAsJsonObject("prices")?.entrySet()?.forEach { (k, v) ->
-                        // Skip single bad values instead of failing the whole cache.
-                        val price = runCatching { v.asDouble }.getOrNull()
-                        if (price != null && price.isFinite() && price > 0) prices[k] = price
+                // Version 1 caches mixed in hardcoded fallback prices; they are discarded.
+                if (obj != null && obj.get("version")?.asInt == 2) {
+                    bazaarUpdatedMs = obj.get("bazaarAt")?.asLong ?: 0L
+                    auctionUpdatedMs = obj.get("auctionAt")?.asLong ?: 0L
+                    obj.getAsJsonObject("quotes")?.entrySet()?.forEach { (k, v) ->
+                        val q = runCatching { gson.fromJson(v, PriceQuote::class.java) }.getOrNull()
+                        if (q != null && q.value.isFinite() && q.value > 0) {
+                            quotes[k] = q
+                            if (q.source == PriceSource.AUCTION_SALES) salesFetchedAt[k] = q.updatedAt
+                        }
                     }
                 }
             } catch (e: Exception) {
@@ -101,32 +122,35 @@ object PriceStore {
                 AllDropsClient.LOGGER.warn("Price cache is corrupt; ignoring it", e)
             }
         }
-        // Seed fallbacks for anything missing
-        fallback.forEach { (id, v) -> prices.putIfAbsent(id, v) }
         revision++
-        refreshAsync(force = prices.size < 20)
+        refreshAsync()
     }
 
+    /** Cheap to call every frame: only starts work when a source is stale and nothing is running. */
     fun refreshAsync(force: Boolean = false) {
-        if (!force && System.currentTimeMillis() - lastUpdatedMs < 15 * 60_000L) return
+        val now = System.currentTimeMillis()
+        val bazaarDue = force || now - bazaarUpdatedMs > BAZAAR_TTL
+        val auctionDue = force || now - auctionUpdatedMs > LBIN_TTL
+        val salesDue = staleSalesIds(now).isNotEmpty()
+        if (!bazaarDue && !auctionDue && !salesDue) return
         if (!refreshing.compareAndSet(false, true)) return
         status = PriceStatus.Refreshing
         executor.execute {
             val ok = mutableListOf<String>()
             val failures = mutableListOf<String>()
             try {
-                runSource("Bazaar", ok, failures) { fetchBazaar() }
-                runSource("Coflnet", ok, failures) { fetchCoflnetForMissing() }
-                val now = System.currentTimeMillis()
-                if (ok.isNotEmpty()) {
-                    lastUpdatedMs = now
-                    saveCache()
-                    status = PriceStatus.Updated(now, ok.toList())
-                    AllDropsClient.LOGGER.info("Price store refreshed from {} ({} ids)", ok, prices.size)
+                if (bazaarDue) runSource("Bazaar", ok, failures) { fetchBazaar() }
+                if (auctionDue) runSource("Lowest BIN", ok, failures) { fetchLowestBins() }
+                revision++
+                runSource("Auction sales", ok, failures) { fetchSalesMedians() }
+                val now2 = System.currentTimeMillis()
+                saveCache()
+                status = if (ok.isNotEmpty() || failures.isEmpty()) {
+                    PriceStatus.Updated(now2, ok.toList())
                 } else {
-                    status = PriceStatus.Failed(now, failures.joinToString("; ").ifEmpty { "no source answered" })
-                    AllDropsClient.LOGGER.warn("Price refresh failed: {}", failures)
+                    PriceStatus.Failed(now2, failures.joinToString("; "))
                 }
+                if (failures.isNotEmpty()) AllDropsClient.LOGGER.warn("Price refresh problems: {}", failures)
             } catch (e: Exception) {
                 status = PriceStatus.Failed(System.currentTimeMillis(), e.message ?: e.javaClass.simpleName)
                 AllDropsClient.LOGGER.warn("Price refresh crashed", e)
@@ -140,31 +164,129 @@ object PriceStore {
     private inline fun runSource(name: String, ok: MutableList<String>, failures: MutableList<String>, block: () -> Int) {
         try {
             val n = block()
-            if (n > 0) ok += name else failures += "$name returned no prices"
+            if (n > 0) ok += name
         } catch (e: Exception) {
             failures += "$name: ${e.message ?: e.javaClass.simpleName}"
         }
     }
 
-    /** GET returning a parsed JSON object; throws on non-2xx or a body that is not a JSON object. */
     private fun getJson(url: String, timeoutSec: Long): JsonObject {
         val req = HttpRequest.newBuilder()
             .uri(URI.create(url))
             .timeout(Duration.ofSeconds(timeoutSec))
-            .header("User-Agent", "AllDrops/0.1 (Fabric rare-drop tracker)")
+            .header("User-Agent", "AllDrops/0.2 (Fabric rare-drop tracker)")
             .header("Accept", "application/json")
             .GET()
             .build()
         val res = http.send(req, HttpResponse.BodyHandlers.ofString())
-        if (res.statusCode() !in 200..299) throw HttpStatusException(res.statusCode(), url)
+        if (res.statusCode() !in 200..299) throw HttpStatusException(res.statusCode(), url.substringBefore('?'))
         return gson.fromJson(res.body(), JsonObject::class.java)
             ?: throw IllegalStateException("empty body from $url")
     }
 
-    fun get(id: String): Double {
-        val clean = id.substringBefore(';')
-        return prices[id] ?: prices[clean] ?: fallback[id] ?: fallback[clean] ?: 0.0
+    private fun isBook(id: String) = DropCatalog.meta(id)?.material == "minecraft:enchanted_book"
+    private fun isPet(id: String) = DropCatalog.get(id)?.safeDetect == "pet_drop" ||
+        DropCatalog.meta(id)?.lore?.lastOrNull()?.endsWith("PET") == true
+
+    private fun Double?.positive(): Double? = this?.takeIf { it.isFinite() && it > 0 }
+
+    /** @return number of catalog items priced from the Bazaar */
+    private fun fetchBazaar(): Int {
+        val root = getJson("https://api.hypixel.net/v2/skyblock/bazaar", 15)
+        if (root.get("success")?.asBoolean != true) {
+            throw IllegalStateException(root.get("cause")?.asString ?: "Bazaar answered success=false")
+        }
+        val products = root.getAsJsonObject("products") ?: return 0
+        val now = System.currentTimeMillis()
+        var n = 0
+        for (entry in DropCatalog.all()) {
+            val id = entry.safeId
+            val product = PriceIds.bazaarCandidates(id, isBook(id))
+                .firstNotNullOfOrNull { products.getAsJsonObject(it) } ?: continue
+            val qs = product.getAsJsonObject("quick_status") ?: continue
+            // quick_status.sellPrice = top buy order (insta-sell), buyPrice = lowest sell offer (insta-buy).
+            val instaSell = runCatching { qs.get("sellPrice")?.asDouble }.getOrNull().positive()
+            val instaBuy = runCatching { qs.get("buyPrice")?.asDouble }.getOrNull().positive()
+            val value = instaSell ?: instaBuy ?: continue
+            quotes[id] = PriceQuote(value, PriceSource.BAZAAR, now, instaBuy = instaBuy, instaSell = instaSell)
+            n++
+        }
+        bazaarUpdatedMs = now
+        return n.coerceAtLeast(1)
     }
+
+    /** Lowest BIN for every auction item in one request; only fills items without fresher sales data. */
+    private fun fetchLowestBins(): Int {
+        val root = getJson("https://sky.coflnet.com/api/prices/neu", 30)
+        val now = System.currentTimeMillis()
+        var n = 0
+        for (entry in DropCatalog.all()) {
+            val id = entry.safeId
+            if (quotes[id]?.source == PriceSource.BAZAAR) continue
+            val lbin = runCatching { root.get(id)?.asDouble }.getOrNull().positive() ?: continue
+            val existing = quotes[id]
+            quotes[id] = if (existing?.source == PriceSource.AUCTION_SALES) {
+                existing.copy(lowestBin = lbin)
+            } else {
+                PriceQuote(lbin, PriceSource.LOWEST_BIN, now, lowestBin = lbin)
+            }
+            n++
+        }
+        auctionUpdatedMs = now
+        return n.coerceAtLeast(1)
+    }
+
+    private fun staleSalesIds(now: Long): List<String> = DropCatalog.all().asSequence()
+        .map { it.safeId }
+        .filter { quotes[it]?.source != PriceSource.BAZAAR && it !in salesMisses }
+        .filter { now - (salesFetchedAt[it] ?: 0L) > SALES_TTL }
+        .toList()
+
+    /** Median of recent auction sales, a batch at a time, oldest data first. */
+    private fun fetchSalesMedians(): Int {
+        val now = System.currentTimeMillis()
+        val batch = staleSalesIds(now).sortedBy { salesFetchedAt[it] ?: 0L }.take(SALES_PER_PASS)
+        var found = 0
+        var errors = 0
+        for (id in batch) {
+            val query = PriceIds.coflnetSalesQuery(id, isPet(id))
+            if (query == null) {
+                salesMisses.add(id)
+                continue
+            }
+            try {
+                val obj = getJson("https://sky.coflnet.com/api/item/price/$query", 10)
+                val median = runCatching { obj.get("median")?.asDouble }.getOrNull().positive()
+                val volume = runCatching { obj.get("volume")?.asDouble }.getOrNull()
+                salesFetchedAt[id] = System.currentTimeMillis()
+                if (median == null || (volume ?: 0.0) <= 0.0) continue
+                val prev = quotes[id]
+                quotes[id] = PriceQuote(
+                    value = median,
+                    source = PriceSource.AUCTION_SALES,
+                    updatedAt = System.currentTimeMillis(),
+                    lowestBin = prev?.lowestBin,
+                    salesMin = runCatching { obj.get("min")?.asDouble }.getOrNull().positive(),
+                    salesMax = runCatching { obj.get("max")?.asDouble }.getOrNull().positive(),
+                    salesVolume = volume,
+                )
+                found++
+                if (found % 10 == 0) revision++
+            } catch (e: HttpStatusException) {
+                if (e.code == 404 || e.code == 400) salesMisses.add(id) else errors++
+                if (e.code == 429) break // rate limited — continue next pass
+            } catch (e: Exception) {
+                errors++
+            }
+            Thread.sleep(350)
+        }
+        if (found == 0 && errors > 0 && errors == batch.size) throw IllegalStateException("$errors requests failed")
+        return found
+    }
+
+    fun quote(id: String): PriceQuote? = quotes[id]
+
+    fun get(id: String): Double = quotes[id]?.value ?: 0.0
 
     fun totalObtainedValue(): Double {
         var sum = 0.0
@@ -172,16 +294,10 @@ object PriceStore {
             val got = ProgressStore.get(entry.safeId) ?: continue
             sum += get(entry.safeId) * got.count
         }
-        // Also count history-only values when progress empty for that id
-        if (sum <= 0.0) {
-            for (h in DropHistoryStore.all()) {
-                sum += get(h.id).takeIf { it > 0 } ?: h.estimatedValue
-            }
-        }
         return sum
     }
 
-    /** History total using live prices when known. */
+    /** History total using live prices when known, otherwise the value recorded at drop time. */
     fun totalHistoryValue(): Double =
         DropHistoryStore.all().sumOf { h ->
             val live = get(h.id)
@@ -195,93 +311,41 @@ object PriceStore {
         else -> "%.0f".format(v)
     }
 
-    /** @return number of prices updated */
-    private fun fetchBazaar(): Int {
-        val root = getJson("https://api.hypixel.net/v2/skyblock/bazaar", 12)
-        if (root.get("success")?.asBoolean != true) {
-            throw IllegalStateException(root.get("cause")?.asString ?: "Bazaar answered success=false")
-        }
-        val products = root.getAsJsonObject("products") ?: return 0
-        var n = 0
-        for ((id, el) in products.entrySet()) {
-            val qs = el.takeIf { it.isJsonObject }?.asJsonObject?.getAsJsonObject("quick_status") ?: continue
-            // Prefer buy price (what you'd pay); fall back to sell
-            val buy = runCatching { qs.get("buyPrice")?.asDouble }.getOrNull() ?: 0.0
-            val sell = runCatching { qs.get("sellPrice")?.asDouble }.getOrNull() ?: 0.0
-            val price = when {
-                buy > 0 && buy.isFinite() -> buy
-                sell > 0 && sell.isFinite() -> sell
-                else -> 0.0
-            }
-            if (price > 0) {
-                prices[id] = price
-                n++
-            }
-        }
-        return n
-    }
-
-    /** @return number of prices found; throws only if every request failed with an error. */
-    private fun fetchCoflnetForMissing(): Int {
-        val needed = DropCatalog.all().map { it.safeId }
-            .filter { get(it) <= 0.0 && it !in coflnetMisses }
-            .take(40)
-        if (needed.isEmpty()) return 1 // nothing to do counts as success
-        var found = 0
-        var errors = 0
-        var lastError: Exception? = null
-        for (id in needed) {
-            val tag = id.substringBefore(';')
-            try {
-                val obj = getJson("https://sky.coflnet.com/api/item/price/$tag", 6)
-                val median = runCatching { obj.get("median")?.asDouble ?: obj.get("mean")?.asDouble }.getOrNull() ?: 0.0
-                if (median > 0 && median.isFinite()) {
-                    prices[id] = median
-                    prices[tag] = median
-                    found++
-                } else {
-                    coflnetMisses.add(id)
-                }
-            } catch (e: HttpStatusException) {
-                if (e.code == 404 || e.code == 204) {
-                    coflnetMisses.add(id)
-                } else {
-                    errors++
-                    lastError = e
-                }
-                if (e.code == 429) break // rate limited — stop this pass
-            } catch (e: Exception) {
-                errors++
-                lastError = e
-            }
-            Thread.sleep(80)
-        }
-        if (found == 0 && errors > 0) throw lastError ?: IllegalStateException("all requests failed")
-        return found.coerceAtLeast(if (errors == 0) 1 else 0)
-    }
-
     private fun saveCache() {
         try {
             val obj = JsonObject()
-            obj.addProperty("updated", lastUpdatedMs)
+            obj.addProperty("version", 2)
+            obj.addProperty("bazaarAt", bazaarUpdatedMs)
+            obj.addProperty("auctionAt", auctionUpdatedMs)
             val map = JsonObject()
-            prices.forEach { (k, v) -> map.addProperty(k, v) }
-            obj.add("prices", map)
+            quotes.forEach { (k, v) -> map.add(k, gson.toJsonTree(v)) }
+            obj.add("quotes", map)
             SafeFiles.writeAtomic(cachePath, gson.toJson(obj))
         } catch (e: Exception) {
             AllDropsClient.LOGGER.warn("Failed to save price cache", e)
         }
     }
 
-    /** Short status line for the GUI, e.g. "Prices updated 4m ago". */
-    fun statusLine(now: Long = System.currentTimeMillis()): String = when (val s = status) {
-        PriceStatus.Idle -> if (lastUpdatedMs > 0) "Prices from cache (${ago(now - lastUpdatedMs)})" else "Prices: offline estimates"
-        PriceStatus.Refreshing -> "Refreshing prices…"
-        is PriceStatus.Updated -> "Prices updated ${ago(now - s.at)}"
-        is PriceStatus.Failed -> "Price refresh failed: ${s.reason}"
+    /** Short status line for the GUI, e.g. "Bazaar 2m ago · AH 9m ago". */
+    fun statusLine(now: Long = System.currentTimeMillis()): String {
+        val s = status
+        if (s is PriceStatus.Failed && quotes.isEmpty()) return "Price refresh failed: ${s.reason}"
+        if (bazaarUpdatedMs == 0L && auctionUpdatedMs == 0L) {
+            return if (s == PriceStatus.Refreshing) "Fetching live prices…" else "No price data yet"
+        }
+        val parts = buildList {
+            if (bazaarUpdatedMs > 0) add("Bazaar ${ago(now - bazaarUpdatedMs)}")
+            if (auctionUpdatedMs > 0) add("AH ${ago(now - auctionUpdatedMs)}")
+        }
+        val suffix = when (s) {
+            PriceStatus.Refreshing -> " · refreshing…"
+            is PriceStatus.Failed -> " · last refresh failed"
+            else -> ""
+        }
+        return "Prices: " + parts.joinToString(" · ") + suffix
     }
 
-    private fun ago(ms: Long): String {
+    fun ago(ms: Long): String {
         val m = (ms / 60_000L).coerceAtLeast(0)
         return when {
             m < 1 -> "just now"
