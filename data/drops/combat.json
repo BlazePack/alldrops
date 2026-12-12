@@ -1,0 +1,622 @@
+{
+  "category": "combat",
+  "label": "Bosses & Combat",
+  "description": "Rare drops from bosses, minibosses and mobs across the islands.",
+  "entries": [
+    {
+      "id": "FIRE_FREEZE_STAFF",
+      "name": "Fire Freeze Staff",
+      "category": "combat",
+      "subgroup": "Crimson Isle",
+      "rarity": "EPIC",
+      "sources": [
+        "Mage Outlaw (0.5%)"
+      ],
+      "detect": "magic_find"
+    },
+    {
+      "id": "FIRE_FURY_STAFF",
+      "name": "Fire Fury Staff",
+      "category": "combat",
+      "subgroup": "Crimson Isle",
+      "rarity": "EPIC",
+      "sources": [
+        "Magma Boss (0.5%)"
+      ],
+      "detect": "magic_find"
+    },
+    {
+      "id": "FIRE_VEIL_WAND",
+      "name": "Fire Veil Wand",
+      "category": "combat",
+      "subgroup": "Crimson Isle",
+      "rarity": "EPIC",
+      "sources": [
+        "Ashfang (0.5%)"
+      ],
+      "detect": "magic_find"
+    },
+    {
+      "id": "FLAMING_FIST",
+      "name": "Flaming Fist",
+      "category": "combat",
+      "subgroup": "Crimson Isle",
+      "rarity": "EPIC",
+      "sources": [
+        "Barbarian Duke X (0.5%)"
+      ],
+      "detect": "magic_find"
+    },
+    {
+      "id": "WAND_OF_STRENGTH",
+      "name": "Wand of Strength",
+      "category": "combat",
+      "subgroup": "Crimson Isle",
+      "rarity": "EPIC",
+      "sources": [
+        "Mage Outlaw (0.5%)"
+      ],
+      "detect": "magic_find"
+    },
+    {
+      "id": "MOLTEN_CUBE",
+      "name": "Molten Cube",
+      "category": "combat",
+      "subgroup": "Crimson Isle",
+      "rarity": "RARE",
+      "sources": [
+        "Magma Boss (0.5%)"
+      ],
+      "detect": "magic_find"
+    },
+    {
+      "id": "RAGNAROCK_AXE",
+      "name": "Ragnarock",
+      "category": "combat",
+      "subgroup": "Crimson Isle",
+      "rarity": "RARE",
+      "sources": [
+        "Bladesoul (0.5%)"
+      ],
+      "detect": "magic_find"
+    },
+    {
+      "id": "RAMPART_CHESTPLATE",
+      "name": "Rampart Chestplate",
+      "category": "combat",
+      "subgroup": "Crimson Isle",
+      "rarity": "RARE",
+      "sources": [
+        "Wither Skeleton (1%)"
+      ],
+      "detect": "magic_find"
+    },
+    {
+      "id": "COUNTER_STRIKE;5",
+      "name": "Counter Strike V Book",
+      "category": "combat",
+      "subgroup": "Crimson Isle",
+      "rarity": "UNCOMMON",
+      "sources": [
+        "Mage Outlaw (0.5%)"
+      ],
+      "detect": "magic_find",
+      "chatAliases": [
+        "Enchanted Book (Counter Strike V)"
+      ]
+    },
+    {
+      "id": "FIRE_ASPECT;3",
+      "name": "Fire Aspect III Book",
+      "category": "combat",
+      "subgroup": "Crimson Isle",
+      "rarity": "COMMON",
+      "sources": [
+        "Millennia-Aged Blaze (0.1%)"
+      ],
+      "detect": "magic_find",
+      "chatAliases": [
+        "Enchanted Book (Fire Aspect III)"
+      ]
+    },
+    {
+      "id": "VICIOUS;3",
+      "name": "Vicious III Book",
+      "category": "combat",
+      "subgroup": "Crimson Isle",
+      "rarity": "COMMON",
+      "sources": [
+        "Barbarian Duke X (0.5%)"
+      ],
+      "detect": "magic_find",
+      "chatAliases": [
+        "Enchanted Book (Vicious III)"
+      ]
+    },
+    {
+      "id": "TREE_THE_FISH",
+      "name": "Tree the Fish",
+      "category": "combat",
+      "subgroup": "Foraging Islands",
+      "rarity": "SPECIAL",
+      "sources": [
+        "Fig Tree Gift (0.05%)",
+        "Helix Tree Gift (0.05%)",
+        "Mangrove Tree Gift (0.05%)"
+      ],
+      "detect": "magic_find"
+    },
+    {
+      "id": "BEHEMOTH_POT_OF_HONEYCOMB",
+      "name": "Behemoth Pot of Honeycomb",
+      "category": "combat",
+      "subgroup": "Foraging Islands",
+      "rarity": "LEGENDARY",
+      "sources": [
+        "Beeheemoth (1%)"
+      ],
+      "detect": "magic_find"
+    },
+    {
+      "id": "ATTRIBUTE_SHARD_REPTILOID;1",
+      "name": "Chameleon Shard",
+      "category": "combat",
+      "subgroup": "Foraging Islands",
+      "rarity": "LEGENDARY",
+      "sources": [
+        "Fig Tree Gift (0.08%)",
+        "Helix Tree Gift (0.01%)",
+        "Mangrove Tree Gift (0.08%)"
+      ],
+      "detect": "magic_find"
+    },
+    {
+      "id": "FORESTS_FAVOR",
+      "name": "Forest's Favor",
+      "category": "combat",
+      "subgroup": "Foraging Islands",
+      "rarity": "LEGENDARY",
+      "sources": [
+        "Helix Tree Gift (0.02%)"
+      ],
+      "detect": "magic_find"
+    },
+    {
+      "id": "ATTRIBUTE_SHARD_TOUGH_CLAWS;1",
+      "name": "Grizzly Bear Shard",
+      "category": "combat",
+      "subgroup": "Foraging Islands",
+      "rarity": "LEGENDARY",
+      "sources": [
+        "Helix Tree Gift (1%)"
+      ],
+      "detect": "magic_find"
+    },
+    {
+      "id": "PET_ITEM_FORAGING_SKILL_BOOST_EPIC",
+      "name": "Epic Foraging Growth Boost",
+      "category": "combat",
+      "subgroup": "Foraging Islands",
+      "rarity": "EPIC",
+      "sources": [
+        "Helix Tree Gift (0.025%)"
+      ],
+      "detect": "magic_find"
+    },
+    {
+      "id": "STRONG_WOLF_CATALYST",
+      "name": "Strong Wolf Catalyst",
+      "category": "combat",
+      "subgroup": "Foraging Islands",
+      "rarity": "EPIC",
+      "sources": [
+        "Poochtergeist (0.5%)"
+      ],
+      "detect": "magic_find"
+    },
+    {
+      "id": "ARCANE;6",
+      "name": "Arcane VI Book",
+      "category": "combat",
+      "subgroup": "Foraging Islands",
+      "rarity": "RARE",
+      "sources": [
+        "Bambuleaf (1%)",
+        "Mochibear (1%)"
+      ],
+      "detect": "magic_find",
+      "chatAliases": [
+        "Enchanted Book (Arcane VI)"
+      ]
+    },
+    {
+      "id": "AXE_FADING_BLUE_RUNE;1",
+      "name": "Fading Blue Rune I",
+      "category": "combat",
+      "subgroup": "Foraging Islands",
+      "rarity": "RARE",
+      "sources": [
+        "Helix Tree Gift (0.02%)"
+      ],
+      "detect": "magic_find"
+    },
+    {
+      "id": "ATTRIBUTE_SHARD_CHOP;1",
+      "name": "Hummingbird Shard",
+      "category": "combat",
+      "subgroup": "Foraging Islands",
+      "rarity": "RARE",
+      "sources": [
+        "Fig Tree Gift (0.15%)",
+        "Helix Tree Gift (0.03%)",
+        "Mangrove Tree Gift (0.25%)"
+      ],
+      "detect": "magic_find"
+    },
+    {
+      "id": "PET_ITEM_FORAGING_SKILL_BOOST_RARE",
+      "name": "Rare Foraging Growth Boost",
+      "category": "combat",
+      "subgroup": "Foraging Islands",
+      "rarity": "RARE",
+      "sources": [
+        "Drybark (0.1%)",
+        "Howling Spirit (0.1%)",
+        "Pack Spirit (0.1%)",
+        "Poochtergeist (0.3%)",
+        "Restless Spirit (0.2%)",
+        "Soul of the Alpha (0.2%)",
+        "Wild Spirit (0.1%)"
+      ],
+      "detect": "magic_find"
+    },
+    {
+      "id": "PARK_CAVE_TRAVEL_SCROLL",
+      "name": "Travel Scroll to Howling Cave",
+      "category": "combat",
+      "subgroup": "Foraging Islands",
+      "rarity": "RARE",
+      "sources": [
+        "Pack Spirit (0.025%)"
+      ],
+      "detect": "magic_find"
+    },
+    {
+      "id": "RESTLESS_CAVE_TRAVEL_SCROLL",
+      "name": "Travel Scroll to Restless Cave",
+      "category": "combat",
+      "subgroup": "Foraging Islands",
+      "rarity": "RARE",
+      "sources": [
+        "Poochtergeist (0.05%)",
+        "Restless Spirit (0.025%)"
+      ],
+      "detect": "magic_find"
+    },
+    {
+      "id": "PARK_SOUL_CAVE_TRAVEL_SCROLL",
+      "name": "Travel Scroll to Soul Cave",
+      "category": "combat",
+      "subgroup": "Foraging Islands",
+      "rarity": "RARE",
+      "sources": [
+        "Howling Spirit (0.025%)"
+      ],
+      "detect": "magic_find"
+    },
+    {
+      "id": "PARK_SPIRIT_CAVE_TRAVEL_SCROLL",
+      "name": "Travel Scroll to Spirit Cave",
+      "category": "combat",
+      "subgroup": "Foraging Islands",
+      "rarity": "RARE",
+      "sources": [
+        "Wild Spirit (0.025%)"
+      ],
+      "detect": "magic_find"
+    },
+    {
+      "id": "WEAK_WOLF_CATALYST",
+      "name": "Weak Wolf Catalyst",
+      "category": "combat",
+      "subgroup": "Foraging Islands",
+      "rarity": "RARE",
+      "sources": [
+        "Soul of the Alpha (0.5%)"
+      ],
+      "detect": "magic_find"
+    },
+    {
+      "id": "AXE_FADING_GREEN_RUNE;1",
+      "name": "Fading Green Rune I",
+      "category": "combat",
+      "subgroup": "Foraging Islands",
+      "rarity": "UNCOMMON",
+      "sources": [
+        "Mangrove Tree Gift (0.02%)"
+      ],
+      "detect": "magic_find"
+    },
+    {
+      "id": "HOUND;0",
+      "name": "Hound Pet",
+      "category": "combat",
+      "subgroup": "Foraging Islands",
+      "rarity": "COMMON",
+      "sources": [
+        "Howling Spirit (0.025%)",
+        "Old Wolf (0.01%)",
+        "Pack Spirit (0.025%)",
+        "Poochtergeist (0.1%)",
+        "Restless Spirit (0.05%)",
+        "Soul of the Alpha (0.05%)",
+        "Wild Spirit (0.025%)",
+        "Wolf (0.025%)"
+      ],
+      "detect": "pet_drop",
+      "chatAliases": [
+        "Hound"
+      ]
+    },
+    {
+      "id": "KARMA;1",
+      "name": "Karma I Book",
+      "category": "combat",
+      "subgroup": "Foraging Islands",
+      "rarity": "COMMON",
+      "sources": [
+        "Helix Tree Gift (0.2%)"
+      ],
+      "detect": "magic_find",
+      "chatAliases": [
+        "Enchanted Book (Karma I)"
+      ]
+    },
+    {
+      "id": "STEALTH;1",
+      "name": "Stealth I Book",
+      "category": "combat",
+      "subgroup": "Foraging Islands",
+      "rarity": "COMMON",
+      "sources": [
+        "Chillblade (0.1%)",
+        "Chillshot (0.1%)"
+      ],
+      "detect": "magic_find",
+      "chatAliases": [
+        "Enchanted Book (Stealth I)"
+      ]
+    },
+    {
+      "id": "ULTIMATE_FIRST_IMPRESSION;1",
+      "name": "Ultimate First Impression I Book",
+      "category": "combat",
+      "subgroup": "Foraging Islands",
+      "rarity": "COMMON",
+      "sources": [
+        "Fig Tree Gift (0.25%)",
+        "Mangrove Tree Gift (0.4%)"
+      ],
+      "detect": "magic_find",
+      "chatAliases": [
+        "Enchanted Book (Ultimate First Impression I)"
+      ]
+    },
+    {
+      "id": "ULTIMATE_MISSILE;1",
+      "name": "Ultimate Missile I Book",
+      "category": "combat",
+      "subgroup": "Foraging Islands",
+      "rarity": "COMMON",
+      "sources": [
+        "Fig Tree Gift (0.15%)",
+        "Mangrove Tree Gift (0.2%)"
+      ],
+      "detect": "magic_find",
+      "chatAliases": [
+        "Enchanted Book (Ultimate Missile I)"
+      ]
+    },
+    {
+      "id": "PET_ITEM_FLYING_PIG",
+      "name": "Flying Pig",
+      "category": "combat",
+      "subgroup": "Hub & Spider's Den",
+      "rarity": "RARE",
+      "sources": [
+        "Shiny Pig (0.1442%)"
+      ],
+      "detect": "magic_find"
+    },
+    {
+      "id": "HARVESTING;6",
+      "name": "Harvesting VI Book",
+      "category": "combat",
+      "subgroup": "Hub & Spider's Den",
+      "rarity": "RARE",
+      "sources": [
+        "Shiny Pig (0.9611%)"
+      ],
+      "detect": "magic_find",
+      "chatAliases": [
+        "Enchanted Book (Harvesting VI)"
+      ]
+    },
+    {
+      "id": "WOLF_TALISMAN",
+      "name": "Wolf Talisman",
+      "category": "combat",
+      "subgroup": "Hub & Spider's Den",
+      "rarity": "UNCOMMON",
+      "sources": [
+        "Old Wolf (0.5%)"
+      ],
+      "detect": "magic_find"
+    },
+    {
+      "id": "GHOUL;0",
+      "name": "Ghoul Pet",
+      "category": "combat",
+      "subgroup": "Hub & Spider's Den",
+      "rarity": "COMMON",
+      "sources": [
+        "Crypt Ghoul (0.025%)",
+        "Golden Ghoul (0.1%)"
+      ],
+      "detect": "pet_drop",
+      "chatAliases": [
+        "Ghoul"
+      ]
+    },
+    {
+      "id": "ENDERMAN_CORTEX_REWRITER",
+      "name": "Enderman Cortex Rewriter",
+      "category": "combat",
+      "subgroup": "The End & Dragons",
+      "rarity": "MYTHIC",
+      "sources": [
+        "Voidling Extremist (0.1%)"
+      ],
+      "detect": "magic_find"
+    },
+    {
+      "id": "ENDER_DRAGON;4",
+      "name": "Ender Dragon Pet",
+      "category": "combat",
+      "subgroup": "The End & Dragons",
+      "rarity": "LEGENDARY",
+      "sources": [
+        "Old Ender Dragon (.025% per Summoning Eye)",
+        "Protector Ender Dragon (.025% per Summoning Eye)",
+        "Strong Ender Dragon (.025% per Summoning Eye)",
+        "Superior Ender Dragon (.025% per Summoning Eye)",
+        "Unstable Ender Dragon (.025% per Summoning Eye)",
+        "Wise Ender Dragon (.025% per Summoning Eye)",
+        "Young Ender Dragon (.025% per Summoning Eye)"
+      ],
+      "detect": "pet_drop",
+      "chatAliases": [
+        "Ender Dragon"
+      ]
+    },
+    {
+      "id": "PET_ITEM_TIER_BOOST_DROP",
+      "name": "Tier Boost Core",
+      "category": "combat",
+      "subgroup": "The End & Dragons",
+      "rarity": "LEGENDARY",
+      "sources": [
+        "End Stone Protector (0.2%)"
+      ],
+      "detect": "magic_find"
+    },
+    {
+      "id": "END_STONE_BOW",
+      "name": "End Stone Bow",
+      "category": "combat",
+      "subgroup": "The End & Dragons",
+      "rarity": "EPIC",
+      "sources": [
+        "Seer (0.5%)"
+      ],
+      "detect": "magic_find"
+    },
+    {
+      "id": "ENDER_DRAGON;3",
+      "name": "Ender Dragon Pet",
+      "category": "combat",
+      "subgroup": "The End & Dragons",
+      "rarity": "EPIC",
+      "sources": [
+        "Old Ender Dragon (.125% per Summoning Eye)",
+        "Protector Ender Dragon (.125% per Summoning Eye)",
+        "Strong Ender Dragon (.125% per Summoning Eye)",
+        "Superior Ender Dragon (.125% per Summoning Eye)",
+        "Unstable Ender Dragon (.125% per Summoning Eye)",
+        "Wise Ender Dragon (.125% per Summoning Eye)",
+        "Young Ender Dragon (.125% per Summoning Eye)"
+      ],
+      "detect": "pet_drop",
+      "chatAliases": [
+        "Ender Dragon"
+      ]
+    },
+    {
+      "id": "OBSIDIAN_CHESTPLATE",
+      "name": "Obsidian Chestplate",
+      "category": "combat",
+      "subgroup": "The End & Dragons",
+      "rarity": "EPIC",
+      "sources": [
+        "Obsidian Defender (0.5%)"
+      ],
+      "detect": "magic_find"
+    },
+    {
+      "id": "POWER;7",
+      "name": "Power VII Book",
+      "category": "combat",
+      "subgroup": "The End & Dragons",
+      "rarity": "EPIC",
+      "sources": [
+        "Superior Ender Dragon (1%)"
+      ],
+      "detect": "magic_find",
+      "chatAliases": [
+        "Enchanted Book (Power VII)"
+      ]
+    },
+    {
+      "id": "PROTECTION;7",
+      "name": "Protection VII Book",
+      "category": "combat",
+      "subgroup": "The End & Dragons",
+      "rarity": "EPIC",
+      "sources": [
+        "End Stone Protector (0.2%)"
+      ],
+      "detect": "magic_find",
+      "chatAliases": [
+        "Enchanted Book (Protection VII)"
+      ]
+    },
+    {
+      "id": "ENDER_MONOCLE",
+      "name": "Ender Monocle",
+      "category": "combat",
+      "subgroup": "The End & Dragons",
+      "rarity": "RARE",
+      "sources": [
+        "Seer (1%)"
+      ],
+      "detect": "magic_find"
+    },
+    {
+      "id": "PET_ITEM_COMBAT_SKILL_BOOST_RARE",
+      "name": "Rare Combat Growth Boost",
+      "category": "combat",
+      "subgroup": "The End & Dragons",
+      "rarity": "RARE",
+      "sources": [
+        "Seer (0.1%)"
+      ],
+      "detect": "magic_find"
+    },
+    {
+      "id": "ENDERMAN;0",
+      "name": "Enderman Pet",
+      "category": "combat",
+      "subgroup": "The End & Dragons",
+      "rarity": "COMMON",
+      "sources": [
+        "Enderman (0.05%)",
+        "Enderman (0.075%)",
+        "Enderman (0.1%)"
+      ],
+      "detect": "pet_drop",
+      "chatAliases": [
+        "Enderman"
+      ]
+    }
+  ]
+}

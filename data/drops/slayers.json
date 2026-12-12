@@ -1,352 +1,1039 @@
 {
   "category": "slayers",
   "label": "Slayers",
-  "description": "Rare drops from Slayer bosses and their mini-bosses.",
+  "description": "Rare drops and RNG-meter rewards from every Slayer boss.",
   "entries": [
     {
       "id": "SCYTHE_BLADE",
       "name": "Scythe Blade",
       "category": "slayers",
+      "subgroup": "Revenant Horror",
       "rarity": "LEGENDARY",
       "sources": [
         "Revenant Horror"
       ],
-      "detect": "magic_find",
-      "subgroup": "Revenant Horror"
-    },
-    {
-      "id": "SHARD_OF_THE_SHREDDED",
-      "name": "Shard of the Shredded",
-      "category": "slayers",
-      "rarity": "LEGENDARY",
-      "sources": [
-        "Revenant Horror"
-      ],
-      "chatAliases": [
-        "Shredded Sinew"
-      ],
-      "detect": "magic_find",
-      "subgroup": "Revenant Horror"
+      "detect": "magic_find"
     },
     {
       "id": "SEVERED_HAND",
       "name": "Severed Hand",
       "category": "slayers",
-      "rarity": "EPIC",
-      "sources": [
-        "Revenant Horror"
-      ],
-      "detect": "magic_find",
-      "subgroup": "Revenant Horror"
-    },
-    {
-      "id": "WARDEN_HEART",
-      "name": "Warden Heart",
-      "category": "slayers",
+      "subgroup": "Revenant Horror",
       "rarity": "LEGENDARY",
       "sources": [
-        "Revenant Horror T5"
+        "Revenant Horror"
       ],
-      "detect": "magic_find",
-      "subgroup": "Revenant Horror"
+      "detect": "magic_find"
     },
     {
-      "id": "REVENANT_CATALYST",
-      "name": "Revenant Catalyst",
+      "id": "SHARD_OF_THE_SHREDDED",
+      "name": "Shredded Sinew",
       "category": "slayers",
-      "rarity": "EPIC",
+      "subgroup": "Revenant Horror",
+      "rarity": "LEGENDARY",
       "sources": [
         "Revenant Horror"
       ],
-      "detect": "magic_find",
-      "subgroup": "Revenant Horror"
-    },
-    {
-      "id": "UNDEAD_CATALYST",
-      "name": "Undead Catalyst",
-      "category": "slayers",
-      "rarity": "RARE",
-      "sources": [
-        "Revenant Horror"
-      ],
-      "detect": "magic_find",
-      "subgroup": "Revenant Horror"
-    },
-    {
-      "id": "FOUL_FLESH",
-      "name": "Foul Flesh",
-      "category": "slayers",
-      "rarity": "RARE",
-      "sources": [
-        "Revenant Horror"
-      ],
-      "detect": "magic_find",
-      "subgroup": "Revenant Horror"
-    },
-    {
-      "id": "PESTILENCE_RUNE;1",
-      "name": "Pestilence Rune I",
-      "category": "slayers",
-      "rarity": "RARE",
-      "sources": [
-        "Revenant Horror"
-      ],
-      "detect": "magic_find",
-      "subgroup": "Revenant Horror"
-    },
-    {
-      "id": "BEHEADED_HORROR",
-      "name": "Beheaded Horror",
-      "category": "slayers",
-      "rarity": "EPIC",
-      "sources": [
-        "Revenant Horror"
-      ],
-      "detect": "magic_find",
-      "subgroup": "Revenant Horror"
+      "detect": "magic_find"
     },
     {
       "id": "SNAKE_RUNE;1",
       "name": "Snake Rune I",
       "category": "slayers",
+      "subgroup": "Revenant Horror",
       "rarity": "LEGENDARY",
       "sources": [
-        "Tarantula Broodfather"
+        "Revenant Horror"
       ],
-      "detect": "magic_find",
-      "subgroup": "Tarantula Broodfather"
+      "detect": "magic_find"
     },
     {
-      "id": "DIGESTED_MOSQUITO",
-      "name": "Digested Mosquito",
+      "id": "WARDEN_HEART",
+      "name": "Warden Heart",
       "category": "slayers",
+      "subgroup": "Revenant Horror",
       "rarity": "LEGENDARY",
       "sources": [
-        "Tarantula Broodfather"
+        "Revenant Horror"
       ],
-      "detect": "magic_find",
-      "subgroup": "Tarantula Broodfather"
+      "detect": "magic_find"
     },
     {
-      "id": "SHRIVELED_WASP",
-      "name": "Shriveled Wasp",
+      "id": "BEHEADED_HORROR",
+      "name": "Beheaded Horror",
       "category": "slayers",
+      "subgroup": "Revenant Horror",
       "rarity": "EPIC",
       "sources": [
-        "Tarantula Broodfather"
+        "Revenant Horror"
       ],
-      "detect": "magic_find",
-      "subgroup": "Tarantula Broodfather"
+      "detect": "magic_find"
     },
     {
-      "id": "ENSNARED_SNAIL",
-      "name": "Ensnared Snail",
+      "id": "FESTERING_MAGGOT",
+      "name": "Festering Maggot",
       "category": "slayers",
+      "subgroup": "Revenant Horror",
       "rarity": "EPIC",
       "sources": [
-        "Tarantula Broodfather"
+        "Revenant Horror"
       ],
-      "detect": "magic_find",
-      "subgroup": "Tarantula Broodfather"
+      "detect": "magic_find"
     },
     {
-      "id": "PRIMORDIAL_EYE",
-      "name": "Primordial Eye",
+      "id": "REVENANT_CATALYST",
+      "name": "Revenant Catalyst",
       "category": "slayers",
-      "rarity": "LEGENDARY",
-      "sources": [
-        "Tarantula Broodfather T5"
-      ],
-      "detect": "magic_find",
-      "subgroup": "Tarantula Broodfather"
-    },
-    {
-      "id": "TARANTULA_TALISMAN",
-      "name": "Tarantula Talisman",
-      "category": "slayers",
+      "subgroup": "Revenant Horror",
       "rarity": "EPIC",
       "sources": [
-        "Tarantula Broodfather"
+        "Revenant Horror"
       ],
-      "detect": "magic_find",
-      "subgroup": "Tarantula Broodfather"
-    },
-    {
-      "id": "FLY_SWATTER",
-      "name": "Fly Swatter",
-      "category": "slayers",
-      "rarity": "EPIC",
-      "sources": [
-        "Tarantula Broodfather"
-      ],
-      "detect": "magic_find",
-      "subgroup": "Tarantula Broodfather"
-    },
-    {
-      "id": "OVERFLUX_CAPACITOR",
-      "name": "Overflux Capacitor",
-      "category": "slayers",
-      "rarity": "EPIC",
-      "sources": [
-        "Sven Packmaster"
-      ],
-      "detect": "magic_find",
-      "subgroup": "Sven Packmaster"
-    },
-    {
-      "id": "RED_CLAW_EGG",
-      "name": "Red Claw Egg",
-      "category": "slayers",
-      "rarity": "EPIC",
-      "sources": [
-        "Sven Packmaster"
-      ],
-      "detect": "magic_find",
-      "subgroup": "Sven Packmaster"
-    },
-    {
-      "id": "COUTURE_RUNE;1",
-      "name": "Couture Rune I",
-      "category": "slayers",
-      "rarity": "LEGENDARY",
-      "sources": [
-        "Sven Packmaster"
-      ],
-      "detect": "magic_find",
-      "subgroup": "Sven Packmaster"
-    },
-    {
-      "id": "GRIZZLY_BAIT",
-      "name": "Grizzly Bait",
-      "category": "slayers",
-      "rarity": "RARE",
-      "sources": [
-        "Sven Packmaster"
-      ],
-      "detect": "magic_find",
-      "subgroup": "Sven Packmaster"
-    },
-    {
-      "id": "JUDGEMENT_CORE",
-      "name": "Judgement Core",
-      "category": "slayers",
-      "rarity": "LEGENDARY",
-      "sources": [
-        "Voidgloom Seraph"
-      ],
-      "detect": "magic_find",
-      "subgroup": "Voidgloom Seraph"
-    },
-    {
-      "id": "END_STONE_IDOL",
-      "name": "End Stone Idol",
-      "category": "slayers",
-      "rarity": "EPIC",
-      "sources": [
-        "Voidgloom Seraph"
-      ],
-      "detect": "magic_find",
-      "subgroup": "Voidgloom Seraph"
-    },
-    {
-      "id": "HANDY_BLOOD_CHALICE",
-      "name": "Handy Blood Chalice",
-      "category": "slayers",
-      "rarity": "EPIC",
-      "sources": [
-        "Voidgloom Seraph"
-      ],
-      "detect": "magic_find",
-      "subgroup": "Voidgloom Seraph"
+      "detect": "magic_find"
     },
     {
       "id": "SINSEEKER_SCYTHE",
       "name": "Sinseeker Scythe",
       "category": "slayers",
-      "rarity": "LEGENDARY",
-      "sources": [
-        "Voidgloom Seraph"
-      ],
-      "detect": "magic_find",
-      "subgroup": "Revenant Horror"
-    },
-    {
-      "id": "ETHERWARP_MERGER",
-      "name": "Etherwarp Merger",
-      "category": "slayers",
+      "subgroup": "Revenant Horror",
       "rarity": "EPIC",
       "sources": [
         "Voidgloom Seraph"
       ],
+      "detect": "magic_find"
+    },
+    {
+      "id": "FOUL_FLESH",
+      "name": "Foul Flesh",
+      "category": "slayers",
+      "subgroup": "Revenant Horror",
+      "rarity": "RARE",
+      "sources": [
+        "Revenant Horror"
+      ],
+      "detect": "magic_find"
+    },
+    {
+      "id": "ZOMBIE_SLAYER_RUNE;1",
+      "name": "Pestilence Rune I",
+      "category": "slayers",
+      "subgroup": "Revenant Horror",
+      "rarity": "RARE",
+      "sources": [
+        "Revenant Horror"
+      ],
+      "detect": "magic_find"
+    },
+    {
+      "id": "ATTRIBUTE_SHARD_UNDEAD_ESSENCE;1",
+      "name": "Revenant Shard",
+      "category": "slayers",
+      "subgroup": "Revenant Horror",
+      "rarity": "RARE",
+      "sources": [
+        "Revenant Horror"
+      ],
+      "detect": "magic_find"
+    },
+    {
+      "id": "REVENANT_VISCERA",
+      "name": "Revenant Viscera",
+      "category": "slayers",
+      "subgroup": "Revenant Horror",
+      "rarity": "RARE",
+      "sources": [
+        "Revenant Horror"
+      ],
+      "detect": "magic_find"
+    },
+    {
+      "id": "SMITE;6",
+      "name": "Smite VI Book",
+      "category": "slayers",
+      "subgroup": "Revenant Horror",
+      "rarity": "RARE",
+      "sources": [
+        "Revenant Horror"
+      ],
       "detect": "magic_find",
-      "subgroup": "Voidgloom Seraph"
+      "chatAliases": [
+        "Enchanted Book (Smite VI)"
+      ]
+    },
+    {
+      "id": "UNDEAD_CATALYST",
+      "name": "Undead Catalyst",
+      "category": "slayers",
+      "subgroup": "Revenant Horror",
+      "rarity": "RARE",
+      "sources": [
+        "Revenant Horror"
+      ],
+      "detect": "magic_find"
+    },
+    {
+      "id": "DARKNESS_WITHIN_RUNE;1",
+      "name": "Darkness Within Rune I",
+      "category": "slayers",
+      "subgroup": "Tarantula Broodfather",
+      "rarity": "LEGENDARY",
+      "sources": [
+        "Tarantula Broodfather"
+      ],
+      "detect": "magic_find"
+    },
+    {
+      "id": "DIGESTED_MOSQUITO",
+      "name": "Digested Mosquito",
+      "category": "slayers",
+      "subgroup": "Tarantula Broodfather",
+      "rarity": "LEGENDARY",
+      "sources": [
+        "Tarantula Broodfather"
+      ],
+      "detect": "magic_find"
+    },
+    {
+      "id": "ENSNARED_SNAIL",
+      "name": "Ensnared Snail",
+      "category": "slayers",
+      "subgroup": "Tarantula Broodfather",
+      "rarity": "LEGENDARY",
+      "sources": [
+        "Tarantula Broodfather"
+      ],
+      "detect": "magic_find"
+    },
+    {
+      "id": "PRIMORDIAL_EYE",
+      "name": "Primordial Eye",
+      "category": "slayers",
+      "subgroup": "Tarantula Broodfather",
+      "rarity": "LEGENDARY",
+      "sources": [
+        "Tarantula Broodfather"
+      ],
+      "detect": "magic_find"
+    },
+    {
+      "id": "ATTRIBUTE_SHARD_COCOON_CHANCE;1",
+      "name": "Primordial Shard",
+      "category": "slayers",
+      "subgroup": "Tarantula Broodfather",
+      "rarity": "LEGENDARY",
+      "sources": [
+        "Tarantula Broodfather"
+      ],
+      "detect": "magic_find"
+    },
+    {
+      "id": "SHRIVELED_WASP",
+      "name": "Shriveled Wasp",
+      "category": "slayers",
+      "subgroup": "Tarantula Broodfather",
+      "rarity": "LEGENDARY",
+      "sources": [
+        "Tarantula Broodfather"
+      ],
+      "detect": "magic_find"
+    },
+    {
+      "id": "BITE_RUNE;1",
+      "name": "Bite Rune I",
+      "category": "slayers",
+      "subgroup": "Tarantula Broodfather",
+      "rarity": "EPIC",
+      "sources": [
+        "Tarantula Broodfather"
+      ],
+      "detect": "magic_find"
+    },
+    {
+      "id": "FLY_SWATTER",
+      "name": "Fly Swatter",
+      "category": "slayers",
+      "subgroup": "Tarantula Broodfather",
+      "rarity": "EPIC",
+      "sources": [
+        "Tarantula Broodfather"
+      ],
+      "detect": "magic_find"
+    },
+    {
+      "id": "TARANTULA_CATALYST",
+      "name": "Tarantula Catalyst",
+      "category": "slayers",
+      "subgroup": "Tarantula Broodfather",
+      "rarity": "EPIC",
+      "sources": [
+        "Tarantula Broodfather"
+      ],
+      "detect": "magic_find"
+    },
+    {
+      "id": "TARANTULA_TALISMAN",
+      "name": "Tarantula Talisman",
+      "category": "slayers",
+      "subgroup": "Tarantula Broodfather",
+      "rarity": "EPIC",
+      "sources": [
+        "Tarantula Broodfather"
+      ],
+      "detect": "magic_find"
+    },
+    {
+      "id": "VIAL_OF_VENOM",
+      "name": "Vial of Venom",
+      "category": "slayers",
+      "subgroup": "Tarantula Broodfather",
+      "rarity": "EPIC",
+      "sources": [
+        "Tarantula Broodfather"
+      ],
+      "detect": "magic_find"
+    },
+    {
+      "id": "BANE_OF_ARTHROPODS;6",
+      "name": "Bane Of Arthropods VI Book",
+      "category": "slayers",
+      "subgroup": "Tarantula Broodfather",
+      "rarity": "RARE",
+      "sources": [
+        "Tarantula Broodfather"
+      ],
+      "detect": "magic_find",
+      "chatAliases": [
+        "Enchanted Book (Bane Of Arthropods VI)"
+      ]
+    },
+    {
+      "id": "SPIDER_CATALYST",
+      "name": "Spider Catalyst",
+      "category": "slayers",
+      "subgroup": "Tarantula Broodfather",
+      "rarity": "RARE",
+      "sources": [
+        "Tarantula Broodfather"
+      ],
+      "detect": "magic_find"
+    },
+    {
+      "id": "TARANTULA_SILK",
+      "name": "Tarantula Silk",
+      "category": "slayers",
+      "subgroup": "Tarantula Broodfather",
+      "rarity": "RARE",
+      "sources": [
+        "Tarantula Broodfather"
+      ],
+      "detect": "magic_find"
+    },
+    {
+      "id": "TOXIC_ARROW_POISON",
+      "name": "Toxic Arrow Poison",
+      "category": "slayers",
+      "subgroup": "Tarantula Broodfather",
+      "rarity": "UNCOMMON",
+      "sources": [
+        "Tarantula Broodfather"
+      ],
+      "detect": "magic_find"
+    },
+    {
+      "id": "COUTURE_RUNE;1",
+      "name": "Couture Rune I",
+      "category": "slayers",
+      "subgroup": "Sven Packmaster",
+      "rarity": "LEGENDARY",
+      "sources": [
+        "Sven Packmaster"
+      ],
+      "detect": "magic_find"
+    },
+    {
+      "id": "EVER_REGENERATING_HEART",
+      "name": "Ever Regenerating Heart",
+      "category": "slayers",
+      "subgroup": "Sven Packmaster",
+      "rarity": "LEGENDARY",
+      "sources": [
+        "Sven Packmaster"
+      ],
+      "detect": "magic_find"
+    },
+    {
+      "id": "NATURE_SPIRIT",
+      "name": "Nature Spirit",
+      "category": "slayers",
+      "subgroup": "Sven Packmaster",
+      "rarity": "LEGENDARY",
+      "sources": [
+        "Sven Packmaster"
+      ],
+      "detect": "magic_find"
+    },
+    {
+      "id": "ATTRIBUTE_SHARD_FRAGMENT_EXTRACT;1",
+      "name": "Packmaster Shard",
+      "category": "slayers",
+      "subgroup": "Sven Packmaster",
+      "rarity": "LEGENDARY",
+      "sources": [
+        "Sven Packmaster"
+      ],
+      "detect": "magic_find"
+    },
+    {
+      "id": "PLASMA_NUCLEUS",
+      "name": "Plasma Nucleus",
+      "category": "slayers",
+      "subgroup": "Sven Packmaster",
+      "rarity": "LEGENDARY",
+      "sources": [
+        "Sven Packmaster"
+      ],
+      "detect": "magic_find"
+    },
+    {
+      "id": "POINTY_EYE",
+      "name": "Pointy Eye",
+      "category": "slayers",
+      "subgroup": "Sven Packmaster",
+      "rarity": "LEGENDARY",
+      "sources": [
+        "Sven Packmaster"
+      ],
+      "detect": "magic_find"
+    },
+    {
+      "id": "SOUL_OF_THE_OMEGA",
+      "name": "Soul of the Omega",
+      "category": "slayers",
+      "subgroup": "Sven Packmaster",
+      "rarity": "LEGENDARY",
+      "sources": [
+        "Sven Packmaster"
+      ],
+      "detect": "magic_find"
+    },
+    {
+      "id": "OVERFLUX_CAPACITOR",
+      "name": "Overflux Capacitor",
+      "category": "slayers",
+      "subgroup": "Sven Packmaster",
+      "rarity": "EPIC",
+      "sources": [
+        "Sven Packmaster"
+      ],
+      "detect": "magic_find"
+    },
+    {
+      "id": "RED_CLAW_EGG",
+      "name": "Red Claw Egg",
+      "category": "slayers",
+      "subgroup": "Sven Packmaster",
+      "rarity": "EPIC",
+      "sources": [
+        "Sven Packmaster"
+      ],
+      "detect": "magic_find"
+    },
+    {
+      "id": "SLAYENT_RING",
+      "name": "Slayen't Ring",
+      "category": "slayers",
+      "subgroup": "Sven Packmaster",
+      "rarity": "EPIC",
+      "sources": [
+        "Sven Packmaster"
+      ],
+      "detect": "magic_find"
+    },
+    {
+      "id": "BUTCHER;6",
+      "name": "Butcher VI Book",
+      "category": "slayers",
+      "subgroup": "Sven Packmaster",
+      "rarity": "RARE",
+      "sources": [
+        "Sven Packmaster"
+      ],
+      "detect": "magic_find",
+      "chatAliases": [
+        "Enchanted Book (Butcher VI)"
+      ]
+    },
+    {
+      "id": "CRITICAL;6",
+      "name": "Critical VI Book",
+      "category": "slayers",
+      "subgroup": "Sven Packmaster",
+      "rarity": "RARE",
+      "sources": [
+        "Sven Packmaster"
+      ],
+      "detect": "magic_find",
+      "chatAliases": [
+        "Enchanted Book (Critical VI)"
+      ]
+    },
+    {
+      "id": "FURBALL",
+      "name": "Furball",
+      "category": "slayers",
+      "subgroup": "Sven Packmaster",
+      "rarity": "RARE",
+      "sources": [
+        "Sven Packmaster"
+      ],
+      "detect": "magic_find"
+    },
+    {
+      "id": "GOLDEN_TOOTH",
+      "name": "Golden Tooth",
+      "category": "slayers",
+      "subgroup": "Sven Packmaster",
+      "rarity": "RARE",
+      "sources": [
+        "Sven Packmaster"
+      ],
+      "detect": "magic_find"
+    },
+    {
+      "id": "GRIZZLY_BAIT",
+      "name": "Grizzly Salmon",
+      "category": "slayers",
+      "subgroup": "Sven Packmaster",
+      "rarity": "RARE",
+      "sources": [
+        "Sven Packmaster"
+      ],
+      "detect": "magic_find"
+    },
+    {
+      "id": "HAMSTER_WHEEL",
+      "name": "Hamster Wheel",
+      "category": "slayers",
+      "subgroup": "Sven Packmaster",
+      "rarity": "RARE",
+      "sources": [
+        "Sven Packmaster"
+      ],
+      "detect": "magic_find"
+    },
+    {
+      "id": "SPIRIT_RUNE;1",
+      "name": "Spirit Rune I",
+      "category": "slayers",
+      "subgroup": "Sven Packmaster",
+      "rarity": "RARE",
+      "sources": [
+        "Sven Packmaster"
+      ],
+      "detect": "magic_find"
+    },
+    {
+      "id": "ENCHANT_RUNE;1",
+      "name": "Enchant Rune I",
+      "category": "slayers",
+      "subgroup": "Voidgloom Seraph",
+      "rarity": "LEGENDARY",
+      "sources": [
+        "Voidgloom Seraph"
+      ],
+      "detect": "magic_find"
+    },
+    {
+      "id": "ENDSTONE_IDOL",
+      "name": "End Stone Idol",
+      "category": "slayers",
+      "subgroup": "Voidgloom Seraph",
+      "rarity": "LEGENDARY",
+      "sources": [
+        "Voidgloom Seraph"
+      ],
+      "detect": "magic_find"
     },
     {
       "id": "ENDERSNAKE_RUNE;1",
       "name": "Endersnake Rune I",
       "category": "slayers",
+      "subgroup": "Voidgloom Seraph",
       "rarity": "LEGENDARY",
       "sources": [
         "Voidgloom Seraph"
       ],
+      "detect": "magic_find"
+    },
+    {
+      "id": "EXCEEDINGLY_RARE_ENDER_ARTIFACT_UPGRADER",
+      "name": "Exceedingly Rare Ender Artifact Upgrade",
+      "category": "slayers",
+      "subgroup": "Voidgloom Seraph",
+      "rarity": "LEGENDARY",
+      "sources": [
+        "Voidgloom Seraph"
+      ],
+      "detect": "magic_find"
+    },
+    {
+      "id": "HAZMAT_ENDERMAN",
+      "name": "Hazmat Enderman",
+      "category": "slayers",
+      "subgroup": "Voidgloom Seraph",
+      "rarity": "LEGENDARY",
+      "sources": [
+        "Voidgloom Seraph"
+      ],
+      "detect": "magic_find"
+    },
+    {
+      "id": "JUDGEMENT_CORE",
+      "name": "Judgement Core",
+      "category": "slayers",
+      "subgroup": "Voidgloom Seraph",
+      "rarity": "LEGENDARY",
+      "sources": [
+        "Voidgloom Seraph"
+      ],
+      "detect": "magic_find"
+    },
+    {
+      "id": "DRAGON_RUNE;1",
+      "name": "End Rune I",
+      "category": "slayers",
+      "subgroup": "Voidgloom Seraph",
+      "rarity": "EPIC",
+      "sources": [
+        "Voidgloom Seraph"
+      ],
+      "detect": "magic_find"
+    },
+    {
+      "id": "ETHERWARP_MERGER",
+      "name": "Etherwarp Merger",
+      "category": "slayers",
+      "subgroup": "Voidgloom Seraph",
+      "rarity": "EPIC",
+      "sources": [
+        "Voidgloom Seraph"
+      ],
+      "detect": "magic_find"
+    },
+    {
+      "id": "SINFUL_DICE",
+      "name": "Sinful Dice",
+      "category": "slayers",
+      "subgroup": "Voidgloom Seraph",
+      "rarity": "EPIC",
+      "sources": [
+        "Voidgloom Seraph"
+      ],
+      "detect": "magic_find"
+    },
+    {
+      "id": "SUMMONING_EYE",
+      "name": "Summoning Eye",
+      "category": "slayers",
+      "subgroup": "Voidgloom Seraph",
+      "rarity": "EPIC",
+      "sources": [
+        "Voidgloom Seraph",
+        "Voidling Extremist (0.08%)",
+        "Voidling Fanatic (0.04%)"
+      ],
+      "detect": "magic_find"
+    },
+    {
+      "id": "TRANSMISSION_TUNER",
+      "name": "Transmission Tuner",
+      "category": "slayers",
+      "subgroup": "Voidgloom Seraph",
+      "rarity": "EPIC",
+      "sources": [
+        "Voidgloom Seraph"
+      ],
+      "detect": "magic_find"
+    },
+    {
+      "id": "PET_SKIN_ENDERMAN_SLAYER",
+      "name": "Void Conqueror Enderman Skin",
+      "category": "slayers",
+      "subgroup": "Voidgloom Seraph",
+      "rarity": "EPIC",
+      "sources": [
+        "Voidgloom Seraph"
+      ],
+      "detect": "magic_find"
+    },
+    {
+      "id": "NULL_ATOM",
+      "name": "Null Atom",
+      "category": "slayers",
+      "subgroup": "Voidgloom Seraph",
+      "rarity": "RARE",
+      "sources": [
+        "Voidgloom Seraph"
+      ],
+      "detect": "magic_find"
+    },
+    {
+      "id": "TWILIGHT_ARROW_POISON",
+      "name": "Twilight Arrow Poison",
+      "category": "slayers",
+      "subgroup": "Voidgloom Seraph",
+      "rarity": "UNCOMMON",
+      "sources": [
+        "Voidgloom Seraph"
+      ],
+      "detect": "magic_find"
+    },
+    {
+      "id": "HANDY_BLOOD_CHALICE",
+      "name": "Handy Blood Chalice",
+      "category": "slayers",
+      "subgroup": "Voidgloom Seraph",
+      "rarity": "COMMON",
+      "sources": [
+        "Voidgloom Seraph"
+      ],
+      "detect": "magic_find"
+    },
+    {
+      "id": "MANA_STEAL;1",
+      "name": "Mana Steal I Book",
+      "category": "slayers",
+      "subgroup": "Voidgloom Seraph",
+      "rarity": "COMMON",
+      "sources": [
+        "Voidgloom Seraph"
+      ],
       "detect": "magic_find",
-      "subgroup": "Tarantula Broodfather"
+      "chatAliases": [
+        "Enchanted Book (Mana Steal I)"
+      ]
+    },
+    {
+      "id": "POCKET_ESPRESSO_MACHINE",
+      "name": "Pocket Espresso Machine",
+      "category": "slayers",
+      "subgroup": "Voidgloom Seraph",
+      "rarity": "COMMON",
+      "sources": [
+        "Voidgloom Seraph"
+      ],
+      "detect": "magic_find"
+    },
+    {
+      "id": "SMARTY_PANTS;1",
+      "name": "Smarty Pants I Book",
+      "category": "slayers",
+      "subgroup": "Voidgloom Seraph",
+      "rarity": "COMMON",
+      "sources": [
+        "Voidgloom Seraph"
+      ],
+      "detect": "magic_find",
+      "chatAliases": [
+        "Enchanted Book (Smarty Pants I)"
+      ]
+    },
+    {
+      "id": "SCORCHED_BOOKS",
+      "name": "Scorched Books",
+      "category": "slayers",
+      "subgroup": "Inferno Demonlord",
+      "rarity": "MYTHIC",
+      "sources": [
+        "Inferno Demonlord"
+      ],
+      "detect": "magic_find"
+    },
+    {
+      "id": "FIERY_BURST_RUNE;1",
+      "name": "Fiery Burst Rune I",
+      "category": "slayers",
+      "subgroup": "Inferno Demonlord",
+      "rarity": "LEGENDARY",
+      "sources": [
+        "Inferno Demonlord"
+      ],
+      "detect": "magic_find"
     },
     {
       "id": "HIGH_CLASS_ARCHFIEND_DICE",
       "name": "High Class Archfiend Dice",
       "category": "slayers",
+      "subgroup": "Inferno Demonlord",
       "rarity": "LEGENDARY",
       "sources": [
         "Inferno Demonlord"
       ],
-      "detect": "magic_find",
-      "subgroup": "Inferno Demonlord"
+      "detect": "magic_find"
     },
     {
-      "id": "ARCHFIEND_DICE",
-      "name": "Archfiend Dice",
+      "id": "LAVATEARS_RUNE;1",
+      "name": "Lavatears Rune I",
       "category": "slayers",
-      "rarity": "EPIC",
-      "sources": [
-        "Inferno Demonlord"
-      ],
-      "detect": "magic_find",
-      "subgroup": "Inferno Demonlord"
-    },
-    {
-      "id": "GABAGOOL_DISTILLATE",
-      "name": "Gabagool Distillate",
-      "category": "slayers",
-      "rarity": "RARE",
-      "sources": [
-        "Inferno Demonlord"
-      ],
-      "detect": "magic_find",
-      "notes": "Verify internal id against NEU-REPO",
-      "subgroup": "Inferno Demonlord"
-    },
-    {
-      "id": "WILSON_ENGINEERING_PLANS",
-      "name": "Wilson's Engineering Plans",
-      "category": "slayers",
+      "subgroup": "Inferno Demonlord",
       "rarity": "LEGENDARY",
       "sources": [
         "Inferno Demonlord"
       ],
-      "detect": "magic_find",
-      "subgroup": "Inferno Demonlord"
+      "detect": "magic_find"
+    },
+    {
+      "id": "SCORCHED_POWER_CRYSTAL",
+      "name": "Scorched Power Crystal",
+      "category": "slayers",
+      "subgroup": "Inferno Demonlord",
+      "rarity": "LEGENDARY",
+      "sources": [
+        "Inferno Demonlord"
+      ],
+      "detect": "magic_find"
     },
     {
       "id": "SUBZERO_INVERTER",
       "name": "Subzero Inverter",
       "category": "slayers",
+      "subgroup": "Inferno Demonlord",
+      "rarity": "LEGENDARY",
+      "sources": [
+        "Inferno Demonlord"
+      ],
+      "detect": "magic_find"
+    },
+    {
+      "id": "WILSON_ENGINEERING_PLANS",
+      "name": "Wilson's Engineering Plans",
+      "category": "slayers",
+      "subgroup": "Inferno Demonlord",
+      "rarity": "LEGENDARY",
+      "sources": [
+        "Inferno Demonlord"
+      ],
+      "detect": "magic_find"
+    },
+    {
+      "id": "ARCHFIEND_DICE",
+      "name": "Archfiend Dice",
+      "category": "slayers",
+      "subgroup": "Inferno Demonlord",
       "rarity": "EPIC",
       "sources": [
         "Inferno Demonlord"
       ],
+      "detect": "magic_find"
+    },
+    {
+      "id": "ARROW_BUNDLE_MAGMA",
+      "name": "Bundle of Magma Arrows",
+      "category": "slayers",
+      "subgroup": "Inferno Demonlord",
+      "rarity": "EPIC",
+      "sources": [
+        "Inferno Demonlord"
+      ],
+      "detect": "magic_find"
+    },
+    {
+      "id": "ATTRIBUTE_SHARD_ATTACK_SPEED;1",
+      "name": "Inferno Demonlord Shard",
+      "category": "slayers",
+      "subgroup": "Inferno Demonlord",
+      "rarity": "EPIC",
+      "sources": [
+        "Inferno Demonlord"
+      ],
+      "detect": "magic_find"
+    },
+    {
+      "id": "CRUDE_GABAGOOL_DISTILLATE",
+      "name": "Gabagool Distillate",
+      "category": "slayers",
+      "subgroup": "Inferno Demonlord",
+      "rarity": "RARE",
+      "sources": [
+        "Inferno Demonlord"
+      ],
       "detect": "magic_find",
-      "subgroup": "Inferno Demonlord"
+      "notes": "Verify internal id against NEU-REPO"
+    },
+    {
+      "id": "KELVIN_INVERTER",
+      "name": "Kelvin Inverter",
+      "category": "slayers",
+      "subgroup": "Inferno Demonlord",
+      "rarity": "RARE",
+      "sources": [
+        "Inferno Demonlord"
+      ],
+      "detect": "magic_find"
+    },
+    {
+      "id": "MANA_DISINTEGRATOR",
+      "name": "Mana Disintegrator",
+      "category": "slayers",
+      "subgroup": "Inferno Demonlord",
+      "rarity": "RARE",
+      "sources": [
+        "Inferno Demonlord"
+      ],
+      "detect": "magic_find"
+    },
+    {
+      "id": "SMOLDERING;6",
+      "name": "Smoldering VI Book",
+      "category": "slayers",
+      "subgroup": "Inferno Demonlord",
+      "rarity": "RARE",
+      "sources": [
+        "Inferno Demonlord"
+      ],
+      "detect": "magic_find",
+      "chatAliases": [
+        "Enchanted Book (Smoldering VI)"
+      ]
+    },
+    {
+      "id": "FINE_OPAL_GEM",
+      "name": " Fine Opal Gemstone",
+      "category": "slayers",
+      "subgroup": "Inferno Demonlord",
+      "rarity": "RARE",
+      "sources": [
+        "Inferno Demonlord"
+      ],
+      "detect": "magic_find"
+    },
+    {
+      "id": "ENCHANTED_BLAZE_POWDER",
+      "name": "Enchanted Blaze Powder",
+      "category": "slayers",
+      "subgroup": "Inferno Demonlord",
+      "rarity": "UNCOMMON",
+      "sources": [
+        "Inferno Demonlord"
+      ],
+      "detect": "magic_find"
+    },
+    {
+      "id": "ULTIMATE_REITERATE;1",
+      "name": "Ultimate Reiterate I Book",
+      "category": "slayers",
+      "subgroup": "Inferno Demonlord",
+      "rarity": "COMMON",
+      "sources": [
+        "Inferno Demonlord"
+      ],
+      "detect": "magic_find",
+      "chatAliases": [
+        "Enchanted Book (Ultimate Reiterate I)"
+      ]
+    },
+    {
+      "id": "GUARDIAN_LUCKY_BLOCK",
+      "name": "Guardian Lucky Block",
+      "category": "slayers",
+      "subgroup": "Riftstalker Bloodfiend",
+      "rarity": "MYTHIC",
+      "sources": [
+        "Riftstalker Bloodfiend"
+      ],
+      "detect": "magic_find"
+    },
+    {
+      "id": "BUBBA_BLISTER",
+      "name": "Bubba Blister",
+      "category": "slayers",
+      "subgroup": "Riftstalker Bloodfiend",
+      "rarity": "LEGENDARY",
+      "sources": [
+        "Riftstalker Bloodfiend"
+      ],
+      "detect": "magic_find"
+    },
+    {
+      "id": "ENCHANTED_BOOK_BUNDLE_THE_ONE",
+      "name": "Enchanted Book Bundle",
+      "category": "slayers",
+      "subgroup": "Riftstalker Bloodfiend",
+      "rarity": "LEGENDARY",
+      "sources": [
+        "Riftstalker Bloodfiend"
+      ],
+      "detect": "magic_find"
+    },
+    {
+      "id": "CHOCOLATE_CHIP",
+      "name": "Fang-tastic Chocolate Chip",
+      "category": "slayers",
+      "subgroup": "Riftstalker Bloodfiend",
+      "rarity": "LEGENDARY",
+      "sources": [
+        "Riftstalker Bloodfiend"
+      ],
+      "detect": "magic_find"
+    },
+    {
+      "id": "UNFANGED_VAMPIRE_PART",
+      "name": "Unfanged Vampire Part",
+      "category": "slayers",
+      "subgroup": "Riftstalker Bloodfiend",
+      "rarity": "LEGENDARY",
+      "sources": [
+        "Riftstalker Bloodfiend"
+      ],
+      "detect": "magic_find"
+    },
+    {
+      "id": "MCGRUBBER_BURGER",
+      "name": "McGrubber's Burger",
+      "category": "slayers",
+      "subgroup": "Riftstalker Bloodfiend",
+      "rarity": "EPIC",
+      "sources": [
+        "Riftstalker Bloodfiend"
+      ],
+      "detect": "magic_find"
+    },
+    {
+      "id": "SOULTWIST_RUNE;1",
+      "name": "Soultwist Rune I",
+      "category": "slayers",
+      "subgroup": "Riftstalker Bloodfiend",
+      "rarity": "EPIC",
+      "sources": [
+        "Riftstalker Bloodfiend"
+      ],
+      "detect": "magic_find"
+    },
+    {
+      "id": "ENCHANTED_BOOK_BUNDLE_QUANTUM",
+      "name": "Enchanted Book Bundle",
+      "category": "slayers",
+      "subgroup": "Riftstalker Bloodfiend",
+      "rarity": "UNCOMMON",
+      "sources": [
+        "Riftstalker Bloodfiend"
+      ],
+      "detect": "magic_find"
+    },
+    {
+      "id": "ATTRIBUTE_SHARD_SLAYER_DISCOUNT;1",
+      "name": "Paragon Shard",
+      "category": "slayers",
+      "subgroup": "Shared Slayer Loot",
+      "rarity": "LEGENDARY",
+      "sources": [
+        "Revenant Horror",
+        "Tarantula Broodfather",
+        "Sven Packmaster",
+        "Voidgloom Seraph",
+        "Inferno Demonlord"
+      ],
+      "detect": "magic_find"
     }
   ]
 }
