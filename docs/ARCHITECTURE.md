@@ -101,3 +101,18 @@ Unresolved drops go to a debug log / “Unknown rare drops” list so the catalo
   in `core/PriceIds.kt` (unit tested).
 - Stores (`progress/`) write atomically, back up unreadable files as `<name>.corrupt-<time>` before starting
   empty, expose a `revision` counter for GUI caches, and report load problems on the Settings page.
+
+## Animation
+
+All motion goes through `gui/theme/Motion.kt`, timed per frame (`Motion.frame()` at the start of
+`RareTrackScreen.extractRenderState`), so it runs at the same speed at any frame rate.
+
+- `Motion.hover(key, hovered)`: eased 0..1 per widget, used for glows, lifts and colour fades.
+- `Motion.smooth(key, target)`: values that glide (the sidebar's active highlight).
+- Press ripples: `HitMap.click` starts one for every handled click (opt out with
+  `ripple = false` for backdrops). They are drawn in two layers, page and details view, so a
+  ripple never shows through the overlay above it.
+- `Motion.appear(since, index)`: staggered rise-in for cards and group tiles.
+- `CategoryBrowsePage` zooms a group card out to the page when it opens and back into the
+  card on Back/Esc. Content drawn only as a transition backdrop drops its click targets
+  (`HitMap.truncate`).
