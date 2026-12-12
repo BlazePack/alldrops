@@ -78,7 +78,7 @@ class DropListModel(private val source: () -> List<DropEntry>) {
  */
 object DropGrid {
     const val MIN_CARD_W = 88
-    const val CARD_H = 72
+    const val CARD_H = 74
     const val GAP = 6
     private const val CHIP_H = 14
 
@@ -170,11 +170,10 @@ object DropGrid {
                 val hovered = ctx.hovered(cell, area)
                 card(ctx, entry, cell, hovered)
                 ctx.hits.add(cell, area) { button ->
-                    if (button == 1) {
-                        ProgressStore.toggleManual(entry.safeId)
-                        true
-                    } else {
-                        false
+                    when (button) {
+                        0 -> { ctx.openDetail(entry, cell); true }
+                        1 -> { ProgressStore.toggleManual(entry.safeId); true }
+                        else -> false
                     }
                 }
                 if (hovered) ctx.tooltip = tooltipFor(entry)
@@ -193,34 +192,58 @@ object DropGrid {
         ctx.g.fill(area.right - 2, thumbY, area.right, thumbY + thumbH, RareTheme.purple)
     }
 
+    private val hover = HashMap<String, Float>()
+    private var hoverNanos = 0L
+
+    /** Eased 0..1 hover amount per card, so highlight and lift fade instead of snapping. */
+    private fun hoverAmount(id: String, hovered: Boolean): Float {
+        val now = System.nanoTime()
+        val dt = if (hoverNanos == 0L) 16f else ((now - hoverNanos) / 1_000_000f).coerceIn(0f, 50f)
+        hoverNanos = now
+        val cur = hover[id] ?: 0f
+        val next = (cur + (if (hovered) 1f else -1f) * dt / 120f).coerceIn(0f, 1f)
+        if (next == 0f) hover.remove(id) else hover[id] = next
+        return next
+    }
+
     private fun card(ctx: PageContext, entry: DropEntry, r: Rect, hovered: Boolean) {
         val g = ctx.g
         val font = ctx.font
         val obtained = ProgressStore.isObtained(entry.safeId)
         val accent = RareTheme.categoryAccent(entry.safeCategory)
-        val fill = when {
-            hovered -> RareTheme.bgHover
-            obtained -> RareTheme.bgCard
-            else -> RareTheme.bgCardDim
-        }
-        Draw.panel(g, r.x, r.y, r.w, r.h, fill, if (obtained || hovered) accent else RareTheme.border)
-        ItemIcons.draw(g, entry.safeId, entry.safeCategory, r.centerX - 8, r.y + 6, 16)
-        Draw.centeredFit(g, font, entry.safeName, r.centerX, r.y + 26, r.w - 8, if (obtained) RareTheme.text else RareTheme.textMuted)
+        val rarityColor = RareTheme.rarityColor(entry.safeRarity)
+        val h = Draw.easeOutCubic(hoverAmount(entry.safeId, hovered))
+        val lift = if (h > 0.5f) 1 else 0
+        val y = r.y - lift
+
+        val base = if (obtained) RareTheme.bgCard else RareTheme.bgCardDim
+        val border = Draw.lerpColor(if (obtained) RareTheme.withAlpha(accent and 0xFFFFFF, 200) else RareTheme.border, accent, h)
+        Draw.card(g, r.x, y, r.w, r.h, Draw.lerpColor(base, RareTheme.bgHover, h * 0.8f), border)
+        // Icon slot: a recessed rounded square behind the icon.
+        val slot = 26
+        Draw.rfill(g, r.centerX - slot / 2, y + 5, slot, slot, RareTheme.withAlpha(0x000000, 70))
+        Draw.routline(g, r.centerX - slot / 2, y + 5, slot, slot, RareTheme.withAlpha(rarityColor and 0xFFFFFF, if (obtained) 140 else 60))
+        ItemIcons.draw(g, entry.safeId, entry.safeCategory, r.centerX - 8, y + 10, 16)
+
+        Draw.centeredFit(g, font, entry.safeName, r.centerX, y + 35, r.w - 8, if (obtained) RareTheme.text else RareTheme.textMuted)
         val price = PriceStore.get(entry.safeId)
-        val rarity = Rarity.parse(entry.safeRarity)
         Draw.centeredFit(
             g, font,
-            if (price > 0) PriceStore.format(price) else rarity.label,
-            r.centerX, r.y + 38, r.w - 8,
-            if (price > 0) RareTheme.gold else RareTheme.rarityColor(entry.safeRarity),
+            if (price > 0) PriceStore.format(price) else Rarity.parse(entry.safeRarity).label,
+            r.centerX, y + 46, r.w - 8,
+            if (price > 0) RareTheme.gold else rarityColor,
         )
         if (obtained) {
             val count = ProgressStore.get(entry.safeId)?.count ?: 1
-            Draw.panel(g, r.x + 10, r.bottom - 16, r.w - 20, 11, RareTheme.withAlpha(0x5CFF9A, 40), RareTheme.green)
-            Draw.centered(g, font, "Got ${count}x", r.centerX, r.bottom - 14, RareTheme.green)
+            val label = "✔ ${count}x"
+            val bw = font.width(label) + 10
+            Draw.rfill(g, r.centerX - bw / 2, y + r.h - 15, bw, 11, RareTheme.withAlpha(0x5CFF9A, 45))
+            Draw.centered(g, font, label, r.centerX, y + r.h - 13, RareTheme.green)
         } else {
-            Draw.centered(g, font, "Missing", r.centerX, r.bottom - 14, RareTheme.textDim)
+            Draw.centered(g, font, "Missing", r.centerX, y + r.h - 13, RareTheme.textDim)
         }
+        // Rarity strip along the bottom edge.
+        g.fill(r.x + 3, y + r.h - 2, r.right - 3, y + r.h - 1, RareTheme.withAlpha(rarityColor and 0xFFFFFF, if (obtained) 220 else 110))
     }
 
     fun tooltipFor(entry: DropEntry): List<Pair<String, Int>> {
@@ -235,9 +258,9 @@ object DropGrid {
         val progress = ProgressStore.get(entry.safeId)
         lines += if (progress != null) "Obtained ${progress.count}x" to RareTheme.green else "Not obtained yet" to RareTheme.orange
         if (entry.safeDetect == "chest" || entry.safeDetect == "manual") {
-            lines += "Not auto-detected yet — right-click to mark" to RareTheme.textDim
+            lines += "Chest loot: right-click to mark obtained" to RareTheme.textDim
         } else {
-            lines += "Right-click to toggle obtained" to RareTheme.textDim
+            lines += "Click for details · right-click to toggle obtained" to RareTheme.textDim
         }
         entry.notes?.takeIf { it.isNotBlank() }?.let { lines += it to RareTheme.textDim }
         return lines
