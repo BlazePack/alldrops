@@ -133,6 +133,22 @@ data class AppliedModifier(
 
 object DropModifiers {
 
+    /**
+     * Combines the copy shipped in the jar with one downloaded from the repo. The newer file
+     * (by `version`, ties go to the download) supplies the modifier list; Vincent years are the
+     * union of both, the download winning for a year present in both. A download with no
+     * modifiers at all is treated as broken and only its Vincent years are used.
+     */
+    fun merge(bundled: ModifierFile, remote: ModifierFile?): ModifierFile {
+        if (remote == null) return bundled
+        val remoteUsable = !remote.modifiers.isNullOrEmpty() && (remote.version ?: 0) >= (bundled.version ?: 0)
+        val base = if (remoteUsable) remote else bundled
+        val years = LinkedHashMap<String, VincentYear>()
+        bundled.vincent?.forEach { (y, v) -> if (v != null) years[y] = v }
+        remote.vincent?.forEach { (y, v) -> if (v != null && (!v.x2.isNullOrEmpty() || !v.x3.isNullOrEmpty())) years[y] = v }
+        return base.copy(vincent = years, vincentSource = base.vincentSource ?: bundled.vincentSource)
+    }
+
     fun forItem(file: ModifierFile, item: ModifierItem, live: LiveState): List<AppliedModifier> =
         file.modifiers.orEmpty().mapNotNull { def ->
         val act = def.activation ?: ModifierActivation(type = "always")
@@ -152,7 +168,7 @@ object DropModifiers {
         val picks = file.vincent?.get(year.toString())
         if (picks == null) {
             // Never show an old year's picks as current.
-            return AppliedModifier(def, ModifierStatus.UNKNOWN, "Year $year's dyes aren't in the bundled data yet; check Vincent's menu in game", null)
+            return AppliedModifier(def, ModifierStatus.UNKNOWN, "Year $year's dyes aren't known to AllDrops yet; check Vincent's menu in game", null)
         }
         val mult = when (id) {
             in picks.x3.orEmpty() -> 3.0

@@ -75,7 +75,7 @@ object ElectionStore {
     private fun fetch(): Snapshot {
         val req = HttpRequest.newBuilder(URI.create(URL))
             .timeout(Duration.ofSeconds(10))
-            .header("User-Agent", "AllDrops/0.2 (Fabric rare-drop tracker)")
+            .header("User-Agent", AllDropsClient.USER_AGENT)
             .GET().build()
         val res = http.send(req, HttpResponse.BodyHandlers.ofString())
         if (res.statusCode() !in 200..299) throw IllegalStateException("HTTP ${res.statusCode()}")

@@ -8,6 +8,7 @@ import com.blazepack.alldrops.core.PendingClaim
 import com.blazepack.alldrops.core.RewardChests
 import com.blazepack.alldrops.core.SourceContext
 import com.blazepack.alldrops.mixin.AbstractContainerScreenAccessor
+import com.blazepack.alldrops.progress.SettingsStore
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents
 import net.fabricmc.fabric.api.client.screen.v1.ScreenEvents
 import net.fabricmc.fabric.api.client.screen.v1.ScreenMouseEvents
@@ -40,18 +41,10 @@ object RewardChestWatcher {
 
     fun register() {
         ScreenEvents.AFTER_INIT.register { _, screen, _, _ ->
-            if (screen !is AbstractContainerScreen<*>) return@register
-            val title = screen.title.string
-            val tier = RewardChests.chestTier(title)
-            val croesus = RewardChests.isCroesus(title)
-            if (tier == null && !croesus) return@register
-            ScreenMouseEvents.afterMouseClick(screen).register { s, _, consumed ->
-                try {
-                    onClick(s as AbstractContainerScreen<*>, tier, croesus)
-                } catch (e: Exception) {
-                    AllDropsClient.LOGGER.warn("Reward chest click handling failed", e)
-                }
-                consumed
+            try {
+                watch(screen)
+            } catch (e: Exception) {
+                AllDropsClient.LOGGER.warn("Reward chest screen check failed", e)
             }
         }
         ClientTickEvents.END_CLIENT_TICK.register { _ ->
@@ -61,6 +54,23 @@ object RewardChestWatcher {
                 AllDropsClient.LOGGER.warn("Reward chest check failed", e)
                 pending = null
             }
+        }
+    }
+
+    private fun watch(screen: net.minecraft.client.gui.screens.Screen) {
+        if (screen !is AbstractContainerScreen<*>) return
+        if (!DropDetector.onHypixel() || !SettingsStore.settings.trackingEnabled) return
+        val title = screen.title.string
+        val tier = RewardChests.chestTier(title)
+        val croesus = RewardChests.isCroesus(title)
+        if (tier == null && !croesus) return
+        ScreenMouseEvents.afterMouseClick(screen).register { s, _, consumed ->
+            try {
+                onClick(s as AbstractContainerScreen<*>, tier, croesus)
+            } catch (e: Exception) {
+                AllDropsClient.LOGGER.warn("Reward chest click handling failed", e)
+            }
+            consumed
         }
     }
 

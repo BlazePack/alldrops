@@ -1,5 +1,6 @@
 package com.blazepack.alldrops.gui
 
+import com.blazepack.alldrops.AllDropsClient
 import com.blazepack.alldrops.catalog.DropCatalog
 import com.blazepack.alldrops.gui.layout.HitMap
 import com.blazepack.alldrops.gui.layout.Rect
@@ -123,7 +124,33 @@ class RareTrackScreen : Screen(Component.literal("RareTrack")) {
         PriceStore.refreshAsync()
     }
 
+    /**
+     * A bug in the book must never crash the game (say, mid-dungeon): the first error is logged,
+     * the book closes, and a chat line points to the log.
+     */
+    private var failed = false
+
+    private fun <T> guard(what: String, fallback: T, block: () -> T): T {
+        if (failed) return fallback
+        return try {
+            block()
+        } catch (e: Exception) {
+            failed = true
+            AllDropsClient.LOGGER.error("AllDrops book failed while {}; closing it", what, e)
+            val mc = net.minecraft.client.Minecraft.getInstance()
+            mc.execute {
+                if (mc.screen === this) mc.setScreen(null)
+                mc.player?.sendSystemMessage(Component.literal("§c[AllDrops] The book hit an error and closed. Details are in the game log."))
+            }
+            fallback
+        }
+    }
+
     override fun extractRenderState(graphics: GuiGraphicsExtractor, mouseX: Int, mouseY: Int, delta: Float) {
+        guard("drawing", Unit) { extractFrame(graphics, mouseX, mouseY, delta) }
+    }
+
+    private fun extractFrame(graphics: GuiGraphicsExtractor, mouseX: Int, mouseY: Int, delta: Float) {
         extractBackground(graphics, mouseX, mouseY, delta)
         graphics.nextStratum()
         hits.clear()
@@ -252,7 +279,10 @@ class RareTrackScreen : Screen(Component.literal("RareTrack")) {
         Draw.centered(graphics, font, "$got/$total", cx, footer.y + 47, RareTheme.textMuted)
     }
 
-    override fun mouseClicked(event: MouseButtonEvent, doubleClick: Boolean): Boolean {
+    override fun mouseClicked(event: MouseButtonEvent, doubleClick: Boolean): Boolean =
+        guard("handling a click", true) { onMouseClicked(event, doubleClick) }
+
+    private fun onMouseClicked(event: MouseButtonEvent, doubleClick: Boolean): Boolean {
         Motion.pressLayer = if (detail.isOpen) 1 else 0
         // Clicking anywhere outside the search bar / results leaves the search box.
         if (search.focused && !detail.isOpen && !search.contains(event.x(), event.y())) search.blur()
@@ -290,7 +320,10 @@ class RareTrackScreen : Screen(Component.literal("RareTrack")) {
      * Keyboard navigation: Tab / Shift+Tab switch sections, arrows + PgUp/PgDn/Home/End scroll,
      * S / Shift+S cycle sort, R reverses, M toggles missing-only, Esc leaves a subgroup first.
      */
-    override fun keyPressed(event: KeyEvent): Boolean {
+    override fun keyPressed(event: KeyEvent): Boolean =
+        guard("handling a key", true) { onKeyPressed(event) }
+
+    private fun onKeyPressed(event: KeyEvent): Boolean {
         val shift = (event.modifiers() and GLFW.GLFW_MOD_SHIFT) != 0
         val ctrl = (event.modifiers() and (GLFW.GLFW_MOD_CONTROL or GLFW.GLFW_MOD_SUPER)) != 0
         if (detail.isOpen) {

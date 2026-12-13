@@ -10,6 +10,8 @@ import com.blazepack.alldrops.progress.PriceStatus
 import com.blazepack.alldrops.progress.PriceStore
 import com.blazepack.alldrops.progress.ProgressStore
 import com.blazepack.alldrops.progress.SettingsStore
+import com.blazepack.alldrops.rates.DropRates
+import com.blazepack.alldrops.rates.RemoteData
 
 class SettingsPage : RarePage {
     private var confirmClear = false
@@ -31,6 +33,12 @@ class SettingsPage : RarePage {
         }
         row = toggle(ctx, x, row, w, "Notification sounds", s.soundEnabled) {
             SettingsStore.update { soundEnabled = !soundEnabled }
+        }
+        row = toggle(ctx, x, row, w, "Download Vincent's dyes + drop-rate updates", s.remoteDataEnabled) {
+            SettingsStore.update { remoteDataEnabled = !remoteDataEnabled }
+        }
+        row = toggle(ctx, x, row, w, "Count drops outside Hypixel (testing only)", s.detectOnAnyServer) {
+            SettingsStore.update { detectOnAnyServer = !detectOnAnyServer }
         }
         row = stepper(ctx, x, row, w, "Group an item's history above", "${s.historyGroupThreshold.coerceAtLeast(1)} records", THRESHOLDS) { dir ->
             val cur = THRESHOLDS.indexOfFirst { it >= s.historyGroupThreshold }.let { if (it < 0) THRESHOLDS.lastIndex else it }
@@ -83,7 +91,19 @@ class SettingsPage : RarePage {
             g, font, PriceStore.statusLine(now), statusX, row + 5, x + w - statusX,
             if (PriceStore.status is PriceStatus.Failed) RareTheme.orange else RareTheme.textMuted,
         )
-        row += 28
+        row += 22
+
+        val years = DropRates.vincentYears()
+        val remoteLine = buildString {
+            append("Vincent's dyes known for years ")
+            append(if (years.isEmpty()) "none" else "${years.first()}–${years.last()}")
+            when {
+                RemoteData.lastError != null -> append(" · update failed (${RemoteData.lastError})")
+                RemoteData.lastFetched > 0 -> append(" · updated ${(now - RemoteData.lastFetched) / 60_000} min ago")
+            }
+        }
+        Draw.textFit(g, font, remoteLine, x, row, w, if (RemoteData.lastError != null) RareTheme.orange else RareTheme.textMuted)
+        row += 16
 
         // Load problems: tell the player when a file was unreadable and where the backup went.
         val problems = listOfNotNull(
@@ -97,11 +117,12 @@ class SettingsPage : RarePage {
             row += boxH + 6
         }
 
-        Draw.panel(g, x, row, w, 52, RareTheme.bgRaised, RareTheme.border)
+        Draw.panel(g, x, row, w, 64, RareTheme.bgRaised, RareTheme.border)
         Draw.text(g, font, "Storage", x + 8, row + 8, RareTheme.text)
         Draw.textFit(g, font, "Progress: config/alldrops/progress.json", x + 8, row + 20, w - 16, RareTheme.textDim)
         Draw.textFit(g, font, "History: history.json · Prices: prices.json", x + 8, row + 32, w - 16, RareTheme.textDim)
-        row += 60
+        Draw.textFit(g, font, "Daily backups (last 7 days): config/alldrops/backups/", x + 8, row + 44, w - 16, RareTheme.textDim)
+        row += 72
 
         val obtained = ProgressStore.obtainedCount()
         val history = DropHistoryStore.all().size

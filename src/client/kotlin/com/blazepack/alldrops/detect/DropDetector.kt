@@ -4,6 +4,7 @@ import com.blazepack.alldrops.AllDropsClient
 import com.blazepack.alldrops.catalog.DropCatalog
 import com.blazepack.alldrops.core.ChatDropParser
 import com.blazepack.alldrops.core.DropSource
+import com.blazepack.alldrops.core.HypixelServer
 import com.blazepack.alldrops.core.ProfileChat
 import com.blazepack.alldrops.core.SourceResolver
 import com.blazepack.alldrops.progress.ProgressStore
@@ -42,7 +43,15 @@ object DropDetector {
         AllDropsClient.LOGGER.info("DropDetector registered")
     }
 
+    /** True when drops should be counted: on Hypixel, or anywhere if the testing setting is on. */
+    fun onHypixel(): Boolean {
+        if (SettingsStore.settings.detectOnAnyServer) return true
+        return HypixelServer.isHypixel(Minecraft.getInstance().currentServer?.ip)
+    }
+
     fun onChat(raw: String) {
+        // Another server (or /tellraw in singleplayer) could print a fake "RARE DROP!" line.
+        if (!onHypixel()) return
         if (onProfileLine(raw)) return
         if (!SettingsStore.settings.trackingEnabled) return
         RewardChestWatcher.onChatLine(raw)
