@@ -2,12 +2,13 @@ name: Shared prices
 
 # One price fetch for every AllDrops player: runs every 2 hours and publishes prices.json on the
 # "prices" release, which the mod downloads instead of calling Hypixel and Coflnet itself.
-# Schedules only run from the default branch; pushes that touch the script run it too.
+# Schedules only run from the default branch; pushes to main that touch the script run it too.
 on:
   schedule:
     - cron: "17 */2 * * *"
   workflow_dispatch:
   push:
+    branches: [main]
     paths:
       - scripts/prices/**
       - .github/workflows/prices.yml
