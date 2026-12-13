@@ -1,0 +1,11 @@
+name: Suggestion
+description: A drop that should be tracked, or an idea for the mod
+labels: [enhancement]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would you like?
+      description: For a missing drop, give the item name and where it drops.
+    validations:
+      required: true

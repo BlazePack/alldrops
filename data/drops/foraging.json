@@ -1,0 +1,145 @@
+{
+  "category": "foraging",
+  "label": "Foraging",
+  "description": "Rare rewards from Galatea Tree Gifts.",
+  "entries": [
+    {
+      "id": "TREE_THE_FISH",
+      "name": "Tree the Fish",
+      "category": "foraging",
+      "subgroup": "Tree Gifts",
+      "rarity": "SPECIAL",
+      "sources": [
+        "Fig Tree Gift (0.05%)",
+        "Helix Tree Gift (0.05%)",
+        "Mangrove Tree Gift (0.05%)"
+      ],
+      "detect": "magic_find"
+    },
+    {
+      "id": "ATTRIBUTE_SHARD_REPTILOID;1",
+      "name": "Chameleon Shard",
+      "category": "foraging",
+      "subgroup": "Tree Gifts",
+      "rarity": "LEGENDARY",
+      "sources": [
+        "Fig Tree Gift (0.08%)",
+        "Helix Tree Gift (0.01%)",
+        "Mangrove Tree Gift (0.08%)"
+      ],
+      "detect": "magic_find"
+    },
+    {
+      "id": "FORESTS_FAVOR",
+      "name": "Forest's Favor",
+      "category": "foraging",
+      "subgroup": "Tree Gifts",
+      "rarity": "LEGENDARY",
+      "sources": [
+        "Helix Tree Gift (0.02%)"
+      ],
+      "detect": "magic_find"
+    },
+    {
+      "id": "ATTRIBUTE_SHARD_TOUGH_CLAWS;1",
+      "name": "Grizzly Bear Shard",
+      "category": "foraging",
+      "subgroup": "Tree Gifts",
+      "rarity": "LEGENDARY",
+      "sources": [
+        "Helix Tree Gift (1%)"
+      ],
+      "detect": "magic_find"
+    },
+    {
+      "id": "PET_ITEM_FORAGING_SKILL_BOOST_EPIC",
+      "name": "Epic Foraging Growth Boost",
+      "category": "foraging",
+      "subgroup": "Tree Gifts",
+      "rarity": "EPIC",
+      "sources": [
+        "Helix Tree Gift (0.025%)"
+      ],
+      "detect": "magic_find"
+    },
+    {
+      "id": "AXE_FADING_BLUE_RUNE;1",
+      "name": "Fading Blue Rune I",
+      "category": "foraging",
+      "subgroup": "Tree Gifts",
+      "rarity": "RARE",
+      "sources": [
+        "Helix Tree Gift (0.02%)"
+      ],
+      "detect": "magic_find"
+    },
+    {
+      "id": "ATTRIBUTE_SHARD_CHOP;1",
+      "name": "Hummingbird Shard",
+      "category": "foraging",
+      "subgroup": "Tree Gifts",
+      "rarity": "RARE",
+      "sources": [
+        "Fig Tree Gift (0.15%)",
+        "Helix Tree Gift (0.03%)",
+        "Mangrove Tree Gift (0.25%)"
+      ],
+      "detect": "magic_find"
+    },
+    {
+      "id": "AXE_FADING_GREEN_RUNE;1",
+      "name": "Fading Green Rune I",
+      "category": "foraging",
+      "subgroup": "Tree Gifts",
+      "rarity": "UNCOMMON",
+      "sources": [
+        "Mangrove Tree Gift (0.02%)"
+      ],
+      "detect": "magic_find"
+    },
+    {
+      "id": "KARMA;1",
+      "name": "Karma I Book",
+      "category": "foraging",
+      "subgroup": "Tree Gifts",
+      "rarity": "COMMON",
+      "sources": [
+        "Helix Tree Gift (0.2%)"
+      ],
+      "detect": "magic_find",
+      "chatAliases": [
+        "Enchanted Book (Karma I)"
+      ]
+    },
+    {
+      "id": "ULTIMATE_FIRST_IMPRESSION;1",
+      "name": "Ultimate First Impression I Book",
+      "category": "foraging",
+      "subgroup": "Tree Gifts",
+      "rarity": "COMMON",
+      "sources": [
+        "Fig Tree Gift (0.25%)",
+        "Mangrove Tree Gift (0.4%)"
+      ],
+      "detect": "magic_find",
+      "chatAliases": [
+        "Enchanted Book (Ultimate First Impression I)"
+      ]
+    },
+    {
+      "id": "ULTIMATE_MISSILE;1",
+      "name": "Ultimate Missile I Book",
+      "category": "foraging",
+      "subgroup": "Tree Gifts",
+      "rarity": "COMMON",
+      "sources": [
+        "Fig Tree Gift (0.15%)",
+        "Mangrove Tree Gift (0.2%)"
+      ],
+      "detect": "magic_find",
+      "chatAliases": [
+        "Enchanted Book (Ultimate Missile I)"
+      ]
+    }
+  ]
+}
