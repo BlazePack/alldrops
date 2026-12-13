@@ -139,7 +139,7 @@ class RareTrackScreen : Screen(Component.literal("RareTrack")) {
             AllDropsClient.LOGGER.error("AllDrops book failed while {}; closing it", what, e)
             val mc = net.minecraft.client.Minecraft.getInstance()
             mc.execute {
-                if (mc.screen === this) mc.setScreen(null)
+                onClose()
                 mc.player?.sendSystemMessage(Component.literal("§c[AllDrops] The book hit an error and closed. Details are in the game log."))
             }
             fallback
