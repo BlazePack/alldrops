@@ -38,6 +38,12 @@ Also: every push runs GitHub Actions → **Build jar**, which publishes a rollin
 - `/` or `Ctrl+F` searches every item; click a result to open it
 - Keys: `Tab` / `Shift+Tab` sections · arrows, `PgUp`/`PgDn`, `Home`/`End` scroll · `S` / `Shift+S` sort · `R` reverse · `M` missing only · `Esc` back
 
+### Where it works and what it saves
+
+- Drops are only counted on Hypixel (`hypixel.net` and its subdomains). Settings has a testing-only switch to count them anywhere.
+- Saves live in `config/alldrops/` (`progress.json`, `history.json`, `settings.json`), each with a format `version`. A copy of them is kept once a day in `config/alldrops/backups/` for the last 7 days.
+- Vincent's yearly dyes and drop-rate modifiers are downloaded from this repo's `main` branch every 6 hours (cached in `config/alldrops/remote/`, jar copy as fallback). See [`docs/SEARCH_RATES_HISTORY.md`](docs/SEARCH_RATES_HISTORY.md).
+
 ### Tests
 
 ```bash
