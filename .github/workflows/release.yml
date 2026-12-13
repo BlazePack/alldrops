@@ -1,6 +1,7 @@
 name: Release
 
-# Publishes a GitHub release whenever main has a mod_version that has no release yet.
+# Runs on every push to main and publishes a GitHub release when main's mod_version has no
+# release yet (otherwise it stops after a few seconds).
 # To release: bump mod_version in gradle.properties, add a "## [x.y.z]" section to CHANGELOG.md
 # and merge to main. This builds the jar, tags the commit vX.Y.Z and uses that section as notes.
 # Pushing a vX.Y.Z tag by hand (or running the workflow manually) works too.
@@ -8,10 +9,6 @@ on:
   push:
     branches: [main]
     tags: ['v*']
-    paths:
-      - gradle.properties
-      - CHANGELOG.md
-      - .github/workflows/release.yml
   workflow_dispatch:
 
 jobs:
