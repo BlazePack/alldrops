@@ -3,10 +3,14 @@
   "id": "alldrops",
   "version": "${version}",
   "name": "AllDrops",
-  "description": "Hypixel SkyBlock rare-drop collection tracker — assemble the list, fill it as you play.",
-  "authors": ["BlazePack"],
+  "description": "A rare-drop collection book for Hypixel SkyBlock. It fills itself in from chat as you play, with drop history, live prices and drop chances.",
+  "authors": [
+    "BlazePack"
+  ],
   "contact": {
-    "sources": "https://github.com/BlazePack/alldrops"
+    "homepage": "https://github.com/BlazePack/alldrops",
+    "sources": "https://github.com/BlazePack/alldrops",
+    "issues": "https://github.com/BlazePack/alldrops/issues"
   },
   "license": "MIT",
   "environment": "client",

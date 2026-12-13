@@ -1,0 +1,33 @@
+name: Bug report
+description: Something broke, crashed or a drop wasn't detected
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting. The quickest way to give us everything we need is `/alldrops report` in game. It saves a zip with your versions, mod list and AllDrops' own log lines (nothing else from your log or chat). Attach that zip below.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What did you do, what did you expect, and what happened instead?
+    validations:
+      required: true
+  - type: textarea
+    id: chat
+    attributes:
+      label: Chat line (for missed drops)
+      description: If a drop wasn't picked up, paste the exact chat message here, or a screenshot of it.
+      render: text
+  - type: input
+    id: version
+    attributes:
+      label: AllDrops version
+      placeholder: "1.0.0"
+    validations:
+      required: true
+  - type: textarea
+    id: report
+    attributes:
+      label: Bug report zip and logs
+      description: Drag the zip from config/alldrops/reports/ here. For a crash, the crash report from crash-reports/ helps too.

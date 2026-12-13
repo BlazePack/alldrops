@@ -1,0 +1,60 @@
+name: Release
+
+# Push a tag like v1.0.0 and this builds the jar and publishes it as a GitHub release.
+# The release notes are the matching "## [1.0.0]" section of CHANGELOG.md.
+on:
+  push:
+    tags: ['v*']
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "25"
+
+      - name: Check the tag matches mod_version
+        run: |
+          tag="${GITHUB_REF_NAME#v}"
+          ver=$(grep '^mod_version=' gradle.properties | cut -d= -f2)
+          if [ "$tag" != "$ver" ]; then
+            echo "::error::Tag $GITHUB_REF_NAME does not match mod_version=$ver in gradle.properties"
+            exit 1
+          fi
+          echo "VERSION=$ver" >> "$GITHUB_ENV"
+
+      - name: Build
+        run: ./gradlew build --no-daemon
+
+      - name: Release notes from CHANGELOG.md
+        run: |
+          awk -v v="$VERSION" '
+            /^## \[/ { if (found) exit; if (index($0, "## [" v "]") == 1) { found = 1; next } }
+            found { print }
+          ' CHANGELOG.md > notes.md
+          if [ ! -s notes.md ]; then
+            echo "::error::CHANGELOG.md has no section for $VERSION"
+            exit 1
+          fi
+          cat >> notes.md <<'NOTES'
+
+          ---
+          **Install:** put the jar in `.minecraft/mods` together with Fabric API and Fabric Language Kotlin. Needs Minecraft 26.2, Fabric Loader 0.19+ and Java 25. Full instructions are in the [README](https://github.com/BlazePack/alldrops#installing).
+          NOTES
+
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          jar="build/libs/alldrops-$VERSION.jar"
+          test -f "$jar"
+          flags=""
+          case "$VERSION" in *-*) flags="--prerelease" ;; esac
+          gh release create "$GITHUB_REF_NAME" "$jar" $flags --verify-tag \
+            --title "AllDrops $VERSION" --notes-file notes.md
+          echo "Download: https://github.com/${GITHUB_REPOSITORY}/releases/download/$GITHUB_REF_NAME/alldrops-$VERSION.jar" >> "$GITHUB_STEP_SUMMARY"
