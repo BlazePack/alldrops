@@ -1,10 +1,18 @@
 name: Release
 
-# Push a tag like v1.0.0 and this builds the jar and publishes it as a GitHub release.
-# The release notes are the matching "## [1.0.0]" section of CHANGELOG.md.
+# Publishes a GitHub release whenever main has a mod_version that has no release yet.
+# To release: bump mod_version in gradle.properties, add a "## [x.y.z]" section to CHANGELOG.md
+# and merge to main. This builds the jar, tags the commit vX.Y.Z and uses that section as notes.
+# Pushing a vX.Y.Z tag by hand (or running the workflow manually) works too.
 on:
   push:
+    branches: [main]
     tags: ['v*']
+    paths:
+      - gradle.properties
+      - CHANGELOG.md
+      - .github/workflows/release.yml
+  workflow_dispatch:
 
 jobs:
   release:
@@ -18,20 +26,29 @@ jobs:
           distribution: temurin
           java-version: "25"
 
-      - name: Check the tag matches mod_version
+      - name: Work out the version
+        id: ver
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
-          tag="${GITHUB_REF_NAME#v}"
-          ver=$(grep '^mod_version=' gradle.properties | cut -d= -f2)
-          if [ "$tag" != "$ver" ]; then
+          ver=$(grep '^mod_version=' gradle.properties | cut -d= -f2 | tr -d '[:space:]')
+          if [ "$GITHUB_REF_TYPE" = tag ] && [ "${GITHUB_REF_NAME#v}" != "$ver" ]; then
             echo "::error::Tag $GITHUB_REF_NAME does not match mod_version=$ver in gradle.properties"
             exit 1
           fi
           echo "VERSION=$ver" >> "$GITHUB_ENV"
+          echo "TAG=v$ver" >> "$GITHUB_ENV"
+          if gh release view "v$ver" >/dev/null 2>&1; then
+            echo "Release v$ver already exists, nothing to do." | tee -a "$GITHUB_STEP_SUMMARY"
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+          fi
 
       - name: Build
+        if: steps.ver.outputs.skip != 'true'
         run: ./gradlew build --no-daemon
 
       - name: Release notes from CHANGELOG.md
+        if: steps.ver.outputs.skip != 'true'
         run: |
           awk -v v="$VERSION" '
             /^## \[/ { if (found) exit; if (index($0, "## [" v "]") == 1) { found = 1; next } }
@@ -48,6 +65,7 @@ jobs:
           NOTES
 
       - name: Publish release
+        if: steps.ver.outputs.skip != 'true'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -55,6 +73,6 @@ jobs:
           test -f "$jar"
           flags=""
           case "$VERSION" in *-*) flags="--prerelease" ;; esac
-          gh release create "$GITHUB_REF_NAME" "$jar" $flags --verify-tag \
+          gh release create "$TAG" "$jar" $flags --target "$GITHUB_SHA" \
             --title "AllDrops $VERSION" --notes-file notes.md
-          echo "Download: https://github.com/${GITHUB_REPOSITORY}/releases/download/$GITHUB_REF_NAME/alldrops-$VERSION.jar" >> "$GITHUB_STEP_SUMMARY"
+          echo "Download: https://github.com/${GITHUB_REPOSITORY}/releases/download/$TAG/alldrops-$VERSION.jar" >> "$GITHUB_STEP_SUMMARY"
