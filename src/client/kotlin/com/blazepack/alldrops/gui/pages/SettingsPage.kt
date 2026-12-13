@@ -12,6 +12,8 @@ import com.blazepack.alldrops.progress.ProgressStore
 import com.blazepack.alldrops.progress.SettingsStore
 import com.blazepack.alldrops.rates.DropRates
 import com.blazepack.alldrops.rates.RemoteData
+import com.blazepack.alldrops.support.BugReport
+import net.minecraft.util.Util
 
 class SettingsPage : RarePage {
     private var confirmClear = false
@@ -21,10 +23,16 @@ class SettingsPage : RarePage {
         val g = ctx.g
         val font = ctx.font
         val (x, y, w, _) = ctx.bounds
+        val (_, _, _, bh) = ctx.bounds
         Draw.text(g, font, "Settings", x, y, RareTheme.gold)
         val s = SettingsStore.settings
 
-        var row = y + 18
+        // Everything below the title scrolls (the page grew taller than small screens).
+        val view = Rect(x, y + 14, w, bh - 14)
+        clip = view
+        g.enableScissor(view.x, view.y, view.right, view.bottom)
+        val top = view.y + 4 - scroll.offset
+        var row = top
         row = toggle(ctx, x, row, w, "Enable drop tracking", s.trackingEnabled) {
             SettingsStore.update { trackingEnabled = !trackingEnabled }
         }
@@ -36,6 +44,13 @@ class SettingsPage : RarePage {
         }
         row = toggle(ctx, x, row, w, "Download Vincent's dyes + drop-rate updates", s.remoteDataEnabled) {
             SettingsStore.update { remoteDataEnabled = !remoteDataEnabled }
+        }
+        row = toggle(ctx, x, row, w, "3D item models in item details", s.itemModels3d) {
+            SettingsStore.update { itemModels3d = !itemModels3d }
+        }
+        row = toggle(ctx, x, row, w, "Use the shared price feed (updated every 2 hours)", s.sharedPrices) {
+            SettingsStore.update { sharedPrices = !sharedPrices }
+            PriceStore.refreshAsync(force = true)
         }
         row = toggle(ctx, x, row, w, "Count drops outside Hypixel (testing only)", s.detectOnAnyServer) {
             SettingsStore.update { detectOnAnyServer = !detectOnAnyServer }
@@ -64,7 +79,7 @@ class SettingsPage : RarePage {
         }
         val clearRect = Rect(x, row, minOf(200, w), 18)
         button(ctx, clearRect, clearLabel, clearAccent)
-        ctx.hits.add(clearRect) { b ->
+        ctx.hits.add(clearRect, clip) { b ->
             if (b != 0) return@add false
             if (confirmClear) {
                 ProgressStore.clearAll()
@@ -81,7 +96,7 @@ class SettingsPage : RarePage {
         val refreshing = PriceStore.status == PriceStatus.Refreshing
         val refreshRect = Rect(x, row, minOf(160, w), 18)
         button(ctx, refreshRect, if (refreshing) "Refreshing…" else "Refresh live prices", RareTheme.cyan)
-        ctx.hits.add(refreshRect) { b ->
+        ctx.hits.add(refreshRect, clip) { b ->
             if (b != 0) return@add false
             PriceStore.refreshAsync(force = true)
             true
@@ -92,6 +107,35 @@ class SettingsPage : RarePage {
             if (PriceStore.status is PriceStatus.Failed) RareTheme.orange else RareTheme.textMuted,
         )
         row += 22
+
+        // Help: bug report zip + GitHub issue
+        val reportRect = Rect(x, row, minOf(160, w), 18)
+        val flashReport = System.currentTimeMillis() - reportFlash < 4000
+        button(ctx, reportRect, if (flashReport) "Saved, folder opened" else "Export bug report", RareTheme.green)
+        ctx.hits.add(reportRect, clip) { b ->
+            if (b != 0) return@add false
+            try {
+                val zip = BugReport.export()
+                reportFlash = System.currentTimeMillis()
+                Util.getPlatform().openPath(zip.parent)
+            } catch (e: Exception) {
+                com.blazepack.alldrops.AllDropsClient.LOGGER.warn("Bug report export failed", e)
+            }
+            true
+        }
+        val issueRect = Rect(reportRect.right + 8, row, minOf(160, (w - reportRect.w - 8).coerceAtLeast(60)), 18)
+        button(ctx, issueRect, "Report a bug (GitHub)", RareTheme.cyan)
+        ctx.hits.add(issueRect, clip) { b ->
+            if (b != 0) return@add false
+            Util.getPlatform().openUri(BugReport.issueUrl())
+            true
+        }
+        if (ctx.hovered(reportRect, clip)) ctx.tooltip = listOf(
+            "Saves a zip to config/alldrops/reports with versions," to RareTheme.text,
+            "your mod list and AllDrops' own log lines (no chat)." to RareTheme.text,
+            "Attach it to your GitHub issue. Also: /alldrops report" to RareTheme.textMuted,
+        )
+        row += 24
 
         val years = DropRates.vincentYears()
         val remoteLine = buildString {
@@ -137,6 +181,30 @@ class SettingsPage : RarePage {
             "Keys: Tab sections · ↑↓ PgUp/PgDn scroll · S sort · R reverse · M missing · Esc back",
             x, row, w, RareTheme.textDim,
         )
+        row += 14
+        g.disableScissor()
+        scroll.update(row - top + 8, view.h)
+        clip = null
+    }
+
+    private var reportFlash = 0L
+    private val scroll = com.blazepack.alldrops.gui.layout.ScrollState(step = 22)
+    /** Visible part of the page this frame; click targets and hover are clipped to it. */
+    private var clip: Rect? = null
+
+    override fun mouseScrolled(mx: Double, my: Double, amount: Double, bounds: Rect): Boolean {
+        scroll.wheel(amount)
+        return true
+    }
+
+    override fun keyPressed(key: PageKey): Boolean = when (key) {
+        PageKey.DOWN -> { scroll.scrollBy(22); true }
+        PageKey.UP -> { scroll.scrollBy(-22); true }
+        PageKey.PAGE_DOWN -> { scroll.page(1); true }
+        PageKey.PAGE_UP -> { scroll.page(-1); true }
+        PageKey.HOME -> { scroll.home(); true }
+        PageKey.END -> { scroll.end(); true }
+        else -> false
     }
 
     private fun button(ctx: PageContext, r: Rect, label: String, accent: Int) =
@@ -147,7 +215,7 @@ class SettingsPage : RarePage {
         val g = ctx.g
         val font = ctx.font
         val r = Rect(x, y, w, 18)
-        val h = Motion.hover("stepper:$label", ctx.hovered(r))
+        val h = Motion.hover("stepper:$label", ctx.hovered(r, clip))
         val press = Motion.pressAmount(r)
         val fill = Draw.lerpColor(Draw.lerpColor(RareTheme.bgPanel, RareTheme.bgHover, h), RareTheme.withAlpha(0x000000, 255), press * 0.25f)
         Draw.panel(g, x, y, w, 18, fill, Draw.lerpColor(RareTheme.border, RareTheme.purpleDim, h))
@@ -155,12 +223,12 @@ class SettingsPage : RarePage {
         val vw = font.width(shown)
         Draw.textFit(g, font, label, x + 8 + Math.round(h * 2f), y + 5, w - vw - 20, RareTheme.text)
         Draw.text(g, font, shown, x + w - vw - 8, y + 5, Draw.lerpColor(RareTheme.textMuted, RareTheme.cyan, h))
-        if (ctx.hovered(r)) ctx.tooltip = listOf(
+        if (ctx.hovered(r, clip)) ctx.tooltip = listOf(
             "Up to this many records are listed one by one;" to RareTheme.text,
             "above it they are grouped by source or session." to RareTheme.text,
             "Left-click: more · right-click: fewer" to RareTheme.textMuted,
         )
-        ctx.hits.add(r) { b ->
+        ctx.hits.add(r, clip) { b ->
             when (b) {
                 0 -> { onStep(1); true }
                 1 -> { onStep(-1); true }
@@ -174,7 +242,7 @@ class SettingsPage : RarePage {
         val g = ctx.g
         val font = ctx.font
         val r = Rect(x, y, w, 18)
-        val h = Motion.hover("toggle:$label", ctx.hovered(r))
+        val h = Motion.hover("toggle:$label", ctx.hovered(r, clip))
         val press = Motion.pressAmount(r)
         val fill = Draw.lerpColor(Draw.lerpColor(RareTheme.bgPanel, RareTheme.bgHover, h), RareTheme.withAlpha(0x000000, 255), press * 0.25f)
         Draw.panel(g, x, y, w, 18, fill, Draw.lerpColor(RareTheme.border, RareTheme.purpleDim, h))
@@ -186,7 +254,7 @@ class SettingsPage : RarePage {
         Draw.panel(g, bx, y + 3, 28, 12, track, Draw.lerpColor(RareTheme.border, RareTheme.green, onAmount))
         val knobX = bx + 2 + Math.round(onAmount * 14f)
         Draw.rfill(g, knobX, y + 5, 12, 8, Draw.lerpColor(RareTheme.textDim, RareTheme.green, onAmount))
-        ctx.hits.add(r) { b ->
+        ctx.hits.add(r, clip) { b ->
             if (b != 0) return@add false
             onToggle()
             true

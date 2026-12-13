@@ -15,6 +15,10 @@ data class ModSettings(
     var trackingEnabled: Boolean = true,
     /** Download Vincent's dye picks and drop-rate data from the AllDrops repo. */
     var remoteDataEnabled: Boolean = true,
+    /** Take prices from the shared feed (one fetch every 2 hours for all players). */
+    var sharedPrices: Boolean = true,
+    /** Spin the real 3D item model in the details view (flat icon when off or unavailable). */
+    var itemModels3d: Boolean = true,
     /** Count drops on servers other than Hypixel (for testing only; off by default). */
     var detectOnAnyServer: Boolean = false,
     var notificationsEnabled: Boolean = true,

@@ -49,7 +49,13 @@ data class PriceQuote(
 )
 
 /**
- * Live SkyBlock prices from real market data only:
+ * Live SkyBlock prices from real market data only.
+ *
+ * Normally they come from the shared price feed: a GitHub Actions job (scripts/prices) fetches
+ * the sources below once every 2 hours for everyone and publishes one prices.json, which the mod
+ * downloads (checked every 30 minutes). Only when that file can't be fetched, is older than
+ * [SHARED_MAX_AGE], or the player turned it off does the mod ask the sources itself:
+ *
  * - Hypixel Bazaar API (`/v2/skyblock/bazaar`), refreshed every 5 minutes.
  * - Coflnet lowest BIN for every auction item (`/api/prices/neu`, one request), every 15 minutes.
  * - Coflnet recent-sales median per auction item (`/api/item/price/<tag>`), each refreshed hourly,
@@ -70,6 +76,22 @@ object PriceStore {
         .connectTimeout(Duration.ofSeconds(8))
         .followRedirects(HttpClient.Redirect.NORMAL)
         .build()
+
+    const val SHARED_URL = "https://github.com/BlazePack/alldrops/releases/download/prices/prices.json"
+    private const val SHARED_CHECK = 30 * 60_000L
+    /** The feed is rebuilt every 2 hours; past this it counts as broken and the mod fetches directly. */
+    private const val SHARED_MAX_AGE = 5 * 60 * 60_000L
+    private const val SHARED_MAX_BYTES = 4 * 1024 * 1024
+
+    /** When the shared feed file was generated (0 = not loaded). */
+    @Volatile
+    var sharedGeneratedMs: Long = 0L
+        private set
+    @Volatile
+    private var sharedCheckedMs: Long = 0L
+
+    private fun sharedFresh(now: Long) =
+        SettingsStore.settings.sharedPrices && now - sharedGeneratedMs < SHARED_MAX_AGE
 
     private const val BAZAAR_TTL = 5 * 60_000L
     private const val LBIN_TTL = 15 * 60_000L
@@ -109,6 +131,7 @@ object PriceStore {
                 if (obj != null && obj.get("version")?.asInt == 2) {
                     bazaarUpdatedMs = obj.get("bazaarAt")?.asLong ?: 0L
                     auctionUpdatedMs = obj.get("auctionAt")?.asLong ?: 0L
+                    sharedGeneratedMs = obj.get("sharedAt")?.asLong ?: 0L
                     obj.getAsJsonObject("quotes")?.entrySet()?.forEach { (k, v) ->
                         val q = runCatching { gson.fromJson(v, PriceQuote::class.java) }.getOrNull()
                         if (q != null && q.value.isFinite() && q.value > 0) {
@@ -129,16 +152,31 @@ object PriceStore {
     /** Cheap to call every frame: only starts work when a source is stale and nothing is running. */
     fun refreshAsync(force: Boolean = false) {
         val now = System.currentTimeMillis()
-        val bazaarDue = force || now - bazaarUpdatedMs > BAZAAR_TTL
-        val auctionDue = force || now - auctionUpdatedMs > LBIN_TTL
-        val salesDue = staleSalesIds(now).isNotEmpty()
-        if (!bazaarDue && !auctionDue && !salesDue) return
+        val sharedDue = SettingsStore.settings.sharedPrices && (force || now - sharedCheckedMs > SHARED_CHECK)
+        val direct = !sharedFresh(now)
+        val bazaarDue = direct && (force || now - bazaarUpdatedMs > BAZAAR_TTL)
+        val auctionDue = direct && (force || now - auctionUpdatedMs > LBIN_TTL)
+        val salesDue = direct && staleSalesIds(now).isNotEmpty()
+        if (!sharedDue && !bazaarDue && !auctionDue && !salesDue) return
         if (!refreshing.compareAndSet(false, true)) return
         status = PriceStatus.Refreshing
         executor.execute {
             val ok = mutableListOf<String>()
             val failures = mutableListOf<String>()
             try {
+                if (sharedDue) {
+                    sharedCheckedMs = System.currentTimeMillis()
+                    runSource("Shared feed", ok, failures) { fetchShared() }
+                    if (sharedFresh(System.currentTimeMillis())) {
+                        saveCache()
+                        status = PriceStatus.Updated(System.currentTimeMillis(), ok.toList())
+                        return@execute
+                    }
+                    // Feed missing or too old: fall through to asking the markets directly.
+                }
+                val now1 = System.currentTimeMillis()
+                val bazaarDue = force || now1 - bazaarUpdatedMs > BAZAAR_TTL
+                val auctionDue = force || now1 - auctionUpdatedMs > LBIN_TTL
                 if (bazaarDue) runSource("Bazaar", ok, failures) { fetchBazaar() }
                 if (auctionDue) runSource("Lowest BIN", ok, failures) { fetchLowestBins() }
                 revision++
@@ -182,6 +220,42 @@ object PriceStore {
         if (res.statusCode() !in 200..299) throw HttpStatusException(res.statusCode(), url.substringBefore('?'))
         return gson.fromJson(res.body(), JsonObject::class.java)
             ?: throw IllegalStateException("empty body from $url")
+    }
+
+    /**
+     * Downloads the shared prices.json and replaces the quotes with it when it is newer than
+     * what we have. @return number of quotes taken
+     */
+    private fun fetchShared(): Int {
+        val req = HttpRequest.newBuilder()
+            .uri(URI.create(SHARED_URL))
+            .timeout(Duration.ofSeconds(20))
+            .header("User-Agent", AllDropsClient.USER_AGENT)
+            .GET()
+            .build()
+        val res = http.send(req, HttpResponse.BodyHandlers.ofString())
+        if (res.statusCode() !in 200..299) throw HttpStatusException(res.statusCode(), "shared feed")
+        if (res.body().length > SHARED_MAX_BYTES) throw IllegalStateException("shared feed too large")
+        val root = gson.fromJson(res.body(), JsonObject::class.java) ?: throw IllegalStateException("empty shared feed")
+        if (root.get("version")?.asInt != 1) throw IllegalStateException("unknown shared feed version")
+        val generated = root.get("generatedAt")?.asLong ?: 0L
+        if (generated <= sharedGeneratedMs) return 1 // nothing new
+        val fresh = HashMap<String, PriceQuote>()
+        root.getAsJsonObject("quotes")?.entrySet()?.forEach { (k, v) ->
+            val q = runCatching { gson.fromJson(v, PriceQuote::class.java) }.getOrNull() ?: return@forEach
+            @Suppress("SENSELESS_COMPARISON")
+            if (q.source != null && q.value.isFinite() && q.value > 0) fresh[k] = q
+        }
+        if (fresh.isEmpty()) throw IllegalStateException("shared feed has no prices")
+        quotes.clear()
+        quotes.putAll(fresh)
+        salesFetchedAt.clear()
+        fresh.forEach { (k, q) -> if (q.source == PriceSource.AUCTION_SALES) salesFetchedAt[k] = q.updatedAt }
+        bazaarUpdatedMs = root.get("bazaarAt")?.asLong ?: generated
+        auctionUpdatedMs = root.get("auctionAt")?.asLong ?: generated
+        sharedGeneratedMs = generated
+        revision++
+        return fresh.size
     }
 
     private fun isBook(id: String) = DropCatalog.meta(id)?.material == "minecraft:enchanted_book"
@@ -317,6 +391,7 @@ object PriceStore {
             obj.addProperty("version", 2)
             obj.addProperty("bazaarAt", bazaarUpdatedMs)
             obj.addProperty("auctionAt", auctionUpdatedMs)
+            obj.addProperty("sharedAt", sharedGeneratedMs)
             val map = JsonObject()
             quotes.forEach { (k, v) -> map.add(k, gson.toJsonTree(v)) }
             obj.add("quotes", map)
@@ -342,7 +417,8 @@ object PriceStore {
             is PriceStatus.Failed -> " · last refresh failed"
             else -> ""
         }
-        return "Prices: " + parts.joinToString(" · ") + suffix
+        val from = if (sharedFresh(now)) "Shared feed" else "Prices"
+        return "$from: " + parts.joinToString(" · ") + suffix
     }
 
     fun ago(ms: Long): String {

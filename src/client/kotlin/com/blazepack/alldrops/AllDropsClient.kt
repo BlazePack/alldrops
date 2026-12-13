@@ -10,12 +10,17 @@ import com.blazepack.alldrops.progress.ProgressStore
 import com.blazepack.alldrops.progress.SettingsStore
 import com.blazepack.alldrops.rates.DropRates
 import com.blazepack.alldrops.core.SaveFormat
+import com.blazepack.alldrops.gui.model.Item3D
 import com.blazepack.alldrops.rates.RemoteData
 import net.fabricmc.api.ClientModInitializer
 import net.fabricmc.loader.api.FabricLoader
 import net.fabricmc.fabric.api.client.command.v2.ClientCommandRegistrationCallback
 import net.fabricmc.fabric.api.client.command.v2.ClientCommands
 import net.minecraft.client.Minecraft
+import net.minecraft.network.chat.ClickEvent
+import net.minecraft.network.chat.Component
+import com.blazepack.alldrops.support.BugReport
+import java.net.URI
 import org.slf4j.LoggerFactory
 
 object AllDropsClient : ClientModInitializer {
@@ -42,6 +47,7 @@ object AllDropsClient : ClientModInitializer {
         DropHistoryStore.migrateIds(DropCatalog.renamedIds)
         PriceStore.load()
         DropDetector.register()
+        Item3D.register()
         registerCommands()
         LOGGER.info(
             "RareTrack ready — {} catalog entries across {} categories",
@@ -64,7 +70,23 @@ object AllDropsClient : ClientModInitializer {
             val open = ClientCommands.literal("alldrops").executes {
                 openUi()
                 1
-            }
+            }.then(ClientCommands.literal("report").executes { ctx ->
+                try {
+                    val zip = BugReport.export()
+                    ctx.source.sendFeedback(
+                        Component.literal("§d[AllDrops] §7Bug report saved: §f${zip.fileName} §7(click to open the folder)")
+                            .withStyle { it.withClickEvent(ClickEvent.OpenFile(zip.parent)) },
+                    )
+                    ctx.source.sendFeedback(
+                        Component.literal("§d[AllDrops] §bClick here to open a GitHub issue§7, then attach the zip.")
+                            .withStyle { it.withClickEvent(ClickEvent.OpenUrl(URI.create(BugReport.issueUrl()))) },
+                    )
+                } catch (e: Exception) {
+                    LOGGER.warn("Bug report export failed", e)
+                    ctx.source.sendError(Component.literal("[AllDrops] Could not write the bug report: ${e.message}"))
+                }
+                1
+            })
             dispatcher.register(open)
             dispatcher.register(ClientCommands.literal("raretrack").executes {
                 openUi()
