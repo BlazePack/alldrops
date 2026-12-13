@@ -83,6 +83,8 @@ object DropGrid {
     const val MIN_CARD_W = 88
     const val CARD_H = 74
     const val GAP = 6
+    private const val PAD_X = 3
+    private const val PAD_Y = 4
     private const val CHIP_H = 14
 
     /**
@@ -169,8 +171,10 @@ object DropGrid {
      */
     fun grid(ctx: PageContext, area: Rect, items: List<DropEntry>, scroll: ScrollState, appearSince: Long = 0L) {
         val g = ctx.g
-        val grid = Grid.fit(area.w, MIN_CARD_W, CARD_H, GAP)
-        scroll.update(grid.contentHeight(items.size), area.h)
+        // Cards are inset a little from the clip area so a hovered card's lift and glow stay visible
+        // instead of being cut off at the top and sides.
+        val grid = Grid.fit(area.w - 2 * PAD_X, MIN_CARD_W, CARD_H, GAP)
+        scroll.update(grid.contentHeight(items.size) + 2 * PAD_Y, area.h)
 
         if (items.isEmpty()) {
             Draw.centered(g, ctx.font, "Nothing to show — try \"All items\"", area.centerX, area.y + 20, RareTheme.textMuted)
@@ -179,7 +183,7 @@ object DropGrid {
 
         // Only visit visible rows: O(visible) per frame instead of O(n).
         val rowH = CARD_H + GAP
-        val firstRow = (scroll.offset / rowH).coerceAtLeast(0)
+        val firstRow = ((scroll.offset - PAD_Y) / rowH).coerceAtLeast(0)
         val lastRow = ((scroll.offset + area.h) / rowH).coerceAtMost(grid.rows(items.size) - 1)
         g.enableScissor(area.x, area.y, area.right, area.bottom)
         for (row in firstRow..lastRow) {
@@ -187,7 +191,7 @@ object DropGrid {
                 val i = row * grid.cols + col
                 if (i >= items.size) break
                 val entry = items[i]
-                val cell = grid.cell(i, area.x, area.y - scroll.offset)
+                val cell = grid.cell(i, area.x + PAD_X, area.y + PAD_Y - scroll.offset)
                 val hovered = ctx.hovered(cell, area)
                 val appear = Motion.appear(appearSince, (row - firstRow) * grid.cols + col)
                 if (appear < 1f) {

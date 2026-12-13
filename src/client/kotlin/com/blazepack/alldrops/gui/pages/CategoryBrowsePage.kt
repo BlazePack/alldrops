@@ -157,13 +157,14 @@ class CategoryBrowsePage : RarePage {
 
         val area = Rect(x, y + 26, w, (h - 26).coerceAtLeast(0))
         scrollArea = area
-        val grid = Grid.fit(w, HUB_MIN_W, HUB_CARD_H, GAP, maxCellW = Int.MAX_VALUE)
-        hubScroll.update(grid.contentHeight(groups.size), area.h)
+        // Inset so a hovered card's lift isn't clipped at the top edge.
+        val grid = Grid.fit(w - 6, HUB_MIN_W, HUB_CARD_H, GAP, maxCellW = Int.MAX_VALUE)
+        hubScroll.update(grid.contentHeight(groups.size) + 8, area.h)
         val accent = RareTheme.categoryAccent(category)
 
         g.enableScissor(area.x, area.y, area.right, area.bottom)
         groups.forEachIndexed { i, name ->
-            val cell = grid.cell(i, area.x, area.y - hubScroll.offset)
+            val cell = grid.cell(i, area.x + 3, area.y + 4 - hubScroll.offset)
             cardRects[name] = cell
             if (cell.bottom < area.y || cell.y > area.bottom) return@forEachIndexed
             val entries = DropCatalog.entriesInSubgroup(category, name)

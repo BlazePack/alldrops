@@ -137,5 +137,9 @@ class SpinningItemRenderer : PictureInPictureRenderer<SpinningItemState>() {
         state.item.submit(pose, collector, 15728880, OverlayTexture.NO_OVERLAY, 0)
     }
 
+    // The default origin is the bottom edge of the texture (made for entities standing on it), which
+    // put the item's centre on the bottom edge and cut off its lower half. Items are centred.
+    override fun getTranslateY(height: Int, guiScale: Int): Float = height / 2f
+
     override fun getTextureLabel(): String = "alldrops_spinning_item"
 }

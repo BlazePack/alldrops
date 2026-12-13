@@ -2,6 +2,12 @@
 
 All notable changes to AllDrops are listed here. Versions follow [semantic versioning](https://semver.org).
 
+## [1.0.1] - 2026-12-13
+
+### Fixed
+- The 3D item in the details page sat too low and its bottom half was cut off. It's now centred and shown whole.
+- Hovering an item card no longer clips its top border. The same fix applies to the group cards in each tab.
+
 ## [1.0.0] - 2026-12-13
 
 First public release.
