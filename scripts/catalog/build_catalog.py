@@ -10,9 +10,12 @@ Data sources (nothing is made up):
   * items/*.json "drops"     - mob drop tables with chances (sea creatures, pests, Diana, bosses, minibosses)
   * items/<ID>.json          - display name, rarity, lore, vanilla material, wiki link for each id
   * data/drops/*.json        - curated entries (chat aliases, detection, notes) kept and merged in
+  * dye_sources.py           - dye groups and current drop chances from the official Hypixel SkyBlock Wiki
 Rare = an RNG-meter drop, or a drop-table chance of 1% or less (common materials filtered out).
 """
 import json, os, re, sys, collections
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from dye_sources import DYES, DYE_GROUPS, DYE_NAMES
 
 NEU = sys.argv[1]
 ROOT = os.path.normpath(os.path.join(os.path.dirname(__file__), '..', '..'))
@@ -33,6 +36,19 @@ RENAMED = {
     'GHOSTLY_BOOTS': 'GHOST_BOOTS',
     'AUTOMATON_PARTS': None,        # not an item; Automatons drop individual parts
 }
+
+# Old curated entries that are not drops at all (checked on hypixelskyblock.minecraft.wiki, Dec 2026),
+# so a rare-drop tracker can never see them drop. They are left out of the catalog.
+NOT_DROPS = {
+    'THE_ART_OF_WAR',      # bought from a merchant (listed as "Dungeon chests")
+    'THE_ART_OF_PEACE',    # bought in the Regalia Room (listed as "Garden")
+    'BOOK_OF_STATS',       # bought from a merchant (listed as "Dungeon chests")
+    'JALAPENO_BOOK',       # crafted from Chili Peppers (listed as "Kuudra")
+    'SINSEEKER_SCYTHE',    # crafted (Enderman Slayer 6 recipe), was filed under Revenant Horror
+}
+
+# Subgroup names used by earlier versions of this script (it re-reads its own output).
+SUBGROUP_RENAMES = {'Glacite Mineshafts': 'Glacite Tunnels & Mineshafts'}
 
 JUNK = re.compile(r'^(ENCHANTED_(?!BOOK_BUNDLE)|COMPACTED_|MUTANT_|FLAWED_|FINE_.*_GEM$|SKYBLOCK_COIN|GOLDEN_POWDER|'
                   r'WHIPPED_MAGMA_CREAM|LAPIS_CRYSTAL|TREASURITE|GLACITE_SHARD|REFINED_UMBER|OPAL_CRYSTAL|LOTUS_SILVER|'
@@ -137,17 +153,20 @@ def classify(mob, rec):
         return 'dungeons', 'Shared Floor Loot'
     if re.search(r'MINOS|GAIA|HARPY|CRETAN|MANTICORE|SPHINX|LYNX|NYMPH|MINOTAUR', mob): return 'diana', 'Mythological Creatures'
     if re.search(r'REVENANT_HORROR|TARANTULA_BROOD|SVEN_PACK|VOIDGLOOM|INFERNO_DEMON|RIFTSTALKER', mob): return None, None
-    if pan == 'mineshaft': return 'mining', 'Glacite Mineshafts'
+    if pan == 'mineshaft' or mob.startswith('GLACITE_WALKER'): return 'mining', 'Glacite Tunnels & Mineshafts'
+    if mob.startswith('SHINY_PIG'): return 'events', 'Year of the Pig'
+    if 'TREE_GIFTS' in mob: return 'foraging', 'Tree Gifts'
     if pan == 'crystal_hollows': return 'mining', 'Crystal Hollows'
     if pan in ('mining_3', 'mining_2', 'mining_1'): return 'mining', 'Dwarven Mines & Deep Caverns'
     if n.endswith('_gift') or n.endswith('_gifts') and 'tree' not in n: return 'events', 'Gifts'
-    if 'TREE_GIFTS' in mob or pan.startswith('foraging'): return 'combat', 'Foraging Islands'
+    if pan.startswith('foraging'): return 'combat', 'Foraging Islands'
     if pan == 'crimson_isle': return 'combat', 'Crimson Isle'
     if pan == 'combat_3': return 'combat', 'The End & Dragons'
     if pan == 'rift': return 'combat', 'The Rift'
     if pan == 'lotus_atoll': return 'combat', 'Foraging Islands'
     return 'combat', 'Hub & Spider\'s Den'
 
+common = collections.defaultdict(list)   # id -> [(category, subgroup, source)] for drops above 1%
 for f in sorted(os.listdir(os.path.join(NEU, 'items'))):
     d = json.load(open(os.path.join(NEU, 'items', f)))
     for rec in d.get('recipes') or []:
@@ -158,6 +177,8 @@ for f in sorted(os.listdir(os.path.join(NEU, 'items'))):
         for dr in rec.get('drops', []):
             iid = dr['id'].split(':')[0]
             p = pct(dr.get('chance'))
+            if p is not None and p > 1.0 and cat and not JUNK.match(iid):
+                common[iid].append((cat, sg, f"{mobname} ({dr['chance'].strip()})"))
             if p is None or p > 1.0 or JUNK.match(iid): continue
             dd = item(iid)
             # Common-rarity table drops (boosters, basic materials) are not rare; pets and books stay.
@@ -187,14 +208,14 @@ curated = {}
 for c in idx['categories']:
     for e in json.load(open(os.path.join(DATA, c['file'])))['entries']:
         iid = RENAMED.get(e['id'], e['id'])
-        if iid is None: continue
+        if iid is None or iid in NOT_DROPS: continue
         curated[iid] = e
 
 CURATED_CATEGORY = {  # where curated-only entries go in the new layout
     'Armor Set Crops': ('farming', 'Rare Crops & Garden'), 'Garden Misc': ('farming', 'Rare Crops & Garden'),
     'Pests': ('farming', 'Pests'),
     'Crystal Hollows Ghosts': ('mining', 'Dwarven Mines & Deep Caverns'), 'Crystal Hollows': ('mining', 'Crystal Hollows'),
-    'Mining Rares': ('mining', 'Crystal Hollows'), 'Mineshaft Keys': ('mining', 'Glacite Mineshafts'),
+    'Mining Rares': ('mining', 'Crystal Hollows'), 'Mineshaft Keys': ('mining', 'Glacite Tunnels & Mineshafts'),
     'Recombobulators': ('dungeons', 'Shared Floor Loot'), 'Potato Books': ('dungeons', 'Shared Floor Loot'),
     'Attribute Books': ('misc', 'Books & Upgrades'), 'Dungeon Fragments': ('dungeons', 'Floor 6 · Sadan'),
     'Wither Scrolls': ('dungeons', 'Floor 7 · Necron'), 'Master Stars': ('dungeons', 'Shared Floor Loot'),
@@ -208,6 +229,14 @@ for iid, e in curated.items():
             if iid not in entries or not entries[iid]['sources']: add(iid, 'dyes', entries[iid]['subgroup'], s, entries[iid]['detect'])
         continue
     if iid in entries: continue
+    if iid in common:
+        # Not rare enough for the 1% cut, but a hand-picked entry: use the real drop table instead of the
+        # old hand-written source text (e.g. Corleonite is dropped by Boss Corleone, not "Mineshafts").
+        cat, sg, _ = common[iid][0]
+        add(iid, cat, sg, None, e.get('detect', 'magic_find'))
+        entries[iid]['sources'] = [src for c, s, src in common[iid] if (c, s) == (cat, sg)]
+        entries[iid]['best'] = max(pct(src.rsplit('(', 1)[1]) for src in entries[iid]['sources'])
+        continue
     cat = e['category']
     if cat in ('slayers',): sg = e['subgroup']
     elif cat == 'dungeons':
@@ -219,7 +248,7 @@ for iid, e in curated.items():
         # re-running is idempotent. Older curated names: anything "Winter" is an event creature.
         if e['subgroup'] in ('Water Sea Creatures', 'Lava Sea Creatures', 'Event Sea Creatures'): sg = e['subgroup']
         else: sg = 'Water Sea Creatures' if 'Winter' not in e['subgroup'] else 'Event Sea Creatures'
-    else: sg = e['subgroup']
+    else: sg = SUBGROUP_RENAMES.get(e['subgroup'], e['subgroup'])
     add(iid, cat, sg, None, e.get('detect', 'magic_find'))
     entries[iid]['sources'] = list(e.get('sources', []))
 
@@ -229,25 +258,44 @@ for iid in ('FIRST_MASTER_STAR', 'SECOND_MASTER_STAR', 'THIRD_MASTER_STAR', 'FOU
 for iid in list(entries):
     if iid.startswith('MASTER_SKULL_TIER_'): entries[iid]['subgroup'] = 'Master Stars & Skulls'
 
+# Dyes: group by how they are obtained, with the wiki's current chances (see dye_sources.py).
+dye_per = {}
+for iid, (group, wiki, per) in DYES.items():
+    if iid not in entries:
+        add(iid, 'dyes', group, None, 'dye_wow')
+    e = entries[iid]
+    e['category'], e['subgroup'] = 'dyes', group
+    if wiki is not None:
+        meter = [s for s in e['sources'] if s.endswith('(RNG meter)') or (s.startswith('Catacombs ') and s.endswith(' chests'))]
+        e['sources'] = list(wiki) + meter
+    if per is None: e['detect'] = 'manual'   # bought or won, never announced as a drop
+    chances = [pct(s.rsplit('(', 1)[1]) for s in e['sources'] if '(' in s and '%' in s.rsplit('(', 1)[1]]
+    e['best'] = max(chances) if chances else None
+    dye_per[iid] = per
+missing_dyes = sorted(i for i, g in entries.items() if g['category'] == 'dyes' and i not in DYES)
+if missing_dyes: print('WARNING: dyes not in dye_sources.py (add them from the wiki):', missing_dyes)
+
 # ---------- write ----------
 CATS = [
     ('slayers', 'Slayers', 'Rare drops and RNG-meter rewards from every Slayer boss.'),
     ('dungeons', 'Dungeons', 'Catacombs F1-F7 and Master Mode chest loot, sorted by floor; loot found on several floors is listed once under Shared.'),
-    ('dyes', 'Dyes', 'Dyes that drop from mobs and bosses, and the rest of the dye collection.'),
+    ('dyes', 'Dyes', 'Every custom dye, grouped by how you get it: slayers, combat, dungeons, fishing, mining, farming, events, shops and animated dyes.'),
     ('fishing', 'Fishing', 'Rare sea creature drops (water, lava and event creatures).'),
     ('mining', 'Mining', 'Dwarven Mines, Crystal Hollows and Glacite Mineshaft rare drops.'),
     ('farming', 'Farming', 'Garden pests and rare crops.'),
+    ('foraging', 'Foraging', 'Rare rewards from Galatea Tree Gifts.'),
     ('diana', 'Diana', 'Mythological Ritual creature drops.'),
     ('combat', 'Bosses & Combat', 'Rare drops from bosses, minibosses and mobs across the islands.'),
-    ('events', 'Events', 'Seasonal gift rewards.'),
+    ('events', 'Events', 'Seasonal gift rewards and Year of the Pig drops.'),
     ('misc', 'Other', 'Other rare items.'),
 ]
 SUB_ORDER = {
     'slayers': list(rng['slayer'].keys()) + ['Shared Slayer Loot'],
     'dungeons': ['Shared Floor Loot', 'Master Stars & Skulls'] + [f"Floor {k} · {b}" for k, b in FLOOR_BOSS.items()],
-    'dyes': ['Drop Dyes', 'Other Dyes'],
+    'dyes': DYE_GROUPS,
+    'events': ['Gifts', 'Year of the Pig'],
     'fishing': ['Water Sea Creatures', 'Lava Sea Creatures', 'Event Sea Creatures'],
-    'mining': ['Dwarven Mines & Deep Caverns', 'Crystal Hollows', 'Glacite Mineshafts'],
+    'mining': ['Dwarven Mines & Deep Caverns', 'Crystal Hollows', 'Glacite Tunnels & Mineshafts'],
     'farming': ['Pests', 'Rare Crops & Garden'],
 }
 RANK = {r: i for i, r in enumerate(['UNKNOWN', 'COMMON', 'UNCOMMON', 'RARE', 'EPIC', 'LEGENDARY', 'MYTHIC', 'DIVINE', 'SPECIAL', 'VERY_SPECIAL'])}
@@ -261,7 +309,9 @@ for iid, g in entries.items():
     name = name_of(d, iid)
     cur = curated.get(iid, {})
     if cur.get('name') and not is_book(d) and not is_pet(d, iid): name = strip(d['displayname']).lstrip('◆ ').strip() or cur['name']
-    aliases = sorted(set(cur.get('chatAliases', []) + chat_aliases(d, iid, name)) - {name})
+    extra_alias = []
+    if iid in DYE_NAMES: name, old = DYE_NAMES[iid]; extra_alias = [old]
+    aliases = sorted(set(cur.get('chatAliases', []) + chat_aliases(d, iid, name) + extra_alias) - {name})
     e = dict(id=iid, name=name, category=g['category'], subgroup=g['subgroup'], rarity=rarity_of(d, iid),
              sources=g['sources'] or ['Source not listed in NEU data'], detect=g['detect'])
     if aliases: e['chatAliases'] = aliases
@@ -270,7 +320,9 @@ for iid, g in entries.items():
     lore = [l for l in d.get('lore', [])]
     meta[iid] = {k: v for k, v in dict(lore=lore, material=d.get('itemid'), damage=d.get('damage', 0),
                                      wiki=(d.get('info') or [None])[0]).items() if v not in (None, [], '')}
-    if g['best']: odds[iid] = {'oneIn': max(1, round(100 / g['best'])), 'per': 'kill' if g['detect'] != 'chest' else 'run'}
+    if g['best']:
+        per = dye_per.get(iid) or ('kill' if g['detect'] != 'chest' else 'run')
+        odds[iid] = {'oneIn': max(1, round(100 / g['best'])), 'per': per}
 
 legacy = {k: v for k, v in RENAMED.items() if v}
 new_index = dict(version=2, name='AllDrops Catalog', generatedFrom='NotEnoughUpdates-REPO (rngscore + drop tables) + curated entries',
@@ -288,6 +340,7 @@ json.dump(new_index, open(os.path.join(DATA, 'index.json'), 'w'), indent=2, ensu
 json.dump(meta, open(os.path.join(DATA, 'item_meta.json'), 'w'), ensure_ascii=False, separators=(',', ':'), sort_keys=True)
 old_odds = json.load(open(os.path.join(DATA, 'odds.json')))
 merged = {RENAMED.get(k, k): v for k, v in old_odds.get('odds', {}).items() if RENAMED.get(k, k)}
+merged = {k: v for k, v in merged.items() if k not in DYES}   # dye odds always come from dye_sources.py
 merged.update(odds)
 old_odds['odds'] = {k: v for k, v in sorted(merged.items()) if k in entries}
 json.dump(old_odds, open(os.path.join(DATA, 'odds.json'), 'w'), indent=2, ensure_ascii=False)

@@ -53,6 +53,7 @@ object RareTheme {
         "dungeons" -> red
         "dyes" -> purple
         "farming" -> green
+        "foraging" -> green
         "fishing" -> cyan
         "mining" -> gold
         "diana" -> gold

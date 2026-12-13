@@ -126,6 +126,10 @@
       "oneIn": 100,
       "per": "kill"
     },
+    "CORLEONITE": {
+      "oneIn": 4,
+      "per": "kill"
+    },
     "COUNTER_STRIKE;5": {
       "oneIn": 200,
       "per": "kill"
@@ -151,8 +155,8 @@
       "per": "crop break"
     },
     "CROWN_OF_GREED": {
-      "oneIn": 500,
-      "per": "Mythos mob"
+      "oneIn": 40,
+      "per": "kill"
     },
     "CRUDE_GABAGOOL_DISTILLATE": {
       "oneIn": 100,
@@ -214,6 +218,10 @@
       "oneIn": 25000,
       "per": "kill"
     },
+    "DYE_ARCHFIEND": {
+      "oneIn": 667,
+      "per": "roll"
+    },
     "DYE_BONE": {
       "oneIn": 3030303,
       "per": "kill"
@@ -231,36 +239,64 @@
       "per": "kill"
     },
     "DYE_CELADON": {
-      "oneIn": 10000,
+      "oneIn": 1000,
       "per": "kill"
     },
     "DYE_CELESTE": {
-      "oneIn": 100000,
+      "oneIn": 250000,
       "per": "kill"
     },
+    "DYE_COPPER": {
+      "oneIn": 500,
+      "per": "visitor"
+    },
     "DYE_CYCLAMEN": {
-      "oneIn": 125000,
+      "oneIn": 250000,
+      "per": "kill"
+    },
+    "DYE_DARK_PURPLE": {
+      "oneIn": 400,
       "per": "kill"
     },
     "DYE_DUNG": {
       "oneIn": 50000,
       "per": "kill"
     },
+    "DYE_EMERALD": {
+      "oneIn": 25000,
+      "per": "catch"
+    },
     "DYE_FLAME": {
       "oneIn": 250000,
       "per": "kill"
     },
+    "DYE_FOSSIL": {
+      "oneIn": 250000,
+      "per": "excavation"
+    },
+    "DYE_FROSTBITTEN": {
+      "oneIn": 10000,
+      "per": "corpse"
+    },
     "DYE_HOLLY": {
       "oneIn": 8000,
-      "per": "kill"
+      "per": "gift"
     },
     "DYE_ICEBERG": {
       "oneIn": 10000,
       "per": "kill"
     },
+    "DYE_JADE": {
+      "oneIn": 100000,
+      "per": "run"
+    },
+    "DYE_LIVID": {
+      "oneIn": 5000,
+      "per": "run"
+    },
     "DYE_MANGO": {
       "oneIn": 100000,
-      "per": "kill"
+      "per": "gift"
     },
     "DYE_MATCHA": {
       "oneIn": 100000,
@@ -270,25 +306,53 @@
       "oneIn": 10000,
       "per": "kill"
     },
+    "DYE_MOCHA": {
+      "oneIn": 100000,
+      "per": "brew"
+    },
     "DYE_MYTHOLOGICAL": {
       "oneIn": 10000,
       "per": "kill"
     },
+    "DYE_NADESHIKO": {
+      "oneIn": 10000,
+      "per": "experiment"
+    },
     "DYE_NECRON": {
+      "oneIn": 2500,
+      "per": "run"
+    },
+    "DYE_NYANZA": {
+      "oneIn": 100000,
+      "per": "commission"
+    },
+    "DYE_PEARLESCENT": {
+      "oneIn": 25000,
+      "per": "kill"
+    },
+    "DYE_PELT": {
       "oneIn": 2500,
       "per": "kill"
     },
-    "DYE_NYANZA": {
-      "oneIn": 1000000,
-      "per": "garden"
-    },
-    "DYE_PEARLESCENT": {
-      "oneIn": 16667,
+    "DYE_PERIWINKLE": {
+      "oneIn": 25000,
       "per": "kill"
     },
     "DYE_SANGRIA": {
       "oneIn": 5000,
       "per": "kill"
+    },
+    "DYE_SECRET": {
+      "oneIn": 250000,
+      "per": "secret"
+    },
+    "DYE_TREASURE": {
+      "oneIn": 10000,
+      "per": "catch"
+    },
+    "DYE_WILD_STRAWBERRY": {
+      "oneIn": 2500,
+      "per": "visitor"
     },
     "ENCHANT_RUNE;1": {
       "oneIn": 1333,
@@ -360,6 +424,14 @@
     },
     "FAIRY_LEGGINGS": {
       "oneIn": 100,
+      "per": "kill"
+    },
+    "FARMING_FOR_DUMMIES": {
+      "oneIn": 21,
+      "per": "kill"
+    },
+    "FATEFUL_STINGER": {
+      "oneIn": 67,
       "per": "kill"
     },
     "FEL_SKULL": {
@@ -587,8 +659,8 @@
       "per": "kill"
     },
     "MAGMA_LORD_FRAGMENT": {
-      "oneIn": 100,
-      "per": "Lord Jawbus"
+      "oneIn": 2,
+      "per": "kill"
     },
     "MAGNET;6": {
       "oneIn": 200,
@@ -775,8 +847,8 @@
       "per": "kill"
     },
     "RADIOACTIVE_VIAL": {
-      "oneIn": 250,
-      "per": "Lord Jawbus"
+      "oneIn": 80,
+      "per": "kill"
     },
     "RAGNAROCK_AXE": {
       "oneIn": 200,
@@ -858,6 +930,10 @@
       "oneIn": 667,
       "per": "kill"
     },
+    "SHIMMERING_WOOL": {
+      "oneIn": 133,
+      "per": "kill"
+    },
     "SHRIVELED_WASP": {
       "oneIn": 500,
       "per": "kill"
@@ -866,16 +942,16 @@
       "oneIn": 400,
       "per": "kill"
     },
-    "SINSEEKER_SCYTHE": {
-      "oneIn": 250,
-      "per": "Voidgloom T4 kill"
-    },
     "SKELETON_KEY": {
       "oneIn": 333,
       "per": "kill"
     },
     "SLAYENT_RING": {
       "oneIn": 667,
+      "per": "kill"
+    },
+    "SLUDGE_JUICE": {
+      "oneIn": 1,
       "per": "kill"
     },
     "SMITE;6": {
@@ -970,6 +1046,10 @@
       "oneIn": 400,
       "per": "kill"
     },
+    "TENTACLE_DYE": {
+      "oneIn": 10000,
+      "per": "run"
+    },
     "THIRD_MASTER_STAR": {
       "oneIn": 163,
       "per": "run"
@@ -988,6 +1068,14 @@
     },
     "TREE_THE_FISH": {
       "oneIn": 2000,
+      "per": "kill"
+    },
+    "TUNGSTEN_KEY": {
+      "oneIn": 20,
+      "per": "kill"
+    },
+    "ULTIMATE_CHIMERA;1": {
+      "oneIn": 40,
       "per": "kill"
     },
     "ULTIMATE_FIRST_IMPRESSION;1": {

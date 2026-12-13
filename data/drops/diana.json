@@ -10,7 +10,7 @@
       "subgroup": "Mythological Creatures",
       "rarity": "LEGENDARY",
       "sources": [
-        "Mythological Ritual"
+        "Empyrean King Minos (2.5%)"
       ],
       "detect": "magic_find"
     },
@@ -34,7 +34,7 @@
       "subgroup": "Mythological Creatures",
       "rarity": "LEGENDARY",
       "sources": [
-        "Mythological Ritual"
+        "Manticore (1.5%)"
       ],
       "detect": "magic_find"
     },
@@ -56,7 +56,7 @@
       "subgroup": "Mythological Creatures",
       "rarity": "LEGENDARY",
       "sources": [
-        "Mythological Ritual"
+        "Empyrean King Minos (0.75%)"
       ],
       "detect": "magic_find"
     },
@@ -183,7 +183,8 @@
       "subgroup": "Mythological Creatures",
       "rarity": "COMMON",
       "sources": [
-        "Minos Inquisitor"
+        "Exalted Minos Inquisitor (2%)",
+        "Empyrean Minos Inquisitor (2.5%)"
       ],
       "detect": "magic_find",
       "chatAliases": [

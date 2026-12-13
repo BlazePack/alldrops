@@ -87,6 +87,7 @@ object ItemIcons {
             "dungeons" -> Items.WITHER_SKELETON_SKULL
             "dyes" -> Items.DYE.pink()
             "farming" -> Items.WHEAT
+            "foraging" -> Items.DIAMOND_AXE
             "fishing" -> Items.FISHING_ROD
             "mining" -> Items.DIAMOND_PICKAXE
             "diana" -> Items.GOLDEN_SHOVEL
