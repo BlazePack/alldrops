@@ -141,7 +141,7 @@ The jar ends up in `build/libs/`. `./gradlew test` runs the tests for the parsin
 
 The item list in `data/drops/` is generated from the NEU repository by `scripts/catalog/build_catalog.py`, so edit the script rather than the JSON. [`docs/DATA_AND_PRICES.md`](docs/DATA_AND_PRICES.md) explains how the data and prices fit together, and [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) covers the code layout.
 
-Every push to a branch builds a test jar, published as a pre-release named `dev-<branch>`. Proper versions come from pushing a `v*` tag, which builds the jar and publishes a release using the matching section of [`CHANGELOG.md`](CHANGELOG.md).
+Every push to a branch builds a test jar, published as a pre-release named `dev-<branch>`. To make a real release, bump `mod_version` in `gradle.properties`, add a section for it to [`CHANGELOG.md`](CHANGELOG.md) and merge to `main`. The Release workflow builds the jar, tags the commit and publishes it with that changelog section as the notes.
 
 ## Credits
 
