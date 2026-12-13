@@ -252,6 +252,17 @@ SUB_ORDER = {
 }
 RANK = {r: i for i, r in enumerate(['UNKNOWN', 'COMMON', 'UNCOMMON', 'RARE', 'EPIC', 'LEGENDARY', 'MYTHIC', 'DIVINE', 'SPECIAL', 'VERY_SPECIAL'])}
 
+def render_info(d):
+    """What the 3D item view needs: the modern item model, a player-head skin, leather dye colour, glint."""
+    nbt = d.get('nbttag', '')
+    model = re.search(r'ItemModel:"([^"]+)"', nbt)
+    skull = re.search(r'Value:"([A-Za-z0-9+/=]+)"', nbt)
+    color = re.search(r'display:\{[^}]*?color:(\d+)', nbt)
+    glint = re.search(r'ench:\[[^\]]', nbt)
+    return dict(model=model.group(1) if model else None, skull=skull.group(1) if skull else None,
+                color=int(color.group(1)) if color else None, glint=True if glint else None)
+
+
 meta, odds, missing = {}, {}, []
 by_cat = collections.defaultdict(list)
 for iid, g in entries.items():
@@ -269,7 +280,7 @@ for iid, g in entries.items():
     by_cat[g['category']].append(e)
     lore = [l for l in d.get('lore', [])]
     meta[iid] = {k: v for k, v in dict(lore=lore, material=d.get('itemid'), damage=d.get('damage', 0),
-                                     wiki=(d.get('info') or [None])[0]).items() if v not in (None, [], '')}
+                                     wiki=(d.get('info') or [None])[0], **render_info(d)).items() if v not in (None, [], '')}
     if g['best']: odds[iid] = {'oneIn': max(1, round(100 / g['best'])), 'per': 'kill' if g['detect'] != 'chest' else 'run'}
 
 legacy = {k: v for k, v in RENAMED.items() if v}

@@ -68,6 +68,13 @@ data class ItemMeta(
     val material: String? = null,
     val damage: Int? = null,
     val wiki: String? = null,
+    /** Modern item model id (e.g. `minecraft:kelp`, `hypixel_skyblock:item/...`), for the 3D view. */
+    val model: String? = null,
+    /** Player-head skin (base64 "textures" property value). */
+    val skull: String? = null,
+    /** Leather dye colour (RGB). */
+    val color: Int? = null,
+    val glint: Boolean? = null,
 )
 
 object DropCatalog {

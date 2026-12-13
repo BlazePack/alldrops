@@ -10,6 +10,7 @@ import com.blazepack.alldrops.core.DropModifiers
 import com.blazepack.alldrops.core.ModifierStatus
 import com.blazepack.alldrops.core.Rarity
 import com.blazepack.alldrops.gui.layout.HitMap
+import com.blazepack.alldrops.gui.model.Item3D
 import com.blazepack.alldrops.gui.layout.Rect
 import com.blazepack.alldrops.gui.layout.ScrollState
 import com.blazepack.alldrops.gui.pages.PageContext
@@ -76,6 +77,7 @@ class DetailView {
         expanded.clear()
         shownPerGroup.clear()
         viewKey = null
+        Item3D.refresh()
     }
 
     fun close() {
@@ -186,6 +188,17 @@ class DetailView {
      * real dropped item does. Items without a bundled icon spin as a scaled vanilla item.
      */
     private fun spinningIcon(g: GuiGraphicsExtractor, e: DropEntry, cx: Float, cy: Float, size: Float, angle: Float) {
+        // Real 3D model when the item's model is available (see Item3D); flat icon spin otherwise.
+        if (SettingsStore.settings.itemModels3d) {
+            val drawn = try {
+                Item3D.stackFor(e.safeId)?.let { Item3D.draw(g, it, cx, cy, size, angle) } ?: false
+            } catch (ex: Exception) {
+                com.blazepack.alldrops.AllDropsClient.LOGGER.warn("3D item view failed for {}; using the flat icon", e.safeId, ex)
+                SettingsStore.update { itemModels3d = false }
+                false
+            }
+            if (drawn) return
+        }
         val c = cos(angle)
         val s = sin(angle)
         if (!ItemIcons.hasBundled(e.safeId)) {

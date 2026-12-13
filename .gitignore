@@ -9,3 +9,4 @@ run/
 .netlify/
 .kotlin/
 bin/
+__pycache__/
