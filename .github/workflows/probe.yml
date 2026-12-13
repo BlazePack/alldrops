@@ -18,13 +18,12 @@ jobs:
           J=$(find $HOME/.gradle -name "joml*.jar" | head -1)
           CP="$CP:$FAPI:$J"
           p() { echo "=== $1"; javap -cp "$CP" -p "$1" 2>&1 | head -${2:-60}; }
-          p net.minecraft.client.gui.GuiGraphicsExtractor 200
-          for c in $(for j in $(echo $CP | tr ':' ' '); do unzip -l "$j" 2>/dev/null | awk '{print $4}'; done | grep -E "pip/|PictureInPicture|SpecialGui|GuiElementRender|ItemStackRenderState.class|ItemModelResolver.class|render/state/.*Item" | grep class$ | sed 's/\.class$//; s#/#.#g' | sort -u | head -40); do p $c 40; done
-          p net.minecraft.util.Util 0 | true
-          javap -cp "$CP" -p net.minecraft.util.Util | grep -i -E "platform|open" | head
-          javap -cp "$CP" -p 'net.minecraft.util.Util$OS' | grep -i open | head
-          p 'net.minecraft.network.chat.ClickEvent$OpenFile' 20
-          p 'net.minecraft.network.chat.ClickEvent$OpenUrl' 20
-          javap -cp "$CP" -p net.minecraft.client.Minecraft | grep -i -E "screen|getItemModelResolver|itemModel|getVersion|launchedVersion" | head -20
-          javap -cp "$CP" -p net.minecraft.world.item.component.ResolvableProfile | head -30
-          javap -cp "$CP" -p net.minecraft.SharedConstants | grep -i version | head
+          p net.minecraft.client.renderer.state.gui.GuiRenderState 80
+          p net.minecraft.client.renderer.state.gui.pip.PictureInPictureRenderState 30
+          p net.minecraft.client.renderer.state.gui.pip.OversizedItemRenderState 40
+          javap -cp "$CP" -p net.minecraft.client.Minecraft | grep -i -E "itemModel|ItemModelResolver|level|player" | head
+          javap -cp "$CP" -c -p net.minecraft.client.gui.render.pip.OversizedItemRenderer | sed -n '/renderToTexture(net.minecraft.client.renderer.state.gui.pip.OversizedItemRenderState/,/^$/p' | head -80
+          javap -cp "$CP" -c -p net.minecraft.client.gui.render.pip.GuiEntityRenderer | sed -n '/renderToTexture(net.minecraft.client.renderer.state.gui.pip.GuiEntityRenderState/,/^$/p' | grep -E "invoke|getstatic" | head -30
+          javap -cp "$CP" -c -p net.minecraft.client.gui.GuiGraphicsExtractor | sed -n '/public void book(/,/^$/p' | grep -E "invoke|new " | head
+          p net.minecraft.client.renderer.Lighting 40
+          p net.minecraft.world.item.ItemDisplayContext 30
