@@ -1,0 +1,30 @@
+name: Probe MC API (temporary)
+on:
+  push:
+    branches: [claude/project-thread-g27wpp]
+    paths: [.github/workflows/probe.yml]
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: "25" }
+      - run: ./gradlew compileClientKotlin --no-daemon -q || true
+      - name: javap
+        run: |
+          CP=$(find $HOME/.gradle .gradle -name "*.jar" 2>/dev/null | grep -i -E "minecraft-(client|common|merged|clientOnly)" | grep -v sources | tr '\n' ':')
+          FAPI=$(find $HOME/.gradle .gradle -name "fabric-rendering-v1*.jar" | grep -v sources | tr '\n' ':')
+          J=$(find $HOME/.gradle -name "joml*.jar" | head -1)
+          CP="$CP:$FAPI:$J"
+          p() { echo "=== $1"; javap -cp "$CP" -p "$1" 2>&1 | head -${2:-60}; }
+          p net.minecraft.client.gui.GuiGraphicsExtractor 200
+          for c in $(for j in $(echo $CP | tr ':' ' '); do unzip -l "$j" 2>/dev/null | awk '{print $4}'; done | grep -E "pip/|PictureInPicture|SpecialGui|GuiElementRender|ItemStackRenderState.class|ItemModelResolver.class|render/state/.*Item" | grep class$ | sed 's/\.class$//; s#/#.#g' | sort -u | head -40); do p $c 40; done
+          p net.minecraft.util.Util 0 | true
+          javap -cp "$CP" -p net.minecraft.util.Util | grep -i -E "platform|open" | head
+          javap -cp "$CP" -p 'net.minecraft.util.Util$OS' | grep -i open | head
+          p 'net.minecraft.network.chat.ClickEvent$OpenFile' 20
+          p 'net.minecraft.network.chat.ClickEvent$OpenUrl' 20
+          javap -cp "$CP" -p net.minecraft.client.Minecraft | grep -i -E "screen|getItemModelResolver|itemModel|getVersion|launchedVersion" | head -20
+          javap -cp "$CP" -p net.minecraft.world.item.component.ResolvableProfile | head -30
+          javap -cp "$CP" -p net.minecraft.SharedConstants | grep -i version | head
