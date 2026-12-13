@@ -174,7 +174,7 @@ object PriceStore {
         val req = HttpRequest.newBuilder()
             .uri(URI.create(url))
             .timeout(Duration.ofSeconds(timeoutSec))
-            .header("User-Agent", "AllDrops/0.2 (Fabric rare-drop tracker)")
+            .header("User-Agent", AllDropsClient.USER_AGENT)
             .header("Accept", "application/json")
             .GET()
             .build()

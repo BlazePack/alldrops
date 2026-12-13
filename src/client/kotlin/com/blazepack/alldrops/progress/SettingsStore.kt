@@ -2,6 +2,7 @@ package com.blazepack.alldrops.progress
 
 import com.blazepack.alldrops.AllDropsClient
 import com.blazepack.alldrops.core.SafeFiles
+import com.blazepack.alldrops.core.SaveFormat
 import com.blazepack.alldrops.core.SortDirection
 import com.blazepack.alldrops.core.SortKey
 import com.blazepack.alldrops.core.SortSpec
@@ -9,7 +10,13 @@ import com.google.gson.GsonBuilder
 import net.fabricmc.loader.api.FabricLoader
 
 data class ModSettings(
+    /** Save format version, see [com.blazepack.alldrops.core.SaveFormat]. */
+    var version: Int = com.blazepack.alldrops.core.SaveFormat.CURRENT,
     var trackingEnabled: Boolean = true,
+    /** Download Vincent's dye picks and drop-rate data from the AllDrops repo. */
+    var remoteDataEnabled: Boolean = true,
+    /** Count drops on servers other than Hypixel (for testing only; off by default). */
+    var detectOnAnyServer: Boolean = false,
     var notificationsEnabled: Boolean = true,
     var soundEnabled: Boolean = true,
     /** Unused since sample history was removed; kept so older settings files still parse. */
@@ -46,7 +53,10 @@ object SettingsStore {
                 ModSettings()
             }
             is SafeFiles.ReadResult.Ok -> try {
-                gson.fromJson(read.text, ModSettings::class.java) ?: ModSettings()
+                val parsed = gson.fromJson(read.text, ModSettings::class.java) ?: ModSettings()
+                if (SaveFormat.check(parsed.version) == SaveFormat.Check.NEWER) SaveFormat.backupNewer(path, parsed.version)
+                parsed.version = SaveFormat.CURRENT
+                parsed
             } catch (e: Exception) {
                 SafeFiles.backupCorrupt(path)
                 AllDropsClient.LOGGER.error("settings.json is corrupt; backed up and using defaults", e)

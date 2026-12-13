@@ -2,6 +2,7 @@ package com.blazepack.alldrops.progress
 
 import com.blazepack.alldrops.AllDropsClient
 import com.blazepack.alldrops.core.SafeFiles
+import com.blazepack.alldrops.core.SaveFormat
 import com.google.gson.GsonBuilder
 import net.fabricmc.loader.api.FabricLoader
 
@@ -22,7 +23,11 @@ data class HistoryEntry(
     val profile: String = "",
 )
 
-data class HistoryFile(val entries: MutableList<HistoryEntry?>? = null)
+data class HistoryFile(
+    /** Save format version, see [com.blazepack.alldrops.core.SaveFormat]; missing in old files. */
+    val version: Int? = null,
+    val entries: MutableList<HistoryEntry?>? = null,
+)
 
 /** Gson can put explicit JSON nulls into non-null Kotlin fields; repair them after parsing. */
 @Suppress("SENSELESS_COMPARISON", "USELESS_ELVIS")
@@ -74,6 +79,11 @@ object DropHistoryStore {
             is SafeFiles.ReadResult.Failed -> fail("could not read history.json", read.error)
             is SafeFiles.ReadResult.Ok -> try {
                 val parsed = gson.fromJson(read.text, HistoryFile::class.java)
+                if (SaveFormat.check(parsed?.version) == SaveFormat.Check.NEWER) {
+                    val backup = SaveFormat.backupNewer(path, parsed!!.version!!)
+                    loadProblem = "history.json is from a newer AllDrops" + (backup?.let { "; copy kept as ${it.fileName}" } ?: "")
+                    AllDropsClient.LOGGER.warn(loadProblem)
+                }
                 parsed?.entries?.forEach { raw -> raw?.sanitized()?.let(entries::add) }
                 purgeSampleRows()
             } catch (e: Exception) {
@@ -92,7 +102,7 @@ object DropHistoryStore {
 
     fun save() {
         try {
-            SafeFiles.writeAtomic(path, gson.toJson(HistoryFile(entries = entries.toMutableList<HistoryEntry?>())))
+            SafeFiles.writeAtomic(path, gson.toJson(HistoryFile(version = SaveFormat.CURRENT, entries = entries.toMutableList<HistoryEntry?>())))
         } catch (e: Exception) {
             AllDropsClient.LOGGER.error("Failed to save drop history", e)
         }

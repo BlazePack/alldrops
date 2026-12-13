@@ -128,3 +128,33 @@ class PartialSourceTest {
         assertTrue(!dye.gates)
     }
 }
+
+class ModifierMergeTest {
+    private val file = ModifierFile(
+        version = 1,
+        vincent = mapOf("531" to VincentYear(x2 = listOf("DYE_MANGO"), x3 = listOf("DYE_CYCLAMEN"))),
+        modifiers = listOf(ModifierDef(id = "vincent", title = "Vincent", activation = ModifierActivation(type = "vincent"))),
+    )
+
+    @Test
+    fun `merge keeps bundled years and adds downloaded ones`() {
+        val bundled = file.copy(version = 2)
+        val remote = ModifierFile(version = 2, modifiers = file.modifiers, vincent = mapOf(
+            "531" to VincentYear(x2 = listOf("DYE_A"), x3 = listOf("DYE_B")),
+            "532" to VincentYear(x2 = listOf("DYE_C"), x3 = listOf("DYE_D")),
+        ))
+        val m = DropModifiers.merge(bundled, remote)
+        assertEquals(listOf("DYE_A"), m.vincent!!["531"]!!.x2)
+        assertEquals(listOf("DYE_D"), m.vincent!!["532"]!!.x3)
+    }
+
+    @Test
+    fun `merge ignores an older or empty download's modifier list`() {
+        val bundled = file.copy(version = 3)
+        val older = ModifierFile(version = 2, modifiers = emptyList(), vincent = mapOf("532" to VincentYear(x3 = listOf("DYE_D"))))
+        val m = DropModifiers.merge(bundled, older)
+        assertEquals(bundled.modifiers, m.modifiers)
+        assertEquals(listOf("DYE_D"), m.vincent!!["532"]!!.x3)
+        assertEquals(bundled, DropModifiers.merge(bundled, null))
+    }
+}

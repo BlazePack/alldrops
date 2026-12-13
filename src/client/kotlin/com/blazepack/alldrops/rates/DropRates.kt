@@ -24,13 +24,21 @@ data class RngMeterSlot(val meter: String, val score: Long)
  */
 object DropRates {
     private val gson = Gson()
+    private var bundled = ModifierFile()
+    private var remote: ModifierFile? = null
     private var file = ModifierFile()
     private val rng = HashMap<String, List<RngMeterSlot>>()
     private val cache = HashMap<String, Pair<Long, List<AppliedModifier>>>()
     private const val CACHE_MS = 5_000L
 
     fun load() {
-        file = read("modifiers.json")?.let { gson.fromJson(it, ModifierFile::class.java) } ?: ModifierFile()
+        bundled = try {
+            read("modifiers.json")?.let { gson.fromJson(it, ModifierFile::class.java) } ?: ModifierFile()
+        } catch (ex: Exception) {
+            AllDropsClient.LOGGER.error("Bundled modifiers.json is unreadable", ex)
+            ModifierFile()
+        }
+        file = DropModifiers.merge(bundled, remote)
         rng.clear()
         read("rng_meter.json")?.let { text ->
             val meters = gson.fromJson(text, JsonObject::class.java)?.getAsJsonObject("meters") ?: return@let
@@ -45,6 +53,16 @@ object DropRates {
         cache.clear()
         AllDropsClient.LOGGER.info("Loaded {} drop-rate modifiers, {} RNG meter items", file.modifiers.orEmpty().size, rng.size)
     }
+
+    /** Called on the client thread with a downloaded modifiers file (see [RemoteData]). */
+    fun applyRemote(downloaded: ModifierFile) {
+        remote = downloaded
+        file = DropModifiers.merge(bundled, downloaded)
+        cache.clear()
+    }
+
+    /** SkyBlock years whose Vincent picks are known, for the settings page. */
+    fun vincentYears(): List<Int> = file.vincent.orEmpty().keys.mapNotNull { it.toIntOrNull() }.sorted()
 
     fun rngMeters(id: String): List<RngMeterSlot> = rng[id].orEmpty()
 

@@ -25,8 +25,24 @@ evaluated live by `core/DropModifiers.kt` against:
   aren't in the API.
 - **The SkyBlock calendar** (`core/SkyBlockCalendar.kt`) for the Fishing Festival (days 1–3),
   the Spooky Festival (Autumn 29–31) and Jerry's Workshop (Late Winter, or real-world December).
-- **Vincent's yearly dyes** (2x / 3x), bundled per SkyBlock year from the wiki. A year that isn't
-  bundled shows *unknown*, never an earlier year's picks. Add new years to the `vincent` map.
+- **Vincent's yearly dyes** (2x / 3x), per SkyBlock year from the wiki. A year that isn't
+  known shows *unknown*, never an earlier year's picks.
+
+### Updating Vincent's dyes without a new jar
+
+The mod downloads `data/drops/modifiers.json` from the repo's **main** branch
+(`raw.githubusercontent.com/BlazePack/alldrops/main/data/drops/modifiers.json`) a few seconds
+after launch and every 6 hours, caches the last good copy in `config/alldrops/remote/`, and
+falls back to the copy inside the jar when offline (`rates/RemoteData.kt`, merged by
+`DropModifiers.merge`). So each new SkyBlock year (every 5 days 4 hours) needs only this:
+
+1. Read the new year's three dyes from the wiki (Vincent/Events/500s) or Vincent's menu in game.
+2. Add them to the `vincent` map in `data/drops/modifiers.json`: the first two under `x2`, the third under `x3`.
+3. Commit to `main`. Players pick it up within 6 hours or on their next launch.
+
+Vincent years from the download and the jar are combined, so an old jar never loses years.
+Bump `version` only when the modifier list itself changes shape; a download with a lower
+`version` than the jar's copy only contributes Vincent years. Players can turn downloads off in Settings.
 
 The modified chance is shown only when a modifier has a single documented multiplier.
 Modifiers that depend on your own stats, such as Magic Find, Overbloom or the RNG Meter, are

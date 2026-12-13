@@ -2,6 +2,7 @@ package com.blazepack.alldrops.progress
 
 import com.blazepack.alldrops.AllDropsClient
 import com.blazepack.alldrops.core.SafeFiles
+import com.blazepack.alldrops.core.SaveFormat
 import com.google.gson.Gson
 import com.google.gson.GsonBuilder
 import net.fabricmc.loader.api.FabricLoader
@@ -11,6 +12,8 @@ data class ObtainedEntry(val at: Long = 0L, var count: Int = 1)
 data class ProfileProgress(val obtained: MutableMap<String, ObtainedEntry?>? = null)
 
 data class ProgressFile(
+    /** Save format version, see [com.blazepack.alldrops.core.SaveFormat]; missing in old files. */
+    val version: Int? = null,
     val profiles: MutableMap<String, ProfileProgress?>? = null,
     /** Last SkyBlock profile seen, so the book opens on it even before you join SkyBlock. */
     val activeProfile: String? = null,
@@ -61,6 +64,7 @@ object ProgressStore {
             is SafeFiles.ReadResult.Failed -> fail("could not read progress.json", read.error)
             is SafeFiles.ReadResult.Ok -> try {
                 val parsed = gson.fromJson(read.text, ProgressFile::class.java)
+                checkVersion(parsed?.version)
                 parsed?.profiles?.forEach { (profileId, progress) ->
                     if (profileId.isNullOrBlank()) return@forEach
                     val map = linkedMapOf<String, ObtainedEntry>()
@@ -79,6 +83,14 @@ object ProgressStore {
         revision++
     }
 
+    /** A file from a newer AllDrops may hold data this version would drop on save: keep a copy. */
+    private fun checkVersion(found: Int?) {
+        if (SaveFormat.check(found) != SaveFormat.Check.NEWER) return
+        val backup = SaveFormat.backupNewer(path, found!!)
+        loadProblem = "progress.json is from a newer AllDrops" + (backup?.let { "; copy kept as ${it.fileName}" } ?: "")
+        AllDropsClient.LOGGER.warn(loadProblem)
+    }
+
     private fun fail(what: String, e: Exception) {
         val backup = SafeFiles.backupCorrupt(path)
         loadProblem = if (backup != null) "$what; backed up to ${backup.fileName}" else what
@@ -89,6 +101,7 @@ object ProgressStore {
     fun save() {
         try {
             val out = ProgressFile(
+                version = SaveFormat.CURRENT,
                 profiles = profiles.mapValues { (_, obtained) ->
                     ProfileProgress(obtained = obtained.toMutableMap<String, ObtainedEntry?>())
                 }.toMutableMap<String, ProfileProgress?>(),
