@@ -1,7 +1,7 @@
 {
   "category": "events",
   "label": "Events",
-  "description": "Seasonal gift rewards.",
+  "description": "Seasonal gift rewards and Year of the Pig drops.",
   "entries": [
     {
       "id": "GIFT_THE_FISH",
@@ -99,6 +99,42 @@
       "detect": "magic_find",
       "chatAliases": [
         "Enchanted Book (Scavenger IV)"
+      ]
+    },
+    {
+      "id": "FARMING_FOR_DUMMIES",
+      "name": "Farming for Dummies",
+      "category": "events",
+      "subgroup": "Year of the Pig",
+      "rarity": "EPIC",
+      "sources": [
+        "Shiny Pig (4.8054%)"
+      ],
+      "detect": "manual"
+    },
+    {
+      "id": "PET_ITEM_FLYING_PIG",
+      "name": "Flying Pig",
+      "category": "events",
+      "subgroup": "Year of the Pig",
+      "rarity": "RARE",
+      "sources": [
+        "Shiny Pig (0.1442%)"
+      ],
+      "detect": "magic_find"
+    },
+    {
+      "id": "HARVESTING;6",
+      "name": "Harvesting VI Book",
+      "category": "events",
+      "subgroup": "Year of the Pig",
+      "rarity": "RARE",
+      "sources": [
+        "Shiny Pig (0.9611%)"
+      ],
+      "detect": "magic_find",
+      "chatAliases": [
+        "Enchanted Book (Harvesting VI)"
       ]
     }
   ]

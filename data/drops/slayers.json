@@ -92,17 +92,6 @@
       "detect": "magic_find"
     },
     {
-      "id": "SINSEEKER_SCYTHE",
-      "name": "Sinseeker Scythe",
-      "category": "slayers",
-      "subgroup": "Revenant Horror",
-      "rarity": "EPIC",
-      "sources": [
-        "Voidgloom Seraph"
-      ],
-      "detect": "magic_find"
-    },
-    {
       "id": "FOUL_FLESH",
       "name": "Foul Flesh",
       "category": "slayers",

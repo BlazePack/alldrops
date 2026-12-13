@@ -35,50 +35,6 @@
       "notes": "Confirm internal id (GHOST_BOOTS vs GHOSTLY_BOOTS)"
     },
     {
-      "id": "GLACITE_BOOTS",
-      "name": "Glacite Boots",
-      "category": "mining",
-      "subgroup": "Dwarven Mines & Deep Caverns",
-      "rarity": "EPIC",
-      "sources": [
-        "Glacite Walker (1%)"
-      ],
-      "detect": "magic_find"
-    },
-    {
-      "id": "GLACITE_CHESTPLATE",
-      "name": "Glacite Chestplate",
-      "category": "mining",
-      "subgroup": "Dwarven Mines & Deep Caverns",
-      "rarity": "EPIC",
-      "sources": [
-        "Glacite Walker (1%)"
-      ],
-      "detect": "magic_find"
-    },
-    {
-      "id": "GLACITE_HELMET",
-      "name": "Glacite Helmet",
-      "category": "mining",
-      "subgroup": "Dwarven Mines & Deep Caverns",
-      "rarity": "EPIC",
-      "sources": [
-        "Glacite Walker (1%)"
-      ],
-      "detect": "magic_find"
-    },
-    {
-      "id": "GLACITE_LEGGINGS",
-      "name": "Glacite Leggings",
-      "category": "mining",
-      "subgroup": "Dwarven Mines & Deep Caverns",
-      "rarity": "EPIC",
-      "sources": [
-        "Glacite Walker (1%)"
-      ],
-      "detect": "magic_find"
-    },
-    {
       "id": "GOBLIN_EGG_BLUE",
       "name": "Blue Goblin Egg",
       "category": "mining",
@@ -88,17 +44,6 @@
         "Creeperlobber (0.1%)",
         "Goblin Flamethrower (0.1%)",
         "Murderlover (0.1%)"
-      ],
-      "detect": "magic_find"
-    },
-    {
-      "id": "GLACITE_JEWEL",
-      "name": "Glacite Jewel",
-      "category": "mining",
-      "subgroup": "Dwarven Mines & Deep Caverns",
-      "rarity": "RARE",
-      "sources": [
-        "Glacite Walker (1%)"
       ],
       "detect": "magic_find"
     },
@@ -234,7 +179,7 @@
       "subgroup": "Crystal Hollows",
       "rarity": "EPIC",
       "sources": [
-        "Mineshafts"
+        "Boss Corleone (25%)"
       ],
       "detect": "magic_find"
     },
@@ -267,7 +212,7 @@
       "subgroup": "Crystal Hollows",
       "rarity": "UNCOMMON",
       "sources": [
-        "Crystal Hollows"
+        "Sludge (100%)"
       ],
       "detect": "magic_find"
     },
@@ -303,7 +248,7 @@
       "id": "FROZEN_SCUTE",
       "name": "Frozen Scute",
       "category": "mining",
-      "subgroup": "Glacite Mineshafts",
+      "subgroup": "Glacite Tunnels & Mineshafts",
       "rarity": "MYTHIC",
       "sources": [
         "Tungsten Corpse (0.06%)",
@@ -316,7 +261,7 @@
       "id": "CAGED_WISP",
       "name": "Caged Wisp",
       "category": "mining",
-      "subgroup": "Glacite Mineshafts",
+      "subgroup": "Glacite Tunnels & Mineshafts",
       "rarity": "LEGENDARY",
       "sources": [
         "Tungsten Corpse (0.03%)",
@@ -329,7 +274,7 @@
       "id": "DWARVEN_OS_METALLIC_MINIS",
       "name": "Dwarven O's Metallic Minis",
       "category": "mining",
-      "subgroup": "Glacite Mineshafts",
+      "subgroup": "Glacite Tunnels & Mineshafts",
       "rarity": "LEGENDARY",
       "sources": [
         "Tungsten Corpse (0.30%)",
@@ -341,7 +286,7 @@
       "id": "LITTLEFOOT_FLUFF",
       "name": "Littlefoot Fluff",
       "category": "mining",
-      "subgroup": "Glacite Mineshafts",
+      "subgroup": "Glacite Tunnels & Mineshafts",
       "rarity": "LEGENDARY",
       "sources": [
         "Littlefoot (0.75%)"
@@ -352,7 +297,7 @@
       "id": "SHATTERED_PENDANT",
       "name": "Shattered Locket",
       "category": "mining",
-      "subgroup": "Glacite Mineshafts",
+      "subgroup": "Glacite Tunnels & Mineshafts",
       "rarity": "LEGENDARY",
       "sources": [
         "Vanguard Corpse (0.15%)"
@@ -363,7 +308,7 @@
       "id": "SKELETON_KEY",
       "name": "Skeleton Key",
       "category": "mining",
-      "subgroup": "Glacite Mineshafts",
+      "subgroup": "Glacite Tunnels & Mineshafts",
       "rarity": "LEGENDARY",
       "sources": [
         "Vanguard Corpse (0.30%)"
@@ -371,13 +316,57 @@
       "detect": "magic_find"
     },
     {
+      "id": "GLACITE_BOOTS",
+      "name": "Glacite Boots",
+      "category": "mining",
+      "subgroup": "Glacite Tunnels & Mineshafts",
+      "rarity": "EPIC",
+      "sources": [
+        "Glacite Walker (1%)"
+      ],
+      "detect": "magic_find"
+    },
+    {
+      "id": "GLACITE_CHESTPLATE",
+      "name": "Glacite Chestplate",
+      "category": "mining",
+      "subgroup": "Glacite Tunnels & Mineshafts",
+      "rarity": "EPIC",
+      "sources": [
+        "Glacite Walker (1%)"
+      ],
+      "detect": "magic_find"
+    },
+    {
+      "id": "GLACITE_HELMET",
+      "name": "Glacite Helmet",
+      "category": "mining",
+      "subgroup": "Glacite Tunnels & Mineshafts",
+      "rarity": "EPIC",
+      "sources": [
+        "Glacite Walker (1%)"
+      ],
+      "detect": "magic_find"
+    },
+    {
+      "id": "GLACITE_LEGGINGS",
+      "name": "Glacite Leggings",
+      "category": "mining",
+      "subgroup": "Glacite Tunnels & Mineshafts",
+      "rarity": "EPIC",
+      "sources": [
+        "Glacite Walker (1%)"
+      ],
+      "detect": "magic_find"
+    },
+    {
       "id": "TUNGSTEN_KEY",
       "name": "Tungsten Key",
       "category": "mining",
-      "subgroup": "Glacite Mineshafts",
+      "subgroup": "Glacite Tunnels & Mineshafts",
       "rarity": "EPIC",
       "sources": [
-        "Glacite Tunnels"
+        "Vanguard Corpse (4.88%)"
       ],
       "detect": "magic_find"
     },
@@ -385,12 +374,23 @@
       "id": "UMBER_KEY",
       "name": "Umber Key",
       "category": "mining",
-      "subgroup": "Glacite Mineshafts",
+      "subgroup": "Glacite Tunnels & Mineshafts",
       "rarity": "EPIC",
       "sources": [
         "Lapis Corpse (0.14%)",
         "Tungsten Corpse (0.15%)",
         "Umber Corpse (0.15%)"
+      ],
+      "detect": "magic_find"
+    },
+    {
+      "id": "GLACITE_JEWEL",
+      "name": "Glacite Jewel",
+      "category": "mining",
+      "subgroup": "Glacite Tunnels & Mineshafts",
+      "rarity": "RARE",
+      "sources": [
+        "Glacite Walker (1%)"
       ],
       "detect": "magic_find"
     }
