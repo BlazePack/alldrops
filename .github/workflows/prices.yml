@@ -1,0 +1,39 @@
+name: Shared prices
+
+# One price fetch for every AllDrops player: runs every 2 hours and publishes prices.json on the
+# "prices" release, which the mod downloads instead of calling Hypixel and Coflnet itself.
+# Schedules only run from the default branch; pushes to main that touch the script run it too.
+on:
+  schedule:
+    - cron: "17 */2 * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - scripts/prices/**
+      - .github/workflows/prices.yml
+
+concurrency:
+  group: shared-prices
+  cancel-in-progress: false
+
+jobs:
+  prices:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build prices.json
+        run: python3 scripts/prices/build_prices.py . prices.json
+      - name: Publish to the "prices" release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if ! gh release view prices >/dev/null 2>&1; then
+            gh release create prices --prerelease --latest=false --title "Shared price feed" \
+              --notes "prices.json is rebuilt every 2 hours by the Shared prices workflow. The AllDrops mod downloads it from here. Not a mod release."
+          fi
+          gh release upload prices prices.json --clobber
+          echo "Published $(wc -c < prices.json) bytes" >> "$GITHUB_STEP_SUMMARY"

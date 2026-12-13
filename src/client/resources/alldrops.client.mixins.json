@@ -1,0 +1,13 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.blazepack.alldrops.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "client": [
+    "AbstractContainerScreenAccessor",
+    "GuiGraphicsExtractorAccessor"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

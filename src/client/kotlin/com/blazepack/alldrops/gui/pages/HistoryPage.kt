@@ -1,111 +1,151 @@
 package com.blazepack.alldrops.gui.pages
 
+import com.blazepack.alldrops.catalog.DropCatalog
+import com.blazepack.alldrops.core.Rarity
+import com.blazepack.alldrops.gui.DropGrid
 import com.blazepack.alldrops.gui.ItemIcons
+import com.blazepack.alldrops.gui.layout.Flow
+import com.blazepack.alldrops.gui.layout.Rect
+import com.blazepack.alldrops.gui.layout.ScrollState
 import com.blazepack.alldrops.gui.theme.Draw
+import com.blazepack.alldrops.gui.theme.Motion
 import com.blazepack.alldrops.gui.theme.RareTheme
 import com.blazepack.alldrops.progress.DropHistoryStore
 import com.blazepack.alldrops.progress.HistoryEntry
-import net.minecraft.client.gui.Font
-import net.minecraft.client.gui.GuiGraphicsExtractor
+import com.blazepack.alldrops.progress.ProgressStore
 import java.time.Instant
 import java.time.ZoneId
 import java.time.format.DateTimeFormatter
 
 class HistoryPage : RarePage {
-    private var rarityFilter: String? = null
-    private var scroll = 0
+    private var rarityFilter: Rarity? = null
     private val rowH = 18
+    private var pendingDelete: HistoryEntry? = null
+    private var pendingDeleteAt = 0L
+    private val scroll = ScrollState(step = rowH)
+    private var listArea = Rect(0, 0, 0, 0)
+    private val dateFmt = DateTimeFormatter.ofPattern("MMM d yyyy").withZone(ZoneId.systemDefault())
 
-    private fun filtered(): List<HistoryEntry> {
-        val all = DropHistoryStore.all()
-        return if (rarityFilter == null) all else all.filter { it.rarity.equals(rarityFilter, true) }
+    private fun filtered(all: List<HistoryEntry>): List<HistoryEntry> {
+        val f = rarityFilter ?: return all
+        return all.filter { Rarity.parse(it.rarity) == f }
     }
 
-    override fun render(
-        g: GuiGraphicsExtractor,
-        font: Font,
-        x: Int,
-        y: Int,
-        w: Int,
-        h: Int,
-        mouseX: Int,
-        mouseY: Int,
-    ) {
-        Draw.text(g, font, "Drop History", x, y, RareTheme.gold)
-        Draw.text(g, font, "${filtered().size} events", x + font.width("Drop History") + 10, y, RareTheme.textMuted)
+    override fun render(ctx: PageContext) {
+        val g = ctx.g
+        val font = ctx.font
+        val (x, y, w, h) = ctx.bounds
+        val all = DropHistoryStore.all()
+        val list = filtered(all)
 
-        // Rarity filters
-        var fx = x
-        val fy = y + 14
-        for (r in listOf(null to "All", "LEGENDARY" to "Legendary", "MYTHIC" to "Mythic", "EPIC" to "Epic", "DIVINE" to "Divine")) {
-            val active = rarityFilter == r.first
-            val label = r.second
-            val fw = font.width(label) + 10
-            Draw.panel(
-                g, fx, fy, fw, 14,
-                if (active) RareTheme.withAlpha(0xA875FF, 70) else RareTheme.bgRaised,
-                if (active) RareTheme.purple else RareTheme.border,
-            )
-            Draw.text(g, font, label, fx + 5, fy + 3, if (active) RareTheme.text else RareTheme.textMuted)
-            fx += fw + 4
+        Draw.text(g, font, "Drop History", x, y, RareTheme.gold)
+        Draw.text(g, font, "${list.size} events", x + font.width("Drop History") + 10, y, RareTheme.textMuted)
+
+        // Filter chips come from the rarities actually logged (the old fixed list offered
+        // Mythic / Divine, which no catalog drop has, and hid Rare / Uncommon).
+        val rarities = all.map { Rarity.parse(it.rarity) }.distinct().sortedDescending()
+        val options = listOf<Rarity?>(null) + rarities
+        val labels = options.map { it?.label ?: "All" }
+        val rects = Flow.layout(labels.map { font.width(it) + 10 }, x, y + 14, w, 14)
+        options.forEachIndexed { i, r ->
+            DropGrid.chip(ctx, rects[i], labels[i], rarityFilter == r, r?.let { RareTheme.rarityColor(it.name) } ?: RareTheme.purple)
+            ctx.hits.add(rects[i]) { _ ->
+                rarityFilter = r
+                scroll.reset()
+                true
+            }
         }
 
-        // Table header
-        val tableY = fy + 20
+        // Column layout: item gets the most room; narrow windows drop the source column.
+        val tableY = y + 14 + Flow.height(rects, y + 14) + 6
+        val showSource = w >= 300
+        val dateW = font.width("Mmm 00 0000") + 6
+        val rarityW = font.width("Legendary") + 8
+        val sourceW = if (showSource) (w / 4).coerceAtLeast(60) else 0
+        val itemW = w - 22 - rarityW - sourceW - dateW
+        val rarityX = x + 22 + itemW
+        val sourceX = rarityX + rarityW
+        val dateX = x + w - dateW
+
         Draw.panel(g, x, tableY, w, 14, RareTheme.bgRaised, RareTheme.border)
         Draw.text(g, font, "Item", x + 22, tableY + 3, RareTheme.textMuted)
-        Draw.text(g, font, "Rarity", x + w / 3, tableY + 3, RareTheme.textMuted)
-        Draw.text(g, font, "Source", x + w / 2, tableY + 3, RareTheme.textMuted)
-        Draw.text(g, font, "Date", x + w * 3 / 4, tableY + 3, RareTheme.textMuted)
+        Draw.text(g, font, "Rarity", rarityX, tableY + 3, RareTheme.textMuted)
+        if (showSource) Draw.text(g, font, "Source", sourceX, tableY + 3, RareTheme.textMuted)
+        Draw.text(g, font, "Date", dateX, tableY + 3, RareTheme.textMuted)
 
-        val list = filtered()
-        val startY = tableY + 16
-        val visible = ((h - (startY - y) - 4) / rowH).coerceAtLeast(1)
-        val maxScroll = (list.size - visible).coerceAtLeast(0)
-        scroll = scroll.coerceIn(0, maxScroll)
-
-        var row = 0
-        for (i in scroll until (scroll + visible).coerceAtMost(list.size)) {
-            val e = list[i]
-            val ry = startY + row * rowH
-            val bg = if (row % 2 == 0) RareTheme.bgPanel else RareTheme.bgRaised
-            Draw.panel(g, x, ry, w, rowH - 1, bg, RareTheme.border)
-            ItemIcons.draw(g, e.id, e.category, x + 3, ry + 1, 14)
-            Draw.text(g, font, e.name.take(28), x + 22, ry + 5, RareTheme.text)
-            Draw.text(g, font, e.rarity, x + w / 3, ry + 5, RareTheme.rarityColor(e.rarity))
-            Draw.text(g, font, e.source.take(22), x + w / 2, ry + 5, RareTheme.textMuted)
-            Draw.text(g, font, formatDate(e.at), x + w * 3 / 4, ry + 5, RareTheme.textDim)
-            row++
-        }
+        listArea = Rect(x, tableY + 16, w, (y + h - tableY - 16).coerceAtLeast(0))
+        scroll.update(list.size * rowH, listArea.h)
 
         if (list.isEmpty()) {
-            Draw.centered(g, font, "No drops logged yet — go play!", x + w / 2, startY + 20, RareTheme.textMuted)
+            Draw.centered(g, font, "No drops logged yet — go play!", x + w / 2, listArea.y + 20, RareTheme.textMuted)
+            return
         }
-    }
 
-    fun onFilterClick(font: Font, x: Int, y: Int, mx: Double, my: Double): Boolean {
-        var fx = x
-        val fy = y + 14
-        for (r in listOf(null to "All", "LEGENDARY" to "Legendary", "MYTHIC" to "Mythic", "EPIC" to "Epic", "DIVINE" to "Divine")) {
-            val fw = font.width(r.second) + 10
-            if (Draw.hit(mx, my, fx, fy, fw, 14)) {
-                rarityFilter = r.first
-                scroll = 0
-                return true
+        val first = scroll.offset / rowH
+        val last = ((scroll.offset + listArea.h) / rowH).coerceAtMost(list.size - 1)
+        g.enableScissor(listArea.x, listArea.y, listArea.right, listArea.bottom)
+        for (i in first..last) {
+            val e = list[i]
+            val ry = listArea.y + i * rowH - scroll.offset
+            val row = Rect(x, ry, w, rowH - 1)
+            val hovered = ctx.hovered(row, listArea)
+            val hv = Motion.hover("history:${e.at}:${e.id}", hovered)
+            val base = if (i % 2 == 0) RareTheme.bgPanel else RareTheme.bgRaised
+            val rarityColor = RareTheme.rarityColor(e.rarity)
+            Draw.panel(g, x, ry, w, rowH - 1, Draw.lerpColor(base, RareTheme.bgHover, hv), Draw.lerpColor(RareTheme.border, rarityColor, hv * 0.7f))
+            // Rarity bar grows in from the left edge, and the row's content nudges right, on hover.
+            if (hv > 0f) g.fill(x + 1, ry + 2, x + 1 + Math.round(hv * 2f), ry + rowH - 3, rarityColor)
+            val nudge = Math.round(hv * 2f)
+            ItemIcons.draw(g, e.id, e.category, x + 3 + nudge, ry + 1, 14)
+            Draw.textFit(g, font, e.name, x + 22 + nudge, ry + 5, itemW - 4, RareTheme.text)
+            Draw.textFit(g, font, Rarity.parse(e.rarity).label, rarityX, ry + 5, rarityW - 4, RareTheme.rarityColor(e.rarity))
+            // Rows from before source tracking stored a guess from the catalog; don't present it as fact.
+            val sourceText = if (e.sourceKey.isEmpty()) "Unknown (older entry)" else e.source
+            if (showSource) Draw.textFit(g, font, sourceText, sourceX, ry + 5, sourceW - 4, if (e.sourceKey.isEmpty()) RareTheme.textDim else RareTheme.textMuted)
+            Draw.text(g, font, formatDate(e.at), dateX, ry + 5, RareTheme.textDim)
+            val armed = pendingDelete == e && System.currentTimeMillis() - pendingDeleteAt < 3_000
+            if (armed) {
+                Draw.panel(g, x, ry, w, rowH - 1, RareTheme.withAlpha(0xFF6B7A, 40), RareTheme.red)
+                Draw.textFit(g, font, "Right-click again to delete this record (also takes 1 off its count)", x + 22, ry + 5, w - 30, RareTheme.red)
             }
-            fx += fw + 4
+            if (hovered) ctx.tooltip = (DropCatalog.get(e.id)?.let { DropGrid.tooltipFor(it) } ?: emptyList()) +
+                listOf("Right-click twice to delete this record" to RareTheme.textDim)
+            ctx.hits.add(row, listArea) { b ->
+                when (b) {
+                    0 -> DropCatalog.get(e.id)?.let { entry -> ctx.openDetail(entry, row); true } ?: false
+                    1 -> {
+                        if (armed) {
+                            if (DropHistoryStore.remove(e)) ProgressStore.removeOne(e.id)
+                            pendingDelete = null
+                        } else {
+                            pendingDelete = e
+                            pendingDeleteAt = System.currentTimeMillis()
+                        }
+                        true
+                    }
+                    else -> false
+                }
+            }
         }
-        return false
+        g.disableScissor()
+        DropGrid.scrollbar(ctx, listArea, scroll)
     }
 
-    override fun mouseScrolled(mx: Double, my: Double, sx: Double, sy: Double, x: Int, y: Int, w: Int, h: Int): Boolean {
-        scroll = (scroll - sy.toInt()).coerceAtLeast(0)
+    override fun mouseScrolled(mx: Double, my: Double, amount: Double, bounds: Rect): Boolean {
+        if (!listArea.contains(mx, my)) return false
+        scroll.wheel(amount)
         return true
     }
 
-    private fun formatDate(at: Long): String {
-        if (at <= 0L) return "-"
-        val fmt = DateTimeFormatter.ofPattern("MMM d yyyy").withZone(ZoneId.systemDefault())
-        return fmt.format(Instant.ofEpochMilli(at))
+    override fun keyPressed(key: PageKey): Boolean = when (key) {
+        PageKey.DOWN -> { scroll.scrollBy(rowH); true }
+        PageKey.UP -> { scroll.scrollBy(-rowH); true }
+        PageKey.PAGE_DOWN -> { scroll.page(1); true }
+        PageKey.PAGE_UP -> { scroll.page(-1); true }
+        PageKey.HOME -> { scroll.home(); true }
+        PageKey.END -> { scroll.end(); true }
+        else -> false
     }
+
+    private fun formatDate(at: Long): String = if (at <= 0L) "-" else dateFmt.format(Instant.ofEpochMilli(at))
 }

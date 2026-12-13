@@ -1,298 +1,254 @@
 package com.blazepack.alldrops.gui.pages
 
 import com.blazepack.alldrops.catalog.DropCatalog
-import com.blazepack.alldrops.catalog.DropEntry
+import com.blazepack.alldrops.gui.DropGrid
+import com.blazepack.alldrops.gui.DropListModel
 import com.blazepack.alldrops.gui.ItemIcons
+import com.blazepack.alldrops.gui.layout.Grid
+import com.blazepack.alldrops.gui.layout.Rect
+import com.blazepack.alldrops.gui.layout.ScrollState
 import com.blazepack.alldrops.gui.theme.Draw
+import com.blazepack.alldrops.gui.theme.Motion
 import com.blazepack.alldrops.gui.theme.RareTheme
-import com.blazepack.alldrops.progress.PriceStore
 import com.blazepack.alldrops.progress.ProgressStore
-import net.minecraft.client.gui.Font
-import net.minecraft.client.gui.GuiGraphicsExtractor
-import net.minecraft.client.input.MouseButtonEvent
-import kotlin.math.ceil
 
 /**
  * Category hub → subgroup cards → drop grid with sort.
  * Used for Slayers, Dungeons, Dyes, Farming, Fishing, Mining, Diana, Misc.
+ *
+ * Opening a group zooms its card out to fill the page, with the group's drops revealed inside
+ * it and the hub dimming behind; going back shrinks the page into that same card. Cards rise in
+ * one after another whenever a hub or a grid appears.
  */
 class CategoryBrowsePage : RarePage {
     private var category: String = "slayers"
     private var title: String = "Slayers"
     private var subgroup: String? = null
-    private var sort = SortMode.NAME
-    private var scroll = 0
-    private var showMissingOnly = false
+    private val hubScroll = ScrollState()
+    private val gridScroll = ScrollState()
+    private var scrollArea = Rect(0, 0, 0, 0)
+
+    /** A zoom between the hub and a group, from/into that group's card. */
+    private class Transition(val entering: Boolean, val group: String, val card: Rect, val at: Long)
+
+    private var transition: Transition? = null
+    private val cardRects = HashMap<String, Rect>()
+    private var hubAppearAt = System.currentTimeMillis()
+    private var gridAppearAt = 0L
+    private val model = DropListModel {
+        val sg = subgroup
+        if (sg == null) DropCatalog.entriesIn(category) else DropCatalog.entriesInSubgroup(category, sg)
+    }
 
     companion object {
-        private const val CARD_W = 92
-        private const val CARD_H = 78
-        private const val HUB_CARD_H = 70
+        private const val HUB_CARD_H = 66
+        private const val HUB_MIN_W = 150
+        private const val GAP = 8
+        private const val ZOOM_IN_MS = 300f
+        private const val ZOOM_OUT_MS = 260f
+        private const val PAGE_BG = 0x151622
     }
 
     fun bind(category: String, title: String) {
+        // The sort is a global, persisted preference now, so switching categories keeps it.
         if (this.category != category) {
             this.category = category
-            this.title = title
             subgroup = null
-            scroll = 0
-            sort = SortMode.NAME
-            showMissingOnly = false
-        } else {
-            this.title = title
+            hubScroll.reset()
+            gridScroll.reset()
+            model.missingOnly = false
+            transition = null
+            cardRects.clear()
         }
+        this.title = title
+        hubAppearAt = System.currentTimeMillis()
     }
 
-    fun resetToHub() {
+    private fun enter(group: String, card: Rect) {
+        subgroup = group
+        gridScroll.reset()
+        val now = System.currentTimeMillis()
+        transition = Transition(entering = true, group = group, card = card, at = now)
+        gridAppearAt = now + 120 // cards start rising while the zoom settles
+    }
+
+    override fun back(): Boolean {
+        val group = subgroup ?: return false
         subgroup = null
-        scroll = 0
-    }
-
-    private fun hubGroups(): List<String> = DropCatalog.subgroups(category)
-
-    private fun drops(): List<DropEntry> {
-        val base = if (subgroup == null) {
-            DropCatalog.entriesIn(category)
-        } else {
-            DropCatalog.entriesInSubgroup(category, subgroup!!)
-        }
-        val filtered = if (showMissingOnly) base.filter { !ProgressStore.isObtained(it.safeId) } else base
-        return sort.sort(filtered)
-    }
-
-    override fun render(
-        g: GuiGraphicsExtractor,
-        font: Font,
-        x: Int,
-        y: Int,
-        w: Int,
-        h: Int,
-        mouseX: Int,
-        mouseY: Int,
-    ) {
-        if (subgroup == null) {
-            renderHub(g, font, x, y, w, h, mouseX, mouseY)
-        } else {
-            renderGrid(g, font, x, y, w, h, mouseX, mouseY)
-        }
-    }
-
-    private fun renderHub(
-        g: GuiGraphicsExtractor,
-        font: Font,
-        x: Int,
-        y: Int,
-        w: Int,
-        h: Int,
-        mouseX: Int,
-        mouseY: Int,
-    ) {
-        Draw.text(g, font, title, x, y, RareTheme.gold)
-        Draw.text(g, font, "Choose a group", x + font.width(title) + 8, y, RareTheme.textMuted)
-
-        val groups = hubGroups()
-        val total = DropCatalog.entriesIn(category).size
-        val got = DropCatalog.entriesIn(category).count { ProgressStore.isObtained(it.safeId) }
-        Draw.text(g, font, "$got / $total collected", x, y + 12, RareTheme.textDim)
-
-        val cardW = (w - 8) / 2
-        val startY = y + 28
-        val cols = 2
-        val contentH = ceil(groups.size / cols.toDouble()).toInt() * (HUB_CARD_H + 8)
-        val viewH = h - 28
-        val maxScroll = (contentH - viewH).coerceAtLeast(0)
-        scroll = scroll.coerceIn(0, maxScroll)
-
-        g.enableScissor(x, startY, x + w, y + h)
-        groups.forEachIndexed { i, name ->
-            val col = i % cols
-            val row = i / cols
-            val cx = x + col * (cardW + 8)
-            val cy = startY + row * (HUB_CARD_H + 8) - scroll
-            if (cy + HUB_CARD_H < startY || cy > y + h) return@forEachIndexed
-
-            val entries = DropCatalog.entriesInSubgroup(category, name)
-            val gGot = entries.count { ProgressStore.isObtained(it.safeId) }
-            val pct = if (entries.isEmpty()) 0f else gGot.toFloat() / entries.size
-            val accent = RareTheme.categoryAccent(category)
-            val hovered = Draw.hit(mouseX.toDouble(), mouseY.toDouble(), cx, cy, cardW, HUB_CARD_H)
-
-            Draw.glowPanel(g, cx, cy, cardW, HUB_CARD_H, if (hovered) RareTheme.bgHover else RareTheme.bgPanel, accent)
-            Draw.text(g, font, truncate(font, name, cardW - 50), cx + 10, cy + 10, RareTheme.text)
-            Draw.text(g, font, "$gGot / ${entries.size} items", cx + 10, cy + 24, RareTheme.textMuted)
-            Draw.bar(g, cx + 10, cy + 42, cardW - 20, 10, pct, RareTheme.withAlpha(accent and 0xFFFFFF, 200))
-            Draw.centered(g, font, "${(pct * 100).toInt()}%", cx + cardW - 22, cy + 10, accent)
-            Draw.text(g, font, "Open →", cx + 10, cy + 56, RareTheme.cyan)
-
-            // Preview icons
-            var ix = cx + cardW - 58
-            for (entry in entries.take(3)) {
-                ItemIcons.draw(g, entry.safeId, entry.safeCategory, ix, cy + 50, 12)
-                ix += 14
-            }
-        }
-        g.disableScissor()
-    }
-
-    private fun renderGrid(
-        g: GuiGraphicsExtractor,
-        font: Font,
-        x: Int,
-        y: Int,
-        w: Int,
-        h: Int,
-        mouseX: Int,
-        mouseY: Int,
-    ) {
-        // Back + title
-        val backW = font.width("← Back") + 10
-        Draw.panel(g, x, y, backW, 14, RareTheme.bgRaised, RareTheme.border)
-        Draw.text(g, font, "← Back", x + 5, y + 3, RareTheme.cyan)
-        Draw.text(g, font, subgroup ?: title, x + backW + 8, y + 3, RareTheme.gold)
-
-        val items = drops()
-        val got = items.count { ProgressStore.isObtained(it.safeId) }
-        Draw.text(g, font, "$got/${items.size}", x + w - font.width("$got/${items.size}"), y + 3, RareTheme.textMuted)
-
-        // Sort chips
-        var chipX = x
-        val chipY = y + 18
-        for (mode in SortMode.entries) {
-            val label = mode.label
-            val cw = font.width(label) + 8
-            if (chipX + cw > x + w - 80) break
-            val active = sort == mode
-            Draw.panel(
-                g, chipX, chipY, cw, 12,
-                if (active) RareTheme.withAlpha(0xA875FF, 70) else RareTheme.bgRaised,
-                if (active) RareTheme.purple else RareTheme.border,
-            )
-            Draw.text(g, font, label, chipX + 4, chipY + 2, if (active) RareTheme.text else RareTheme.textMuted)
-            chipX += cw + 3
-        }
-        val missLabel = if (showMissingOnly) "Missing" else "All"
-        val mw = font.width(missLabel) + 8
-        Draw.panel(
-            g, x + w - mw, chipY, mw, 12,
-            if (showMissingOnly) RareTheme.withAlpha(0xFF9B4A, 70) else RareTheme.bgRaised,
-            if (showMissingOnly) RareTheme.orange else RareTheme.border,
-        )
-        Draw.text(g, font, missLabel, x + w - mw + 4, chipY + 2, RareTheme.text)
-
-        val gridY = chipY + 16
-        val gridH = (h - (gridY - y)).coerceAtLeast(40)
-        val cols = ((w - 4) / (CARD_W + 6)).coerceAtLeast(1)
-        val contentH = ceil(items.size / cols.toDouble()).toInt() * (CARD_H + 6)
-        val maxScroll = (contentH - gridH).coerceAtLeast(0)
-        scroll = scroll.coerceIn(0, maxScroll)
-
-        g.enableScissor(x, gridY, x + w, gridY + gridH)
-        var col = 0
-        var row = 0
-        for (entry in items) {
-            val cy = gridY + row * (CARD_H + 6) - scroll
-            if (cy + CARD_H >= gridY && cy <= gridY + gridH) {
-                drawItemCard(g, font, entry, x + col * (CARD_W + 6), cy)
-            }
-            col++
-            if (col >= cols) {
-                col = 0
-                row++
-            }
-        }
-        g.disableScissor()
-    }
-
-    private fun drawItemCard(g: GuiGraphicsExtractor, font: Font, entry: DropEntry, cx: Int, cy: Int) {
-        val obtained = ProgressStore.isObtained(entry.safeId)
-        val accent = RareTheme.categoryAccent(entry.safeCategory)
-        Draw.panel(
-            g, cx, cy, CARD_W, CARD_H,
-            if (obtained) RareTheme.bgCard else RareTheme.bgCardDim,
-            if (obtained) accent else RareTheme.border,
-        )
-        ItemIcons.draw(g, entry.safeId, entry.safeCategory, cx + CARD_W / 2 - 8, cy + 8, 16)
-        Draw.centered(g, font, truncate(font, entry.safeName, CARD_W - 10), cx + CARD_W / 2, cy + 30,
-            if (obtained) RareTheme.text else RareTheme.textDim)
-        val price = PriceStore.get(entry.safeId)
-        Draw.centered(
-            g, font,
-            if (price > 0) PriceStore.format(price) else entry.safeRarity.replaceFirstChar { it.titlecase() },
-            cx + CARD_W / 2, cy + 42,
-            if (price > 0) RareTheme.gold else RareTheme.rarityColor(entry.safeRarity),
-        )
-        if (obtained) {
-            val count = ProgressStore.get(entry.safeId)?.count ?: 1
-            Draw.panel(g, cx + 14, cy + CARD_H - 16, CARD_W - 28, 11, RareTheme.withAlpha(0x5CFF9A, 40), RareTheme.green)
-            Draw.centered(g, font, "Got: ${count}x", cx + CARD_W / 2, cy + CARD_H - 14, RareTheme.green)
-        } else {
-            Draw.centered(g, font, "Missing", cx + CARD_W / 2, cy + CARD_H - 14, RareTheme.textDim)
-        }
-    }
-
-    fun onClick(font: Font, x: Int, y: Int, w: Int, h: Int, event: MouseButtonEvent): Boolean {
-        if (event.button() != 0) return false
-        val mx = event.x()
-        val my = event.y()
-
-        if (subgroup != null) {
-            val backW = font.width("← Back") + 10
-            if (Draw.hit(mx, my, x, y, backW, 14)) {
-                subgroup = null
-                scroll = 0
-                return true
-            }
-            // Sort chips
-            var chipX = x
-            val chipY = y + 18
-            for (mode in SortMode.entries) {
-                val label = mode.label
-                val cw = font.width(label) + 8
-                if (chipX + cw > x + w - 80) break
-                if (Draw.hit(mx, my, chipX, chipY, cw, 12)) {
-                    sort = mode
-                    scroll = 0
-                    return true
-                }
-                chipX += cw + 3
-            }
-            val missLabel = if (showMissingOnly) "Missing" else "All"
-            val mw = font.width(missLabel) + 8
-            if (Draw.hit(mx, my, x + w - mw, chipY, mw, 12)) {
-                showMissingOnly = !showMissingOnly
-                scroll = 0
-                return true
-            }
-            return false
-        }
-
-        // Hub card clicks
-        val groups = hubGroups()
-        val cardW = (w - 8) / 2
-        val startY = y + 28
-        groups.forEachIndexed { i, name ->
-            val col = i % 2
-            val row = i / 2
-            val cx = x + col * (cardW + 8)
-            val cy = startY + row * (HUB_CARD_H + 8) - scroll
-            if (Draw.hit(mx, my, cx, cy, cardW, HUB_CARD_H)) {
-                subgroup = name
-                scroll = 0
-                return true
-            }
-        }
-        return false
-    }
-
-    override fun mouseScrolled(mx: Double, my: Double, sx: Double, sy: Double, x: Int, y: Int, w: Int, h: Int): Boolean {
-        scroll = (scroll - (sy * 18).toInt()).coerceAtLeast(0)
+        gridScroll.reset()
+        val card = cardRects[group]
+        transition = if (card != null) Transition(entering = false, group = group, card = card, at = System.currentTimeMillis()) else null
         return true
     }
 
-    private fun truncate(font: Font, s: String, maxW: Int): String {
-        if (font.width(s) <= maxW) return s
-        var cut = s
-        while (cut.isNotEmpty() && font.width("$cut…") > maxW) cut = cut.dropLast(1)
-        return "$cut…"
+    override fun render(ctx: PageContext) {
+        val tr = transition
+        val raw = tr?.let { (System.currentTimeMillis() - it.at) / if (it.entering) ZOOM_IN_MS else ZOOM_OUT_MS }
+        if (tr == null || raw == null || raw >= 1f) {
+            transition = null
+            if (subgroup == null) renderHub(ctx) else renderGrid(ctx)
+            return
+        }
+        val g = ctx.g
+        val b = ctx.bounds
+        val accent = RareTheme.categoryAccent(category)
+        if (tr.entering) {
+            val t = Draw.easeOutCubic(raw)
+            backdrop(ctx) { renderHub(ctx) }
+            g.fill(b.x - 4, b.y - 4, b.right + 4, b.bottom + 4, RareTheme.withAlpha(PAGE_BG, (230 * t).toInt()))
+            val r = lerpRect(tr.card, b, t)
+            portal(ctx, r, accent, 1f - t)
+            g.enableScissor(r.x, r.y, r.right, r.bottom)
+            renderGrid(ctx)
+            g.disableScissor()
+            g.fill(r.x, r.y, r.right, r.bottom, RareTheme.withAlpha(PAGE_BG, ((1f - t) * 255).toInt()))
+        } else {
+            val t = Draw.easeInOutCubic(raw)
+            renderHub(ctx)
+            g.fill(b.x - 4, b.y - 4, b.right + 4, b.bottom + 4, RareTheme.withAlpha(PAGE_BG, (230 * (1f - t)).toInt()))
+            val r = lerpRect(b, tr.card, t)
+            portal(ctx, r, accent, t)
+            g.enableScissor(r.x, r.y, r.right, r.bottom)
+            subgroup = tr.group
+            backdrop(ctx) { renderGrid(ctx) }
+            subgroup = null
+            g.disableScissor()
+            g.fill(r.x, r.y, r.right, r.bottom, RareTheme.withAlpha(PAGE_BG, (t * 255).toInt()))
+        }
+    }
+
+    /** Draws [draw] for looks only: its click targets and tooltip are dropped. */
+    private fun backdrop(ctx: PageContext, draw: () -> Unit) {
+        val mark = ctx.hits.size
+        val tip = ctx.tooltip
+        draw()
+        ctx.hits.truncate(mark)
+        ctx.tooltip = tip
+    }
+
+    /** The zooming frame: page-coloured panel with an accent glow that is strongest near the card size. */
+    private fun portal(ctx: PageContext, r: Rect, accent: Int, glow: Float) {
+        val rgb = accent and 0xFFFFFF
+        Draw.rfill(ctx.g, r.x - 3, r.y - 3, r.w + 6, r.h + 6, RareTheme.withAlpha(rgb, (18 + 30 * glow).toInt()))
+        Draw.panel(ctx.g, r.x, r.y, r.w, r.h, RareTheme.withAlpha(PAGE_BG, 255), RareTheme.withAlpha(rgb, (120 + 120 * glow).toInt()))
+    }
+
+    private fun lerpRect(a: Rect, b: Rect, t: Float): Rect {
+        fun l(x: Int, y: Int) = (x + (y - x) * t).toInt()
+        return Rect(l(a.x, b.x), l(a.y, b.y), l(a.w, b.w), l(a.h, b.h))
+    }
+
+    private fun renderHub(ctx: PageContext) {
+        val g = ctx.g
+        val font = ctx.font
+        val (x, y, w, h) = ctx.bounds
+        val all = DropCatalog.entriesIn(category)
+        val got = all.count { ProgressStore.isObtained(it.safeId) }
+
+        Draw.text(g, font, title, x, y, RareTheme.gold)
+        Draw.textFit(g, font, "Choose a group", x + font.width(title) + 8, y, w - font.width(title) - 8, RareTheme.textMuted)
+        Draw.text(g, font, "$got / ${all.size} collected", x, y + 12, RareTheme.textDim)
+
+        val groups = DropCatalog.subgroups(category)
+        if (groups.isEmpty()) {
+            Draw.text(g, font, "No drops in this category", x, y + 30, RareTheme.textMuted)
+            return
+        }
+
+        val area = Rect(x, y + 26, w, (h - 26).coerceAtLeast(0))
+        scrollArea = area
+        val grid = Grid.fit(w, HUB_MIN_W, HUB_CARD_H, GAP, maxCellW = Int.MAX_VALUE)
+        hubScroll.update(grid.contentHeight(groups.size), area.h)
+        val accent = RareTheme.categoryAccent(category)
+
+        g.enableScissor(area.x, area.y, area.right, area.bottom)
+        groups.forEachIndexed { i, name ->
+            val cell = grid.cell(i, area.x, area.y - hubScroll.offset)
+            cardRects[name] = cell
+            if (cell.bottom < area.y || cell.y > area.bottom) return@forEachIndexed
+            val entries = DropCatalog.entriesInSubgroup(category, name)
+            val gGot = entries.count { ProgressStore.isObtained(it.safeId) }
+            val pct = if (entries.isEmpty()) 0f else gGot.toFloat() / entries.size
+            val hovered = ctx.hovered(cell, area)
+            val appear = Motion.appear(hubAppearAt, i, staggerMs = 35L)
+            val h = Motion.hover("hub:$category:$name", hovered && appear >= 1f)
+            val press = Motion.pressAmount(cell)
+            // Rise in, lift on hover, sink a little on click.
+            val dy = ((1f - appear) * 12).toInt() - Math.round(h * 2f) + Math.round(press * 2f)
+            val r = Rect(cell.x, cell.y + dy, cell.w, cell.h)
+
+            if (h > 0f) Draw.rfill(g, r.x - 4, r.y - 4, r.w + 8, r.h + 8, RareTheme.withAlpha(accent and 0xFFFFFF, (20 * h).toInt()))
+            Draw.glowPanel(g, r.x, r.y, r.w, r.h, Draw.lerpColor(RareTheme.bgPanel, RareTheme.bgHover, h), accent)
+            if (h > 0f) Draw.routline(g, r.x, r.y, r.w, r.h, RareTheme.withAlpha(accent and 0xFFFFFF, (200 * h).toInt()))
+            Draw.textFit(g, font, name, r.x + 8, r.y + 8, r.w - 46, RareTheme.text)
+            Draw.text(g, font, "$gGot / ${entries.size} items", r.x + 8, r.y + 21, RareTheme.textMuted)
+            Draw.bar(g, r.x + 8, r.y + 36, r.w - 16, 8, pct, RareTheme.withAlpha(accent and 0xFFFFFF, (200 + 55 * h).toInt()))
+            Draw.centered(g, font, "${(pct * 100).toInt()}%", r.right - 20, r.y + 8, accent)
+            // The arrow slides forward on hover.
+            Draw.text(g, font, "Open", r.x + 8, r.y + 51, Draw.lerpColor(RareTheme.cyan, RareTheme.text, h))
+            Draw.text(g, font, "→", r.x + 8 + font.width("Open ") + Math.round(h * 4f), r.y + 51, Draw.lerpColor(RareTheme.cyan, accent, h))
+            var ix = r.right - 8 - 14 * 3
+            for ((k, entry) in entries.take(3).withIndex()) {
+                // Preview icons hop up one after another on hover.
+                val hop = Math.round(h * 2f * (1f - k * 0.25f))
+                ItemIcons.draw(g, entry.safeId, entry.safeCategory, ix, r.y + 49 - hop, 12)
+                ix += 14
+            }
+            if (appear < 1f) g.fill(r.x - 2, r.y - 2, r.right + 2, r.bottom + 2, RareTheme.withAlpha(PAGE_BG, ((1f - appear) * 255).toInt()))
+            ctx.hits.add(cell, area) { button ->
+                if (button != 0) return@add false
+                enter(name, cell.intersect(area) ?: cell)
+                true
+            }
+        }
+        g.disableScissor()
+        DropGrid.scrollbar(ctx, area, hubScroll)
+    }
+
+    private fun renderGrid(ctx: PageContext) {
+        val g = ctx.g
+        val font = ctx.font
+        val (x, y, w, h) = ctx.bounds
+
+        val back = Rect(x, y, font.width("← Back") + 10, 14)
+        DropGrid.chip(ctx, back, "← Back", false, RareTheme.cyan)
+        ctx.hits.add(back) { _ -> back() }
+        if (ctx.hovered(back)) ctx.tooltip = listOf("Back to groups (Esc)" to RareTheme.text)
+
+        val items = model.items(subgroup)
+        val got = items.count { ProgressStore.isObtained(it.safeId) }
+        val countLabel = "$got/${items.size}"
+        Draw.text(g, font, countLabel, x + w - font.width(countLabel), y + 3, RareTheme.textMuted)
+        Draw.textFit(
+            g, font, subgroup ?: title, back.right + 8, y + 3,
+            w - back.w - font.width(countLabel) - 16, RareTheme.gold,
+        )
+
+        val toolbarH = DropGrid.toolbar(ctx, x, y + 18, w, model) { gridScroll.reset() }
+        val top = y + 18 + toolbarH + 6
+        scrollArea = Rect(x, top, w, (y + h - top).coerceAtLeast(0))
+        DropGrid.grid(ctx, scrollArea, items, gridScroll, gridAppearAt)
+    }
+
+    private fun activeScroll() = if (subgroup == null) hubScroll else gridScroll
+
+    override fun mouseScrolled(mx: Double, my: Double, amount: Double, bounds: Rect): Boolean {
+        if (!scrollArea.contains(mx, my)) return false
+        activeScroll().wheel(amount)
+        return true
+    }
+
+    override fun keyPressed(key: PageKey): Boolean {
+        val s = activeScroll()
+        val step = if (subgroup == null) HUB_CARD_H + GAP else DropGrid.CARD_H + DropGrid.GAP
+        return when (key) {
+            PageKey.DOWN -> { s.scrollBy(step); true }
+            PageKey.UP -> { s.scrollBy(-step); true }
+            PageKey.PAGE_DOWN -> { s.page(1); true }
+            PageKey.PAGE_UP -> { s.page(-1); true }
+            PageKey.HOME -> { s.home(); true }
+            PageKey.END -> { s.end(); true }
+            else -> subgroup != null && model.handleKey(key) { gridScroll.reset() }
+        }
     }
 }

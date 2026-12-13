@@ -1,0 +1,2008 @@
+{
+ "version": 1,
+ "source": "NEU-REPO constants/rngscore.json",
+ "meters": {
+  "ADAPTIVE_BELT": [
+   {
+    "meter": "F2",
+    "score": 6300
+   },
+   {
+    "meter": "M2",
+    "score": 6199
+   }
+  ],
+  "ADAPTIVE_BOOTS": [
+   {
+    "meter": "F3",
+    "score": 13050
+   },
+   {
+    "meter": "M3",
+    "score": 11850
+   }
+  ],
+  "ADAPTIVE_CHESTPLATE": [
+   {
+    "meter": "F3",
+    "score": 26100
+   },
+   {
+    "meter": "M3",
+    "score": 23700
+   }
+  ],
+  "ADAPTIVE_HELMET": [
+   {
+    "meter": "F3",
+    "score": 13050
+   },
+   {
+    "meter": "M3",
+    "score": 11850
+   }
+  ],
+  "ADAPTIVE_LEGGINGS": [
+   {
+    "meter": "F3",
+    "score": 26100
+   },
+   {
+    "meter": "M3",
+    "score": 23700
+   }
+  ],
+  "AOTE_STONE": [
+   {
+    "meter": "F5",
+    "score": 57150
+   },
+   {
+    "meter": "M5",
+    "score": 48900
+   }
+  ],
+  "ARCHFIEND_DICE": [
+   {
+    "meter": "Inferno Demonlord",
+    "score": 50000
+   }
+  ],
+  "ARROW_BUNDLE_MAGMA": [
+   {
+    "meter": "Inferno Demonlord",
+    "score": 10000
+   }
+  ],
+  "ATTRIBUTE_SHARD_ATTACK_SPEED;1": [
+   {
+    "meter": "Inferno Demonlord",
+    "score": 25000
+   }
+  ],
+  "ATTRIBUTE_SHARD_COCOON_CHANCE;1": [
+   {
+    "meter": "Tarantula Broodfather",
+    "score": 50000
+   }
+  ],
+  "ATTRIBUTE_SHARD_FRAGMENT_EXTRACT;1": [
+   {
+    "meter": "Sven Packmaster",
+    "score": 50000
+   }
+  ],
+  "ATTRIBUTE_SHARD_SLAYER_DISCOUNT;1": [
+   {
+    "meter": "Inferno Demonlord",
+    "score": 500000
+   },
+   {
+    "meter": "Revenant Horror",
+    "score": 250000
+   },
+   {
+    "meter": "Sven Packmaster",
+    "score": 250000
+   },
+   {
+    "meter": "Tarantula Broodfather",
+    "score": 250000
+   },
+   {
+    "meter": "Voidgloom Seraph",
+    "score": 500000
+   }
+  ],
+  "ATTRIBUTE_SHARD_UNDEAD_ESSENCE;1": [
+   {
+    "meter": "Revenant Horror",
+    "score": 50000
+   }
+  ],
+  "AUTO_RECOMBOBULATOR": [
+   {
+    "meter": "F7",
+    "score": 51397
+   },
+   {
+    "meter": "M7",
+    "score": 52102
+   }
+  ],
+  "BALLOON_SNAKE": [
+   {
+    "meter": "F1",
+    "score": 7950
+   },
+   {
+    "meter": "M1",
+    "score": 8600
+   }
+  ],
+  "BANE_OF_ARTHROPODS;6": [
+   {
+    "meter": "Tarantula Broodfather",
+    "score": 200000
+   }
+  ],
+  "BEHEADED_HORROR": [
+   {
+    "meter": "Revenant Horror",
+    "score": 500000
+   }
+  ],
+  "BITE_RUNE;1": [
+   {
+    "meter": "Tarantula Broodfather",
+    "score": 200000
+   }
+  ],
+  "BONZO_MASK": [
+   {
+    "meter": "F1",
+    "score": 10599
+   },
+   {
+    "meter": "M1",
+    "score": 8600
+   }
+  ],
+  "BONZO_STAFF": [
+   {
+    "meter": "F1",
+    "score": 31800
+   },
+   {
+    "meter": "M1",
+    "score": 25800
+   }
+  ],
+  "BUBBA_BLISTER": [
+   {
+    "meter": "Riftstalker Bloodfiend",
+    "score": 3000
+   }
+  ],
+  "BUTCHER;6": [
+   {
+    "meter": "Sven Packmaster",
+    "score": 200000
+   }
+  ],
+  "CHOCOLATE_CHIP": [
+   {
+    "meter": "Riftstalker Bloodfiend",
+    "score": 3000
+   }
+  ],
+  "COUTURE_RUNE;1": [
+   {
+    "meter": "Sven Packmaster",
+    "score": 333333
+   }
+  ],
+  "CRITICAL;6": [
+   {
+    "meter": "Sven Packmaster",
+    "score": 200000
+   }
+  ],
+  "CRUDE_GABAGOOL_DISTILLATE": [
+   {
+    "meter": "Inferno Demonlord",
+    "score": 10000
+   }
+  ],
+  "DARKNESS_WITHIN_RUNE;1": [
+   {
+    "meter": "Tarantula Broodfather",
+    "score": 200000
+   }
+  ],
+  "DARK_CLAYMORE": [
+   {
+    "meter": "M7",
+    "score": 416820
+   }
+  ],
+  "DARK_ORB": [
+   {
+    "meter": "F5",
+    "score": 3810
+   },
+   {
+    "meter": "M5",
+    "score": 3260
+   }
+  ],
+  "DIGESTED_MOSQUITO": [
+   {
+    "meter": "Tarantula Broodfather",
+    "score": 500000
+   }
+  ],
+  "DRAGON_RUNE;1": [
+   {
+    "meter": "Voidgloom Seraph",
+    "score": 100000
+   }
+  ],
+  "DYE_BRICK_RED": [
+   {
+    "meter": "Tarantula Broodfather",
+    "score": 25000000
+   }
+  ],
+  "DYE_BYZANTIUM": [
+   {
+    "meter": "Voidgloom Seraph",
+    "score": 25000000
+   }
+  ],
+  "DYE_CELESTE": [
+   {
+    "meter": "Sven Packmaster",
+    "score": 25000000
+   }
+  ],
+  "DYE_FLAME": [
+   {
+    "meter": "Inferno Demonlord",
+    "score": 25000000
+   }
+  ],
+  "DYE_LIVID": [
+   {
+    "meter": "M5",
+    "score": 1000000
+   }
+  ],
+  "DYE_MATCHA": [
+   {
+    "meter": "Revenant Horror",
+    "score": 25000000
+   }
+  ],
+  "DYE_NECRON": [
+   {
+    "meter": "M7",
+    "score": 1000000
+   }
+  ],
+  "DYE_SANGRIA": [
+   {
+    "meter": "Riftstalker Bloodfiend",
+    "score": 500000
+   }
+  ],
+  "ENCHANTED_BLAZE_POWDER": [
+   {
+    "meter": "Inferno Demonlord",
+    "score": 10000
+   }
+  ],
+  "ENCHANTED_BOOK_BUNDLE_QUANTUM": [
+   {
+    "meter": "Riftstalker Bloodfiend",
+    "score": 2250
+   }
+  ],
+  "ENCHANTED_BOOK_BUNDLE_THE_ONE": [
+   {
+    "meter": "Riftstalker Bloodfiend",
+    "score": 12857
+   }
+  ],
+  "ENCHANT_RUNE;1": [
+   {
+    "meter": "Voidgloom Seraph",
+    "score": 666666
+   }
+  ],
+  "ENDERSNAKE_RUNE;1": [
+   {
+    "meter": "Voidgloom Seraph",
+    "score": 200000
+   }
+  ],
+  "ENDSTONE_IDOL": [
+   {
+    "meter": "Voidgloom Seraph",
+    "score": 666666
+   }
+  ],
+  "ENSNARED_SNAIL": [
+   {
+    "meter": "Tarantula Broodfather",
+    "score": 666666
+   }
+  ],
+  "ETHERWARP_MERGER": [
+   {
+    "meter": "Voidgloom Seraph",
+    "score": 100000
+   }
+  ],
+  "EVER_REGENERATING_HEART": [
+   {
+    "meter": "Sven Packmaster",
+    "score": 333333
+   }
+  ],
+  "EXCEEDINGLY_RARE_ENDER_ARTIFACT_UPGRADER": [
+   {
+    "meter": "Voidgloom Seraph",
+    "score": 1000000
+   }
+  ],
+  "FEATHER_FALLING;6": [
+   {
+    "meter": "F1",
+    "score": 3975
+   },
+   {
+    "meter": "M1",
+    "score": 4300
+   }
+  ],
+  "FEATHER_FALLING;7": [
+   {
+    "meter": "F7",
+    "score": 12849
+   },
+   {
+    "meter": "M7",
+    "score": 13025
+   }
+  ],
+  "FEL_SKULL": [
+   {
+    "meter": "F6",
+    "score": 53339
+   },
+   {
+    "meter": "M6",
+    "score": 54160
+   }
+  ],
+  "FESTERING_MAGGOT": [
+   {
+    "meter": "Revenant Horror",
+    "score": 500000
+   }
+  ],
+  "FIERY_BURST_RUNE;1": [
+   {
+    "meter": "Inferno Demonlord",
+    "score": 200000
+   }
+  ],
+  "FIFTH_MASTER_STAR": [
+   {
+    "meter": "M7",
+    "score": 138940
+   }
+  ],
+  "FINE_OPAL_GEM": [
+   {
+    "meter": "Inferno Demonlord",
+    "score": 20000
+   }
+  ],
+  "FIRST_MASTER_STAR": [
+   {
+    "meter": "M3",
+    "score": 11850
+   }
+  ],
+  "FLY_SWATTER": [
+   {
+    "meter": "Tarantula Broodfather",
+    "score": 200000
+   }
+  ],
+  "FOUL_FLESH": [
+   {
+    "meter": "Revenant Horror",
+    "score": 5000
+   }
+  ],
+  "FOURTH_MASTER_STAR": [
+   {
+    "meter": "M6",
+    "score": 81240
+   }
+  ],
+  "FUMING_POTATO_BOOK": [
+   {
+    "meter": "F1",
+    "score": 15900
+   },
+   {
+    "meter": "F2",
+    "score": 6300
+   },
+   {
+    "meter": "F3",
+    "score": 8700
+   },
+   {
+    "meter": "F4",
+    "score": 8300
+   },
+   {
+    "meter": "F5",
+    "score": 5715
+   },
+   {
+    "meter": "F6",
+    "score": 4000
+   },
+   {
+    "meter": "F7",
+    "score": 10279
+   },
+   {
+    "meter": "M1",
+    "score": 12900
+   },
+   {
+    "meter": "M2",
+    "score": 6199
+   },
+   {
+    "meter": "M3",
+    "score": 7900
+   },
+   {
+    "meter": "M4",
+    "score": 7399
+   },
+   {
+    "meter": "M5",
+    "score": 4890
+   },
+   {
+    "meter": "M6",
+    "score": 4061
+   },
+   {
+    "meter": "M7",
+    "score": 10420
+   }
+  ],
+  "FURBALL": [
+   {
+    "meter": "Sven Packmaster",
+    "score": 50000
+   }
+  ],
+  "GIANTS_SWORD": [
+   {
+    "meter": "F6",
+    "score": 160020
+   },
+   {
+    "meter": "M6",
+    "score": 135400
+   }
+  ],
+  "GIANT_TOOTH": [
+   {
+    "meter": "F6",
+    "score": 16001
+   },
+   {
+    "meter": "M6",
+    "score": 16247
+   }
+  ],
+  "GOLDEN_TOOTH": [
+   {
+    "meter": "Sven Packmaster",
+    "score": 5000
+   }
+  ],
+  "GOLDOR_THE_FISH": [
+   {
+    "meter": "F7",
+    "score": 411180
+   },
+   {
+    "meter": "M7",
+    "score": 833640
+   }
+  ],
+  "GRIZZLY_BAIT": [
+   {
+    "meter": "Sven Packmaster",
+    "score": 500000
+   }
+  ],
+  "GUARDIAN_LUCKY_BLOCK": [
+   {
+    "meter": "Riftstalker Bloodfiend",
+    "score": 4500
+   }
+  ],
+  "HAMSTER_WHEEL": [
+   {
+    "meter": "Sven Packmaster",
+    "score": 10000
+   }
+  ],
+  "HANDY_BLOOD_CHALICE": [
+   {
+    "meter": "Voidgloom Seraph",
+    "score": 200000
+   }
+  ],
+  "HAZMAT_ENDERMAN": [
+   {
+    "meter": "Voidgloom Seraph",
+    "score": 50000
+   }
+  ],
+  "HIGH_CLASS_ARCHFIEND_DICE": [
+   {
+    "meter": "Inferno Demonlord",
+    "score": 200000
+   }
+  ],
+  "HOT_POTATO_BOOK": [
+   {
+    "meter": "F1",
+    "score": 6360
+   },
+   {
+    "meter": "F2",
+    "score": 3780
+   },
+   {
+    "meter": "F3",
+    "score": 5220
+   },
+   {
+    "meter": "F4",
+    "score": 4979
+   },
+   {
+    "meter": "F7",
+    "score": 5139
+   },
+   {
+    "meter": "M1",
+    "score": 5160
+   },
+   {
+    "meter": "M2",
+    "score": 3720
+   },
+   {
+    "meter": "M3",
+    "score": 4740
+   },
+   {
+    "meter": "M4",
+    "score": 4440
+   },
+   {
+    "meter": "M7",
+    "score": 5210
+   }
+  ],
+  "IMPLOSION_SCROLL": [
+   {
+    "meter": "F7",
+    "score": 205590
+   },
+   {
+    "meter": "M7",
+    "score": 166728
+   }
+  ],
+  "INFINITE_QUIVER;6": [
+   {
+    "meter": "F1",
+    "score": 3975
+   },
+   {
+    "meter": "M1",
+    "score": 4300
+   }
+  ],
+  "INFINITE_QUIVER;7": [
+   {
+    "meter": "F7",
+    "score": 4111
+   },
+   {
+    "meter": "M7",
+    "score": 4168
+   }
+  ],
+  "ITEM_SPIRIT_BOW": [
+   {
+    "meter": "F4",
+    "score": 24899
+   },
+   {
+    "meter": "M4",
+    "score": 22200
+   }
+  ],
+  "JUDGEMENT_CORE": [
+   {
+    "meter": "Voidgloom Seraph",
+    "score": 666666
+   }
+  ],
+  "KELVIN_INVERTER": [
+   {
+    "meter": "Inferno Demonlord",
+    "score": 20000
+   }
+  ],
+  "LAST_BREATH": [
+   {
+    "meter": "F5",
+    "score": 114300
+   },
+   {
+    "meter": "M5",
+    "score": 97800
+   }
+  ],
+  "LAVATEARS_RUNE;1": [
+   {
+    "meter": "Inferno Demonlord",
+    "score": 20000
+   }
+  ],
+  "LETHALITY;6": [
+   {
+    "meter": "F5",
+    "score": 5715
+   },
+   {
+    "meter": "M5",
+    "score": 4890
+   }
+  ],
+  "LIVID_DAGGER": [
+   {
+    "meter": "F5",
+    "score": 28575
+   },
+   {
+    "meter": "M5",
+    "score": 24450
+   }
+  ],
+  "MANA_DISINTEGRATOR": [
+   {
+    "meter": "Inferno Demonlord",
+    "score": 20000
+   }
+  ],
+  "MANA_STEAL;1": [
+   {
+    "meter": "Voidgloom Seraph",
+    "score": 20000
+   }
+  ],
+  "MASTER_SKULL_TIER_1": [
+   {
+    "meter": "M1",
+    "score": 8600
+   }
+  ],
+  "MASTER_SKULL_TIER_2": [
+   {
+    "meter": "M2",
+    "score": 6199
+   }
+  ],
+  "MASTER_SKULL_TIER_3": [
+   {
+    "meter": "M3",
+    "score": 5925
+   },
+   {
+    "meter": "M4",
+    "score": 7399
+   }
+  ],
+  "MASTER_SKULL_TIER_4": [
+   {
+    "meter": "M5",
+    "score": 19560
+   },
+   {
+    "meter": "M6",
+    "score": 81240
+   }
+  ],
+  "MASTER_SKULL_TIER_5": [
+   {
+    "meter": "M7",
+    "score": 173675
+   }
+  ],
+  "MAXOR_THE_FISH": [
+   {
+    "meter": "F7",
+    "score": 411180
+   },
+   {
+    "meter": "M7",
+    "score": 833640
+   }
+  ],
+  "MCGRUBBER_BURGER": [
+   {
+    "meter": "Riftstalker Bloodfiend",
+    "score": 9000
+   }
+  ],
+  "NATURE_SPIRIT": [
+   {
+    "meter": "Sven Packmaster",
+    "score": 666666
+   }
+  ],
+  "NECROMANCER_BROOCH": [
+   {
+    "meter": "F1",
+    "score": 3180
+   },
+   {
+    "meter": "F2",
+    "score": 3780
+   },
+   {
+    "meter": "F3",
+    "score": 6525
+   },
+   {
+    "meter": "M1",
+    "score": 2580
+   },
+   {
+    "meter": "M2",
+    "score": 3720
+   },
+   {
+    "meter": "M3",
+    "score": 5925
+   }
+  ],
+  "NECROMANCER_LORD_BOOTS": [
+   {
+    "meter": "F6",
+    "score": 13334
+   },
+   {
+    "meter": "M6",
+    "score": 13540
+   }
+  ],
+  "NECROMANCER_LORD_CHESTPLATE": [
+   {
+    "meter": "F6",
+    "score": 100012
+   },
+   {
+    "meter": "M6",
+    "score": 101550
+   }
+  ],
+  "NECROMANCER_LORD_HELMET": [
+   {
+    "meter": "F6",
+    "score": 20002
+   },
+   {
+    "meter": "M6",
+    "score": 20310
+   }
+  ],
+  "NECROMANCER_LORD_LEGGINGS": [
+   {
+    "meter": "F6",
+    "score": 26669
+   },
+   {
+    "meter": "M6",
+    "score": 27080
+   }
+  ],
+  "NECROMANCER_SWORD": [
+   {
+    "meter": "F6",
+    "score": 40005
+   },
+   {
+    "meter": "M6",
+    "score": 40620
+   }
+  ],
+  "NECRON_HANDLE": [
+   {
+    "meter": "F7",
+    "score": 274119
+   },
+   {
+    "meter": "M7",
+    "score": 231566
+   }
+  ],
+  "NULL_ATOM": [
+   {
+    "meter": "Voidgloom Seraph",
+    "score": 10000
+   }
+  ],
+  "OVERFLUX_CAPACITOR": [
+   {
+    "meter": "Sven Packmaster",
+    "score": 500000
+   }
+  ],
+  "OVERLOAD;1": [
+   {
+    "meter": "F5",
+    "score": 5715
+   },
+   {
+    "meter": "M5",
+    "score": 4890
+   }
+  ],
+  "PET_SKIN_ENDERMAN_SLAYER": [
+   {
+    "meter": "Voidgloom Seraph",
+    "score": 200000
+   }
+  ],
+  "PLASMA_NUCLEUS": [
+   {
+    "meter": "Sven Packmaster",
+    "score": 2500000
+   }
+  ],
+  "POCKET_ESPRESSO_MACHINE": [
+   {
+    "meter": "Voidgloom Seraph",
+    "score": 100000
+   }
+  ],
+  "POINTY_EYE": [
+   {
+    "meter": "Sven Packmaster",
+    "score": 666666
+   }
+  ],
+  "PRECURSOR_EYE": [
+   {
+    "meter": "F6",
+    "score": 266699
+   },
+   {
+    "meter": "M6",
+    "score": 270800
+   }
+  ],
+  "PRECURSOR_GEAR": [
+   {
+    "meter": "F7",
+    "score": 3426
+   },
+   {
+    "meter": "M7",
+    "score": 3473
+   }
+  ],
+  "PRIMORDIAL_EYE": [
+   {
+    "meter": "Tarantula Broodfather",
+    "score": 2500000
+   }
+  ],
+  "RECOMBOBULATOR_3000": [
+   {
+    "meter": "F1",
+    "score": 10599
+   },
+   {
+    "meter": "F2",
+    "score": 9450
+   },
+   {
+    "meter": "F3",
+    "score": 6525
+   },
+   {
+    "meter": "F4",
+    "score": 8300
+   },
+   {
+    "meter": "F5",
+    "score": 19050
+   },
+   {
+    "meter": "F6",
+    "score": 8000
+   },
+   {
+    "meter": "F7",
+    "score": 10279
+   },
+   {
+    "meter": "M1",
+    "score": 6450
+   },
+   {
+    "meter": "M2",
+    "score": 6199
+   },
+   {
+    "meter": "M3",
+    "score": 5925
+   },
+   {
+    "meter": "M4",
+    "score": 7399
+   },
+   {
+    "meter": "M5",
+    "score": 16300
+   },
+   {
+    "meter": "M6",
+    "score": 6770
+   },
+   {
+    "meter": "M7",
+    "score": 8336
+   }
+  ],
+  "RED_CLAW_EGG": [
+   {
+    "meter": "Sven Packmaster",
+    "score": 250000
+   }
+  ],
+  "RED_NOSE": [
+   {
+    "meter": "F1",
+    "score": 10599
+   },
+   {
+    "meter": "M1",
+    "score": 6450
+   }
+  ],
+  "RED_SCARF": [
+   {
+    "meter": "F2",
+    "score": 18900
+   },
+   {
+    "meter": "M2",
+    "score": 18600
+   }
+  ],
+  "REJUVENATE;1": [
+   {
+    "meter": "F1",
+    "score": 1272
+   },
+   {
+    "meter": "F2",
+    "score": 1260
+   },
+   {
+    "meter": "M1",
+    "score": 1720
+   },
+   {
+    "meter": "M2",
+    "score": 1860
+   }
+  ],
+  "REJUVENATE;2": [
+   {
+    "meter": "F3",
+    "score": 2175
+   },
+   {
+    "meter": "F4",
+    "score": 2075
+   },
+   {
+    "meter": "M3",
+    "score": 2962
+   },
+   {
+    "meter": "M4",
+    "score": 2775
+   }
+  ],
+  "REJUVENATE;3": [
+   {
+    "meter": "F5",
+    "score": 2540
+   },
+   {
+    "meter": "F6",
+    "score": 2105
+   },
+   {
+    "meter": "F7",
+    "score": 4111
+   },
+   {
+    "meter": "M5",
+    "score": 2794
+   },
+   {
+    "meter": "M6",
+    "score": 2137
+   },
+   {
+    "meter": "M7",
+    "score": 4168
+   }
+  ],
+  "REVENANT_CATALYST": [
+   {
+    "meter": "Revenant Horror",
+    "score": 100000
+   }
+  ],
+  "REVENANT_VISCERA": [
+   {
+    "meter": "Revenant Horror",
+    "score": 5000
+   }
+  ],
+  "SADAN_BROOCH": [
+   {
+    "meter": "F6",
+    "score": 20002
+   },
+   {
+    "meter": "M6",
+    "score": 20310
+   }
+  ],
+  "SCARF_STUDIES": [
+   {
+    "meter": "F2",
+    "score": 4725
+   },
+   {
+    "meter": "M2",
+    "score": 4650
+   }
+  ],
+  "SCORCHED_BOOKS": [
+   {
+    "meter": "Inferno Demonlord",
+    "score": 50000
+   }
+  ],
+  "SCORCHED_POWER_CRYSTAL": [
+   {
+    "meter": "Inferno Demonlord",
+    "score": 20000
+   }
+  ],
+  "SCYTHE_BLADE": [
+   {
+    "meter": "Revenant Horror",
+    "score": 250000
+   }
+  ],
+  "SECOND_MASTER_STAR": [
+   {
+    "meter": "M4",
+    "score": 11100
+   }
+  ],
+  "SEVERED_HAND": [
+   {
+    "meter": "Revenant Horror",
+    "score": 666666
+   }
+  ],
+  "SHADOW_ASSASSIN_BOOTS": [
+   {
+    "meter": "F5",
+    "score": 7620
+   },
+   {
+    "meter": "M5",
+    "score": 6520
+   }
+  ],
+  "SHADOW_ASSASSIN_CHESTPLATE": [
+   {
+    "meter": "F5",
+    "score": 57150
+   },
+   {
+    "meter": "M5",
+    "score": 48900
+   }
+  ],
+  "SHADOW_ASSASSIN_CLOAK": [
+   {
+    "meter": "F5",
+    "score": 22860
+   },
+   {
+    "meter": "M5",
+    "score": 19560
+   }
+  ],
+  "SHADOW_ASSASSIN_HELMET": [
+   {
+    "meter": "F5",
+    "score": 11430
+   },
+   {
+    "meter": "M5",
+    "score": 9780
+   }
+  ],
+  "SHADOW_ASSASSIN_LEGGINGS": [
+   {
+    "meter": "F5",
+    "score": 22860
+   },
+   {
+    "meter": "M5",
+    "score": 19560
+   }
+  ],
+  "SHADOW_FURY": [
+   {
+    "meter": "F5",
+    "score": 114300
+   },
+   {
+    "meter": "M5",
+    "score": 97800
+   }
+  ],
+  "SHADOW_WARP_SCROLL": [
+   {
+    "meter": "F7",
+    "score": 205590
+   },
+   {
+    "meter": "M7",
+    "score": 166728
+   }
+  ],
+  "SHARD_OF_THE_SHREDDED": [
+   {
+    "meter": "Revenant Horror",
+    "score": 500000
+   }
+  ],
+  "SHRIVELED_WASP": [
+   {
+    "meter": "Tarantula Broodfather",
+    "score": 250000
+   }
+  ],
+  "SINFUL_DICE": [
+   {
+    "meter": "Voidgloom Seraph",
+    "score": 200000
+   }
+  ],
+  "SLAYENT_RING": [
+   {
+    "meter": "Sven Packmaster",
+    "score": 333333
+   }
+  ],
+  "SMARTY_PANTS;1": [
+   {
+    "meter": "Voidgloom Seraph",
+    "score": 25000
+   }
+  ],
+  "SMITE;6": [
+   {
+    "meter": "Revenant Horror",
+    "score": 200000
+   }
+  ],
+  "SMOLDERING;6": [
+   {
+    "meter": "Inferno Demonlord",
+    "score": 200000
+   }
+  ],
+  "SNAKE_RUNE;1": [
+   {
+    "meter": "Revenant Horror",
+    "score": 333333
+   }
+  ],
+  "SOULTWIST_RUNE;1": [
+   {
+    "meter": "Riftstalker Bloodfiend",
+    "score": 2250
+   }
+  ],
+  "SOULWEAVER_GLOVES": [
+   {
+    "meter": "F6",
+    "score": 26669
+   },
+   {
+    "meter": "M6",
+    "score": 27080
+   }
+  ],
+  "SOUL_OF_THE_OMEGA": [
+   {
+    "meter": "Sven Packmaster",
+    "score": 1666666
+   }
+  ],
+  "SPIDER_CATALYST": [
+   {
+    "meter": "Tarantula Broodfather",
+    "score": 50000
+   }
+  ],
+  "SPIRIT;4": [
+   {
+    "meter": "F4",
+    "score": 24899
+   },
+   {
+    "meter": "M4",
+    "score": 22200
+   }
+  ],
+  "SPIRIT_BONE": [
+   {
+    "meter": "F4",
+    "score": 12449
+   },
+   {
+    "meter": "M4",
+    "score": 11100
+   }
+  ],
+  "SPIRIT_DECOY": [
+   {
+    "meter": "F4",
+    "score": 12449
+   },
+   {
+    "meter": "M4",
+    "score": 11100
+   }
+  ],
+  "SPIRIT_MASK": [
+   {
+    "meter": "M4",
+    "score": 22200
+   }
+  ],
+  "SPIRIT_RUNE;1": [
+   {
+    "meter": "Sven Packmaster",
+    "score": 200000
+   }
+  ],
+  "SPIRIT_SWORD": [
+   {
+    "meter": "F4",
+    "score": 24899
+   },
+   {
+    "meter": "M4",
+    "score": 22200
+   }
+  ],
+  "SPIRIT_WING": [
+   {
+    "meter": "F4",
+    "score": 12449
+   },
+   {
+    "meter": "M4",
+    "score": 11100
+   }
+  ],
+  "STONE_BLADE": [
+   {
+    "meter": "F2",
+    "score": 9450
+   },
+   {
+    "meter": "M2",
+    "score": 9300
+   }
+  ],
+  "STORM_THE_FISH": [
+   {
+    "meter": "F7",
+    "score": 411180
+   },
+   {
+    "meter": "M7",
+    "score": 833640
+   }
+  ],
+  "SUBZERO_INVERTER": [
+   {
+    "meter": "Inferno Demonlord",
+    "score": 500000
+   }
+  ],
+  "SUMMONING_EYE": [
+   {
+    "meter": "Voidgloom Seraph",
+    "score": 50000
+   }
+  ],
+  "SUMMONING_RING": [
+   {
+    "meter": "F6",
+    "score": 80010
+   },
+   {
+    "meter": "M6",
+    "score": 81240
+   }
+  ],
+  "SUSPICIOUS_VIAL": [
+   {
+    "meter": "F3",
+    "score": 5220
+   },
+   {
+    "meter": "M3",
+    "score": 4740
+   }
+  ],
+  "TARANTULA_CATALYST": [
+   {
+    "meter": "Tarantula Broodfather",
+    "score": 100000
+   }
+  ],
+  "TARANTULA_SILK": [
+   {
+    "meter": "Tarantula Broodfather",
+    "score": 10000
+   }
+  ],
+  "TARANTULA_TALISMAN": [
+   {
+    "meter": "Tarantula Broodfather",
+    "score": 200000
+   }
+  ],
+  "THIRD_MASTER_STAR": [
+   {
+    "meter": "M5",
+    "score": 48900
+   }
+  ],
+  "THORNS_BOOTS": [
+   {
+    "meter": "F4",
+    "score": 24899
+   },
+   {
+    "meter": "M4",
+    "score": 22200
+   }
+  ],
+  "THUNDERLORD;7": [
+   {
+    "meter": "M7",
+    "score": 208410
+   }
+  ],
+  "TOXIC_ARROW_POISON": [
+   {
+    "meter": "Tarantula Broodfather",
+    "score": 10000
+   }
+  ],
+  "TRANSMISSION_TUNER": [
+   {
+    "meter": "Voidgloom Seraph",
+    "score": 20000
+   }
+  ],
+  "TWILIGHT_ARROW_POISON": [
+   {
+    "meter": "Voidgloom Seraph",
+    "score": 10000
+   }
+  ],
+  "ULTIMATE_BANK;1": [
+   {
+    "meter": "F1",
+    "score": 15900
+   },
+   {
+    "meter": "F2",
+    "score": 9450
+   },
+   {
+    "meter": "M1",
+    "score": 12900
+   },
+   {
+    "meter": "M2",
+    "score": 9300
+   }
+  ],
+  "ULTIMATE_BANK;2": [
+   {
+    "meter": "F3",
+    "score": 3262
+   },
+   {
+    "meter": "F4",
+    "score": 3112
+   },
+   {
+    "meter": "M3",
+    "score": 3950
+   },
+   {
+    "meter": "M4",
+    "score": 3699
+   }
+  ],
+  "ULTIMATE_BANK;3": [
+   {
+    "meter": "F5",
+    "score": 5715
+   },
+   {
+    "meter": "F6",
+    "score": 4572
+   },
+   {
+    "meter": "F7",
+    "score": 8223
+   },
+   {
+    "meter": "M5",
+    "score": 9780
+   },
+   {
+    "meter": "M6",
+    "score": 4642
+   },
+   {
+    "meter": "M7",
+    "score": 8336
+   }
+  ],
+  "ULTIMATE_COMBO;1": [
+   {
+    "meter": "F1",
+    "score": 2120
+   },
+   {
+    "meter": "F2",
+    "score": 3780
+   },
+   {
+    "meter": "F3",
+    "score": 5220
+   },
+   {
+    "meter": "F4",
+    "score": 4979
+   },
+   {
+    "meter": "M1",
+    "score": 2580
+   },
+   {
+    "meter": "M2",
+    "score": 3720
+   },
+   {
+    "meter": "M3",
+    "score": 4740
+   },
+   {
+    "meter": "M4",
+    "score": 4440
+   }
+  ],
+  "ULTIMATE_COMBO;2": [
+   {
+    "meter": "F5",
+    "score": 5715
+   },
+   {
+    "meter": "F6",
+    "score": 4000
+   },
+   {
+    "meter": "F7",
+    "score": 4111
+   },
+   {
+    "meter": "M5",
+    "score": 6520
+   },
+   {
+    "meter": "M6",
+    "score": 4061
+   },
+   {
+    "meter": "M7",
+    "score": 4168
+   }
+  ],
+  "ULTIMATE_JERRY;1": [
+   {
+    "meter": "F1",
+    "score": 31800
+   },
+   {
+    "meter": "M1",
+    "score": 25800
+   }
+  ],
+  "ULTIMATE_JERRY;2": [
+   {
+    "meter": "F3",
+    "score": 26100
+   },
+   {
+    "meter": "F4",
+    "score": 24899
+   },
+   {
+    "meter": "M3",
+    "score": 23700
+   },
+   {
+    "meter": "M4",
+    "score": 22200
+   }
+  ],
+  "ULTIMATE_JERRY;3": [
+   {
+    "meter": "F5",
+    "score": 28575
+   },
+   {
+    "meter": "F6",
+    "score": 20002
+   },
+   {
+    "meter": "F7",
+    "score": 6853
+   },
+   {
+    "meter": "M5",
+    "score": 24450
+   },
+   {
+    "meter": "M6",
+    "score": 20310
+   },
+   {
+    "meter": "M7",
+    "score": 6947
+   }
+  ],
+  "ULTIMATE_LAST_STAND;1": [
+   {
+    "meter": "F3",
+    "score": 2175
+   },
+   {
+    "meter": "F4",
+    "score": 2075
+   },
+   {
+    "meter": "M3",
+    "score": 2962
+   },
+   {
+    "meter": "M4",
+    "score": 2775
+   }
+  ],
+  "ULTIMATE_LAST_STAND;2": [
+   {
+    "meter": "F5",
+    "score": 2540
+   },
+   {
+    "meter": "F6",
+    "score": 2105
+   },
+   {
+    "meter": "F7",
+    "score": 4111
+   },
+   {
+    "meter": "M5",
+    "score": 2794
+   },
+   {
+    "meter": "M6",
+    "score": 2137
+   },
+   {
+    "meter": "M7",
+    "score": 4168
+   }
+  ],
+  "ULTIMATE_LEGION;1": [
+   {
+    "meter": "F5",
+    "score": 5715
+   },
+   {
+    "meter": "M5",
+    "score": 4890
+   }
+  ],
+  "ULTIMATE_NO_PAIN_NO_GAIN;1": [
+   {
+    "meter": "F1",
+    "score": 2120
+   },
+   {
+    "meter": "F2",
+    "score": 3780
+   },
+   {
+    "meter": "F3",
+    "score": 5220
+   },
+   {
+    "meter": "F4",
+    "score": 4979
+   },
+   {
+    "meter": "M1",
+    "score": 2580
+   },
+   {
+    "meter": "M2",
+    "score": 3720
+   },
+   {
+    "meter": "M3",
+    "score": 4740
+   },
+   {
+    "meter": "M4",
+    "score": 5550
+   }
+  ],
+  "ULTIMATE_NO_PAIN_NO_GAIN;2": [
+   {
+    "meter": "F5",
+    "score": 5715
+   },
+   {
+    "meter": "F6",
+    "score": 4572
+   },
+   {
+    "meter": "F7",
+    "score": 10279
+   },
+   {
+    "meter": "M5",
+    "score": 6520
+   },
+   {
+    "meter": "M6",
+    "score": 4642
+   },
+   {
+    "meter": "M7",
+    "score": 10420
+   }
+  ],
+  "ULTIMATE_ONE_FOR_ALL;1": [
+   {
+    "meter": "F7",
+    "score": 51397
+   },
+   {
+    "meter": "M7",
+    "score": 52102
+   }
+  ],
+  "ULTIMATE_REITERATE;1": [
+   {
+    "meter": "Inferno Demonlord",
+    "score": 25000
+   }
+  ],
+  "ULTIMATE_REND;2": [
+   {
+    "meter": "F4",
+    "score": 12449
+   },
+   {
+    "meter": "M4",
+    "score": 11100
+   }
+  ],
+  "ULTIMATE_SOUL_EATER;1": [
+   {
+    "meter": "F7",
+    "score": 5139
+   },
+   {
+    "meter": "M7",
+    "score": 5210
+   }
+  ],
+  "ULTIMATE_SWARM;1": [
+   {
+    "meter": "F6",
+    "score": 5334
+   },
+   {
+    "meter": "M6",
+    "score": 5415
+   }
+  ],
+  "ULTIMATE_WISDOM;1": [
+   {
+    "meter": "F3",
+    "score": 3262
+   },
+   {
+    "meter": "F4",
+    "score": 3112
+   },
+   {
+    "meter": "M3",
+    "score": 3950
+   },
+   {
+    "meter": "M4",
+    "score": 3699
+   }
+  ],
+  "ULTIMATE_WISDOM;2": [
+   {
+    "meter": "F5",
+    "score": 4572
+   },
+   {
+    "meter": "F6",
+    "score": 3556
+   },
+   {
+    "meter": "F7",
+    "score": 8223
+   },
+   {
+    "meter": "M5",
+    "score": 8150
+   },
+   {
+    "meter": "M6",
+    "score": 3610
+   },
+   {
+    "meter": "M7",
+    "score": 8336
+   }
+  ],
+  "ULTIMATE_WISE;1": [
+   {
+    "meter": "F2",
+    "score": 1890
+   },
+   {
+    "meter": "F3",
+    "score": 3262
+   },
+   {
+    "meter": "F4",
+    "score": 3112
+   },
+   {
+    "meter": "M2",
+    "score": 1860
+   },
+   {
+    "meter": "M3",
+    "score": 3950
+   },
+   {
+    "meter": "M4",
+    "score": 3699
+   }
+  ],
+  "ULTIMATE_WISE;2": [
+   {
+    "meter": "F5",
+    "score": 2857
+   },
+   {
+    "meter": "F6",
+    "score": 2424
+   },
+   {
+    "meter": "F7",
+    "score": 5139
+   },
+   {
+    "meter": "M5",
+    "score": 3260
+   },
+   {
+    "meter": "M6",
+    "score": 2461
+   },
+   {
+    "meter": "M7",
+    "score": 5210
+   }
+  ],
+  "UNDEAD_CATALYST": [
+   {
+    "meter": "Revenant Horror",
+    "score": 50000
+   }
+  ],
+  "UNFANGED_VAMPIRE_PART": [
+   {
+    "meter": "Riftstalker Bloodfiend",
+    "score": 22500
+   }
+  ],
+  "VIAL_OF_VENOM": [
+   {
+    "meter": "Tarantula Broodfather",
+    "score": 500000
+   }
+  ],
+  "WARDEN_HEART": [
+   {
+    "meter": "Revenant Horror",
+    "score": 2500000
+   }
+  ],
+  "WILSON_ENGINEERING_PLANS": [
+   {
+    "meter": "Inferno Demonlord",
+    "score": 500000
+   }
+  ],
+  "WITHER_BLOOD": [
+   {
+    "meter": "F7",
+    "score": 8566
+   },
+   {
+    "meter": "M7",
+    "score": 8683
+   }
+  ],
+  "WITHER_BOOTS": [
+   {
+    "meter": "F7",
+    "score": 8566
+   },
+   {
+    "meter": "M7",
+    "score": 8683
+   }
+  ],
+  "WITHER_CATALYST": [
+   {
+    "meter": "F7",
+    "score": 10279
+   },
+   {
+    "meter": "M7",
+    "score": 10420
+   }
+  ],
+  "WITHER_CHESTPLATE": [
+   {
+    "meter": "F7",
+    "score": 51397
+   },
+   {
+    "meter": "M7",
+    "score": 52102
+   }
+  ],
+  "WITHER_CLOAK": [
+   {
+    "meter": "F7",
+    "score": 8566
+   },
+   {
+    "meter": "M7",
+    "score": 8683
+   }
+  ],
+  "WITHER_HELMET": [
+   {
+    "meter": "F7",
+    "score": 8566
+   },
+   {
+    "meter": "M7",
+    "score": 8683
+   }
+  ],
+  "WITHER_LEGGINGS": [
+   {
+    "meter": "F7",
+    "score": 12849
+   },
+   {
+    "meter": "M7",
+    "score": 13025
+   }
+  ],
+  "WITHER_SHIELD_SCROLL": [
+   {
+    "meter": "F7",
+    "score": 205590
+   },
+   {
+    "meter": "M7",
+    "score": 166728
+   }
+  ],
+  "ZOMBIE_SLAYER_RUNE;1": [
+   {
+    "meter": "Revenant Horror",
+    "score": 200000
+   }
+  ]
+ }
+}
