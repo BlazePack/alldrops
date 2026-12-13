@@ -4,17 +4,6 @@
   "description": "Rare sea creature drops (water, lava and event creatures).",
   "entries": [
     {
-      "id": "RADIOACTIVE_VIAL",
-      "name": "Radioactive Vial",
-      "category": "fishing",
-      "subgroup": "Water Sea Creatures",
-      "rarity": "MYTHIC",
-      "sources": [
-        "Lord Jawbus"
-      ],
-      "detect": "magic_find"
-    },
-    {
       "id": "DISTANT_ECHO",
       "name": "Distant Echo",
       "category": "fishing",
@@ -22,17 +11,6 @@
       "rarity": "LEGENDARY",
       "sources": [
         "Silkbreeze (1%)"
-      ],
-      "detect": "magic_find"
-    },
-    {
-      "id": "MAGMA_LORD_FRAGMENT",
-      "name": "Magma Lord Fragment",
-      "category": "fishing",
-      "subgroup": "Water Sea Creatures",
-      "rarity": "LEGENDARY",
-      "sources": [
-        "Magma Lord"
       ],
       "detect": "magic_find"
     },
@@ -331,6 +309,17 @@
       "detect": "magic_find"
     },
     {
+      "id": "RADIOACTIVE_VIAL",
+      "name": "Radioactive Vial",
+      "category": "fishing",
+      "subgroup": "Lava Sea Creatures",
+      "rarity": "MYTHIC",
+      "sources": [
+        "Lord Jawbus (1.25%)"
+      ],
+      "detect": "magic_find"
+    },
+    {
       "id": "SCUTTLER_SHELL",
       "name": "Scuttler Shell",
       "category": "fishing",
@@ -349,6 +338,17 @@
       "rarity": "LEGENDARY",
       "sources": [
         "Ragnarok (1%)"
+      ],
+      "detect": "magic_find"
+    },
+    {
+      "id": "MAGMA_LORD_FRAGMENT",
+      "name": "Magma Lord Fragment",
+      "category": "fishing",
+      "subgroup": "Lava Sea Creatures",
+      "rarity": "LEGENDARY",
+      "sources": [
+        "Lord Jawbus (50%)"
       ],
       "detect": "magic_find"
     },

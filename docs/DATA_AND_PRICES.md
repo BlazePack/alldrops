@@ -9,6 +9,11 @@
 - `items/*.json` `recipes[type=drops]`: mob drop tables with real drop chances.
 - Each item's `displayname`, `lore`, `itemid` and wiki link go into `item_meta.json`,
   which the details view shows. Nothing in the catalog is hand-written flavour text.
+- `scripts/catalog/dye_sources.py`: every dye's group and current chances, copied from the
+  official wiki's [Dyes](https://hypixelskyblock.minecraft.wiki/w/Dyes) page (NEU's dye rates
+  predate the Nov 2026 Magic Find rework). Dyes are grouped by how you get them; a group with
+  only 1–2 dyes goes into "Other Dyes". When a new dye is added to the game, add it there from
+  the wiki: the generator prints a warning for any dye it finds that is not listed.
 
 Re-run after a SkyBlock update:
 

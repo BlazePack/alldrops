@@ -42,6 +42,11 @@
       "label": "Farming"
     },
     {
+      "id": "foraging",
+      "file": "foraging.json",
+      "label": "Foraging"
+    },
+    {
       "id": "diana",
       "file": "diana.json",
       "label": "Diana"
@@ -55,11 +60,6 @@
       "id": "events",
       "file": "events.json",
       "label": "Events"
-    },
-    {
-      "id": "misc",
-      "file": "misc.json",
-      "label": "Other"
     }
   ]
 }
